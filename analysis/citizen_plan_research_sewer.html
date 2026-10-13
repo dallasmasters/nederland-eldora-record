@@ -1,0 +1,1022 @@
+<title>Nederland&#x27;s Sewer Fund: its cash, its plan, and a $600,000 loan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.boards>section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem}
+@media (max-width:700px){.boards{grid-template-columns:1fr}}
+.boards h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk b{font:600 12px var(--mono);color:var(--accent);padding-top:.15rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+.big div{background:var(--accent-soft);border-radius:6px;padding:.5rem .7rem}
+.big strong{display:block;font-size:1.5rem;line-height:1.1}
+.big span{font-size:.85rem}
+details{border-top:1px solid var(--line);padding:.4rem 0}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.3rem}
+.files a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2rem;margin:.45rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.docs{list-style:none;padding:0}.docs li{padding:.3rem 0;border-top:1px solid var(--line)}.docs li:first-child{border-top:0}
+</style>
+<style>.dl a{margin-right:1rem}.ws table{font-variant-numeric:tabular-nums}.ws td.n,.ws th.n{text-align:right;white-space:nowrap}.ws h2{margin-top:1.6rem}.steps-doc blockquote{margin:.4rem 0 .8rem;padding:.4rem .9rem;border-left:3px solid var(--accent);background:var(--surface)}</style>
+<main class="page">
+<p class="back"><a href="citizen-plan-research.html">&larr; Research behind the Citizen Plan</a></p>
+<p class="eyebrow">Citizen plan &middot; research</p>
+<h1>Nederland&#x27;s Sewer Fund: its cash, its plan, and a $600,000 loan</h1>
+<p class="sub">Research for the Citizen Plan, by Nederland residents. Prepared Dec. 12, 2026; updated Dec. 14, 2026. Not a Town document; not legal advice.</p>
+<p class="dl">Download: <a href="citizen-plan-kit/research-sewer.pdf">PDF version</a></p>
+<div class="steps-doc">
+<p><strong>Dec. 14, 2026:</strong> Staff’s Dec. 14 Town budget raises
+the Sewer transfer to $960,195 (<a
+href="https://nederlandco.civicweb.net/document/134317/#page=6">Dec. 14
+summary, p. 6</a>). On the Town’s corrected draft sewer plan, that
+leaves Sewer about $34,000 at the end of 2027, about $96,000 below the
+$130,000 debt-covenant amount; on staff’s own 2027 budget, about
+$160,000. A Dec. 14 memo from Kaplan Kirsch LLP concludes that surplus
+user fees may be moved to the General Fund, but it doesn’t set or check
+any amount (<a
+href="https://nederlandco.civicweb.net/document/134321/">CivicWeb
+134321</a>).</p>
+<p>The Sewer Fund should hold about <strong>$0.99 million to $1.00
+million in cash at Dec. 31, 2026</strong> (range about $0.93 million to
+$1.00 million), after it paid other funds the <strong>$608,255</strong>
+it owed at the end of 2025. Unlike Water, Sewer’s balance does not trace
+to dedicated money. Sewer’s sales tax share (<strong>$3.10 million since
+2008</strong>) fell short of its state loan payments (<strong>$3.70
+million</strong>) every year from 2012 on, and its tap fees were smaller
+than the capital they could pay for, so on every reading that spends
+dedicated money on its own purpose first, the cash is user-fee surplus.
+Measured at the end of 2027, when staff’s transfer would be made and the
+Citizen Plan’s loans settled, the amount that could be moved permanently
+is <strong>about $0.69 million to $0.96 million</strong> on a permissive
+reading that holds back only an operating reserve and the audit’s
+$130,000 debt-covenant amount; <strong>about the same, or $0.52 million
+to $0.80 million on a pro-rata reading</strong>, if dedicated money is
+traced; and <strong>about $0 to $97,000</strong> on the Town’s own draft
+10-year sewer plan, corrected by $302,257 for the 2026 payment, because
+the 2033 pipe-lining project leaves Sewer only <strong>$97,152 above a
+25% reserve</strong> with no transfer. Staff’s
+<strong>$879,177.50</strong> permanent transfer fits only the permissive
+reading, and only on staff’s own 2027 budget; on the corrected plan it
+leaves Sewer about $63,000 below its reserve at the end of 2027 and
+below $0 in 2033. The Citizen Plan’s <strong>$600,000 inter-fund
+loan</strong> leaves Sewer <strong>$216,151 above its reserve</strong>
+at the end of 2027 and holds up if at least about
+<strong>$503,000</strong> is repaid by the end of 2033. The plan repays
+Sewer first: in its main case (the County bills the Town for two of
+three Sheriff’s deputies), Sewer is repaid in full in 2029; in its
+second case (the County bills all three), in 2030, before the 2033
+project. Voters dedicated the sewer share of the sales tax to “sewer
+debt retirement” in 1998 and 2012, and the Town pledged it to the state
+lender; Nederland’s three sewer loan agreements are not in the Town’s
+archive, and no record explains the $130,000. The $48,954 the budget
+shows for 2023 was a transfer <strong>out of</strong> Sewer to the
+General Fund in the audit, equal to that year’s federal relief (ARPA)
+spending, mostly on grit removal; no record explains it.</p>
+<p><em>Figures come from Town records; the legal points describe what
+the documents say, not a legal conclusion. The pooled-cash figures for
+2025 and July 2026 come from the Town’s pooled-cash reconciliations,
+released Nov. 28, 2026, in response to a public records
+request.</em></p>
+<h2
+id="sewer-will-hold-about-1.0-million-at-year-end-after-a-608255-repayment">Sewer
+will hold about $1.0 million at year-end, after a $608,255
+repayment</h2>
+<p>Audited Sewer cash was <strong>$1,460,659 at Dec. 31, 2025</strong>,
+but the fund also owed other funds <strong>$608,255</strong> at that
+date, so its cash net of what it owed was $852,404 (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 25</a>). The audit says these balances come from “the time lag
+between the dates that interfund goods and services are provided … and
+payments between funds are made” and that “it is anticipated that these
+amounts will clear after year end” (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 41</a>). The amount owed grew each year by close to Sewer’s
+yearly administration charge to the General Fund ($84,528 in 2024 and
+$93,694 in 2025, against charges of $89,977 and $100,775) (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 27</a>; <a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>), which suggests the charge was recorded but
+not paid in cash. No document says so.</p>
+<p>Sewer paid the balance during 2026. The Town’s pooled-cash
+reconciliation (released Nov. 28, 2026, in response to a public records
+request) shows Sewer at $1,559,600 on July 31, 2026, still gross. By
+Sept. 30, 2026, the Town’s financial report shows <strong>Sewer pooled
+cash of $918,807</strong> and no “due to other funds” line (<a
+href="https://nederlandco.civicweb.net/document/133492/#page=12">September
+2026 financial report, p. 12</a>). Starting from the audited balances,
+adding the January–September budget-basis gain of $90,809 (<a
+href="https://nederlandco.civicweb.net/document/133492/#page=7">same
+report, p. 7</a>), allowing for lower receivables and payables, and
+subtracting $608,255 gives $918,808, within $1 of the reported figure.
+No document gives the date or journal entries of the settlement.
+Sept. 30 is also a seasonal low point, since the September quarterly
+billing of $167,583 had not yet been collected.</p>
+<p>Through October, Sewer’s 2026 budget-basis result was only
+<strong>+$5,277</strong>, but all of the year’s
+<strong>$285,257</strong> of loan payments had been made, including the
+November payment, which appears in October (<a
+href="https://nederlandco.civicweb.net/document/134268/#page=5">October
+2026 financial report, p. 5</a>). Staff’s Nov. 17 forecast gives a
+full-year gain of <strong>$143,099</strong> ($1,078,369 of revenue less
+$935,270 of spending) (<a
+href="https://nederlandco.civicweb.net/document/133496/#page=3">Nov. 17
+staff tables, p. 3</a>). That puts year-end cash at <strong>$1,460,659 −
+$608,255 + $143,099 = $995,503</strong>. Repeating the November–December
+2025 pattern gives about $997,900; spending the rest of the operating
+budget with no more tap fees gives about $926,800. The method assumes
+year-end receivables and payables are near their 2025 levels. No Town
+document reports Sewer cash after Sept. 30, 2026.</p>
+<p>Two larger staff figures are not cash. The Dec. 8 summary budget’s
+Sewer “fund beginning balance” for 2027, <strong>$3,824,900</strong>,
+equals the audited 2025 total net position ($3,599,806) plus the 2026
+<em>budgeted</em> change ($225,094) (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, pp. 6–7</a>). It includes <strong>$2,630,568 of capital
+assets net of debt</strong> and assumes 2026 tap fees of $136,235,
+against <strong>$30,953 received through October</strong> (<a
+href="https://nederlandco.civicweb.net/document/134268/#page=5">October
+2026 report, p. 5</a>). The draft 10-year sewer plan starts 2026 at
+$1,229,798 and ends it at $1,297,760 (<a
+href="https://nederlandco.civicweb.net/document/131748/#page=1">draft
+sewer plan, Sept. 1, 2026, p. 1</a>), <strong>$302,257 above</strong>
+the $995,503 estimate, because it does not deduct the 2026 payment.
+Staff’s Nov. 17 “Ending Balance (Budgetary Basis)” of $1,258,630 implies
+a 2026 starting balance of $1,115,531, which matches neither audited
+cash nor cash net of the amount owed; no document shows how it was
+derived.</p>
+<h2
+id="voters-dedicated-the-sewer-share-to-debt-and-it-has-never-covered-the-debt">Voters
+dedicated the sewer share to debt, and it has never covered the
+debt</h2>
+<p>The utilities’ share of Nederland’s sales tax rests on two votes. On
+<strong>Nov. 3, 1998</strong>, voters approved that 27% of the net
+revenue of the 3.75% tax “shall be deposited to the Town’s Water Fund
+for the purpose of water debt retirement, and upon payment of such water
+debt, that such revenues shall be used for the purpose of sewer debt
+retirement” (<a
+href="https://nederlandco.civicweb.net/document/114617/#page=1">Ord.
+703, p. 1</a>). From 2008 through 2010, the Sewer Fund received no sales
+tax (<a
+href="https://nederlandco.civicweb.net/document/26066/#page=23">2009
+audit, p. 23</a>). In 2011, before any new vote, Sewer received $101,046
+and Water $101,779 (<a
+href="https://nederlandco.civicweb.net/document/26068/#page=24">2011
+audit, p. 24</a>); a 2011 budget slide said “Sales tax not needed to
+cover water debt would be used to cover sewer debt” (<a
+href="https://nederlandco.civicweb.net/document/25979/#page=219">Oct. 4,
+2011, packet, p. 219</a>). On <strong>April 3, 2012</strong>, voters
+approved Ballot Issue A, which applied the share “so that one half of
+such amount is used to pay water debt of the Town and one half is used
+to pay sewer debt of the Town” (<a
+href="https://nederlandco.civicweb.net/document/114617/#page=2">Ord. 703
+§4, p. 2</a>; <a
+href="https://nederlandco.civicweb.net/document/25937/#page=41">July 3,
+2012, staff memo, packet p. 41</a>). The Sec. 4-57 text adopted with
+that question deposits the share “AS PLEDGED REVENUES TO THE TOWN’S
+CAPITAL IMPROVEMENT FUND,” with “ONE HALF … FOR SEWER DEBT RETIREMENT,”
+both until Dec. 31, 2023, and “On January 1, 2024, and thereafter” (<a
+href="https://nederlandco.civicweb.net/document/114617/#page=2">Ord.
+703, pp. 2–3</a>). Since 2012, Sewer and Water have received identical
+amounts every year, $269,568 each in 2025 (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 27</a>).</p>
+<p><strong>Ord. 831 (Nov. 29, 2022)</strong> replaced Sec. 4-57. It
+sends “Eleven and seventy-six one hundredths percent (11.76%) of such
+revenues … in the Sewer Fund,” with no purpose stated (<a
+href="https://nederlandco.civicweb.net/document/42008/#page=3">Ord. 831,
+p. 3</a>); 11.76% of 4.25% is the same 0.50 points Sewer received before
+(<a
+href="https://nederlandco.civicweb.net/document/42007/#page=2">Nov. 29,
+2022, staff memo, p. 2</a>). The only stated reason was the rate
+increase. Two code sections still point to the older text. Sec. 4-58
+lets the Board amend the sales tax article by ordinance “Except as to …
+the use of the sales tax revenues provided for in Sections 4-32 and
+4-57,” and Sec. 4-32 says Capital Improvement Fund money “shall be used
+solely to provide capital improvements or to pay debt services” and
+“shall not be available … for any general municipal purpose” (Nederland
+Code of Ordinances, Ch. 4, <a
+href="https://library.municode.com/co/nederland/codes/code_of_ordinances">Municode</a>).
+Ord. 710, adopted in 2012, recites that “to amend the purposes for which
+tax revenue is used, voter approval is required” (<a
+href="https://nederlandco.civicweb.net/document/114623/#page=1">Ord.
+710, p. 1</a>). Whether Ord. 831 could drop the purpose wording without
+a vote is a legal question no Town record answers.</p>
+<p>For Sewer’s current cash, that question matters less than it does for
+Water, because the sewer share has always been spent on its stated
+purpose. <strong>Sewer’s sales tax fell short of its debt service every
+year from 2012 through 2025</strong>, by between about $7,000 (2019) and
+$116,000 (2013), and by about $14,000 in each of 2024 and 2025 ($270,040
+and $269,568 of sales tax against $284,090 and $283,690 of debt service)
+(<a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>). From 2008 through Sept. 30, 2026, the audited
+cash-flow statements show <strong>$3,102,785 of sales tax against
+$3,704,309 of debt service</strong>, a shortfall of $601,524 that user
+fees made up (<a
+href="https://nederlandco.civicweb.net/document/26069/#page=26">2012
+audit, p. 26</a>; <a
+href="https://nederlandco.civicweb.net/document/22779/#page=26">2019
+audit, p. 26</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 27</a>; and the audits between). The 2027 budget continues the
+pattern: $270,000 of sales tax against $285,259 of debt service (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>).</p>
+<p>The dedication becomes a live question later. The 2011 loans end in
+<strong>August 2032</strong> and the biosolids loan in <strong>May
+2039</strong> (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, pp. 42–43</a>). After 2032, the sewer share (about $270,000 a
+year now) would exceed the remaining biosolids payment ($76,135 a year)
+by about <strong>$194,000 a year</strong>. The 2012 voter text says the
+share “SHALL BE USED FOR SEWER DEBT RETIREMENT” but says nothing about
+what happens once that debt is paid. It could lapse in practice, stay
+limited to capital improvements or capital debt under Sec. 4-32, or
+serve new sewer debt such as the borrowing the draft plan assumes for
+2033. No Town document addresses this.</p>
+<h2
+id="tap-fees-and-user-fees-sewers-cash-is-user-fee-surplus-on-any-source-first-order">Tap
+fees and user fees: Sewer’s cash is user-fee surplus on any source-first
+order</h2>
+<p>Sewer is the reverse of Water. From the 2008 split of the old Utility
+Fund through Sept. 30, 2026, Sewer took in <strong>$949,773 of tap
+fees</strong> (plant investment fees, or PIFs), $2.83 million of grants,
+and $5.72 million of loan and lease proceeds, and spent $9.68 million on
+capital. Capital not paid by loans and grants was $1,127,530, more than
+all PIFs received. <strong>User fees exceeded operating costs by about
+$1.34 million</strong> over the period, against about $94,000 for Water
+(<a href="https://nederlandco.civicweb.net/document/26065/#page=23" target="_blank" rel="noopener">2008
+audit, p. 23</a>; <a
+href="https://nederlandco.civicweb.net/document/30607/#page=16">2016
+audit, p. 16</a>; <a
+href="https://nederlandco.civicweb.net/document/38114/#page=25">2021
+audit, p. 25</a>; <a
+href="https://nederlandco.civicweb.net/document/122108/#page=27">2024
+audit, p. 27</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 27</a>; and the audits between). Net operating cash was
+positive in every year since 2020.</p>
+<p>No Town record assigns Sewer’s cash to sources, so any breakdown
+depends on an assumed spending order. The same orders tested for Water
+give these results for Sewer’s $918,807 at Sept. 30, 2026.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Spending order</th>
+<th>Sales tax left</th>
+<th>Tap fees left</th>
+<th>User fees left</th>
+<th>Rest of balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Each source pays its own purpose first: loans and grants, then
+tap fees, pay capital; sales tax pays debt</td>
+<td>$0 (short $601,524)</td>
+<td>$0 (short $177,757)</td>
+<td><strong>$563,128</strong></td>
+<td>interest $78,026, other revenue $58,069, 2007 cash and interfund
+items $219,584</td>
+</tr>
+<tr>
+<td>A3. Same, but sales tax pays capital ahead of tap fees</td>
+<td>$0</td>
+<td>$0</td>
+<td>$563,128</td>
+<td>same as A</td>
+</tr>
+<tr>
+<td>B. Pro rata: every dollar spent drawn from all inflows in
+proportion</td>
+<td>about $127,000</td>
+<td>about $39,000</td>
+<td>about $396,000</td>
+<td>loans about $235,000, grants about $116,000</td>
+</tr>
+<tr>
+<td>C. User fees spent last</td>
+<td>$0</td>
+<td>$0</td>
+<td>$918,807</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under orders A and A3, user fees covered the $779,281 that sales tax
+and tap fees left unpaid and still account for most of the balance. Only
+the pro-rata order assigns any cash to sales tax and tap fees (about
+<strong>$166,000</strong>, or 18%), and it also assigns cash to loans
+spent more than a decade ago. So <strong>staff’s statement that the
+transfers “would utilize revenues generated from user fees”</strong> (<a
+href="https://nederlandco.civicweb.net/document/133495/#page=2">Nov. 16
+memo, p. 2</a>) fits the Sewer record far better than the Water record.
+In 2027, PIFs (budgeted at $65,000) will again be smaller than capital
+($111,000), and sales tax smaller than debt service, so the 2027 gain is
+user-fee money as well.</p>
+<p><strong>The Town’s stated practice points to dedicated money
+first.</strong> No ordinance, code section, or Board resolution sets a
+spending order for any fund, and the Town has not adopted a fund balance
+policy; its August 2026 strategic plan lists “Adopt a fund balance
+policy” as a goal (<a
+href="https://nederlandco.civicweb.net/document/130993/">Strategic
+Plan</a>). The audits do state a practice, in the same words every year
+since 2014: “When both restricted and unrestricted resources are
+available for use, it is the Town’s practice to use restricted resources
+first, then unrestricted resources as they are needed,” and the Town
+“would typically use restricted fund balances first, followed by
+committed resources, and then assigned resources” (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit#page=30">2025
+audit, p. 30</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit#page=34">p. 34</a>).
+For Sewer, the audit reports only the $130,000 loan covenant amount as
+restricted. If the voter-dedicated sales tax and tap fees are treated as
+restricted, the practice matches orders A and A3: they are spent first
+on debt and capital, and because they never covered those costs, none of
+Sewer’s cash traces to them. On this point the Town’s practice and
+staff’s “user fees” description agree for Sewer.</p>
+<p>Whether PIFs are restricted is still unsettled. Code Sec. 13-24(b)
+says “All fees shall be paid in full before a building permit will be
+issued,” which fits the definition of a “land development charge” in <a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-802/">C.R.S.
+29-1-802(3)</a>; such charges must be kept in an interest-bearing
+account identified by capital purpose (<a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-803/">C.R.S.
+29-1-803</a>). The Town keeps no separate PIF account (<a
+href="https://nederlandco.civicweb.net/document/133492/#page=12">September
+2026 report, p. 12</a>). For Sewer this does not reduce current cash,
+since the PIFs were all spent on capital.</p>
+<h2
+id="the-state-loans-pledge-sewer-revenue-and-sales-tax-the-agreements-are-not-public">The
+state loans pledge sewer revenue and sales tax; the agreements are not
+public</h2>
+<p>Sewer owes the Colorado Water Resources and Power Development
+Authority (CWRPDA) on three loans. The <strong>2011 loans</strong> for
+the wastewater plant (a $2,000,000 “green” direct loan at 0% and a
+$1,961,090 leveraged loan at 2.24%) owed $1,364,188 at Dec. 31, 2025,
+pay $193,664 of principal a year, and end in August 2032. The
+<strong>2018 biosolids loan</strong> ($1,505,972 drawn, at 0% if
+certified as a Green Project) owed $1,027,828, pays $76,135 a year, and
+ends in May 2039 (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, pp. 42–43</a>; <a
+href="https://nederlandco.civicweb.net/document/38114/#page=40">2021
+audit, p. 40</a>). Sewer debt service is about $285,259 a year through
+2032 (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>). Both votes behind the debt (Nov. 4, 2008, and
+April 3, 2018) let the Town “PLEDGE TO THE PAYMENT OF THE DEBT THE
+RATES, FEES, PAYMENTS AND CHARGES OF THE … WASTEWATER SYSTEM AND ANY
+PORTION OF THE TOWN’S SALES TAX AS HEREAFTER DETERMINED BY THE BOARD OF
+TRUSTEES” (<a
+href="https://nederlandco.civicweb.net/document/25977/#page=240">Sept. 6,
+2011, packet, pp. 240–241</a>; <a
+href="https://nederlandco.civicweb.net/document/25433/#page=2">Ord. 756,
+pp. 2–3</a>).</p>
+<p><strong>What the loans pledge.</strong> The audits say the 2011 loans
+are payable from “1% sales and use tax, and from revenues of the sewer
+utility system after deducting operation and maintenance expenses” (<a
+href="https://nederlandco.civicweb.net/document/26068/#page=38">2011
+audit, p. 38</a>). Ord. 789 (2018) makes the biosolids loan “a revenue
+obligation of the Town payable from the net wastewater revenues of the
+Town … and the sales tax revenue … (the ‘Pledged Property’)” and recites
+that the 2011 loans “are repayable from the Pledged Property” (<a
+href="https://nederlandco.civicweb.net/document/12105/#page=1">Ord. 789,
+pp. 1–3</a>). In 2012, Ord. 711 amended the 2011 sewer agreements and
+the 2009 water agreement “to make them consistent with the directive
+from the Town’s electors,” reciting that “a portion of the sales tax
+imposed by the Town was pledged to the repayment of the loans” and that
+the agreements “may be amended … with the prior written consent of the
+Authority” (<a
+href="https://nederlandco.civicweb.net/document/114624/#page=1">Ord.
+711, pp. 1–3</a>). Staff wrote then that the three agreements “carry
+certain restrictions on the application of the Town’s sales tax as
+related to the Water and Sewer funds” (<a
+href="https://nederlandco.civicweb.net/document/25937/#page=45">July 3,
+2012, packet, p. 45</a>). Ords. 696 and 789 each become “an irrevocable
+contract” with CWRPDA until the loans are paid (<a
+href="https://nederlandco.civicweb.net/document/25977/#page=246">Sept. 6,
+2011, packet, p. 246</a>; <a
+href="https://nederlandco.civicweb.net/document/12105/#page=1">Ord.
+789</a>). So the sewer sales tax is tied to debt by contract as well as
+by the votes. No record shows CWRPDA was asked about the 2022 code
+change.</p>
+<p><strong>What the loans require.</strong> Town records describe a rate
+covenant of “Revenue to Operating costs (ex. depreciation)/annual debt
+burden &gt;110%” (<a
+href="https://nederlandco.civicweb.net/document/25979/#page=71">Oct. 4,
+2011, packet, pp. 71–72</a>), and in 2018 the Town raised sewer rates
+$2.50 a month because CWRPDA required rates “acceptable to the Authority
+in order to cover the rate covenant” (<a
+href="https://nederlandco.civicweb.net/document/12110/#page=60">Oct. 2,
+2018, packet, pp. 60–63</a>). Staff’s Dec. 8 budget shows Sewer coverage
+of <strong>2.04</strong> for 2027 (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>). That figure counts the sales tax and PIFs;
+without the sales tax it is about 0.88, and without either about 0.65
+(this report’s arithmetic from the same page, excluding the $60,000
+capital grant). Sewer meets 1.10 only because the sales tax counts. The
+audit lists <strong>$130,000</strong> of Sewer net position as
+restricted because “the Town considers amounts required by the debt
+covenant to be restricted” (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, pp. 25, 33</a>); the figure has been $130,000 since 2018 and no
+document explains it. A 2013 staff analysis, made to lend $40,000 from
+Sewer to the Backdoor Theatre, described a “Reserve Required to CDPWA
+Loan ($149,602) 25% of Operating Expenditures and Debt” and found Sewer
+could make the loan and “maintain the 25% operating reserve requirement”
+(<a href="https://nederlandco.civicweb.net/document/25737/#page=28" target="_blank" rel="noopener">June
+4, 2013, packet, pp. 28, 40</a>).</p>
+<p><strong>Typical terms, as a stand-in only.</strong> Nederland’s own
+three loan agreements are not in the Town’s archive; Ord. 789 says the
+forms are “on file with the Town Clerk.” The only clean-water agreement
+found is the City of Evans’s 2020 CWRPDA agreement, which shows typical
+terms; <strong>Nederland’s terms may differ</strong>. It pledges “Net
+Revenue” only, so Nederland’s sales tax pledge is an addition. It
+requires an operations reserve of “three months of Operations and
+Maintenance Expenses” that “may be in the form of unobligated fund
+balances” held “for payment of any lawful purpose relating to the
+System”; a monthly order in which revenue pays operations, then loan
+payments, and “Any further application shall be as provided by
+resolution or ordinance”; a 110% rate covenant; a 110% test for new
+parity debt; and prior written consent for amendments (<a
+href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/evansco-meet-574860f9cdc34838bb110d63a46dcd5c/ITEM-Attachment-001-09018afdc6294cd38daa1ab556570f6c.pdf">CWRPDA–Evans
+loan agreement draft, 2020, Exhibits A and F</a>). Under terms like
+these, surplus user-fee money left after operations and debt service can
+be moved by Board action, a one-time transfer of cash on hand does not
+enter the yearly coverage test, and Sewer as a lender receives
+repayments rather than owing them. What would limit a transfer is the
+operations reserve, the cash needed to keep meeting the covenant, and
+the 2033 borrowing. A three-month reserve is about <strong>$157,000 to
+$186,000</strong> for 2027, depending on whether staff’s Dec. 8 or
+Dec. 1 operating budget is used; the draft plan’s 25% target is $178,704
+(<a
+href="https://nederlandco.civicweb.net/document/131748/#page=1">draft
+sewer plan, p. 1</a>).</p>
+<p>Staff’s own draft Res. 2026-33 says “Any transfers from the Water,
+Sewer, or Community Center Funds must comply with applicable legal
+restrictions, including restrictions on voter-dedicated revenues and the
+requirements of outstanding loan agreements. The amount available for
+transfer shall be determined based on those restrictions and the
+financial needs of the respective funds” (<a
+href="https://nederlandco.civicweb.net/document/134104/#page=2">draft
+Res. 2026-33, p. 2</a>). Staff’s Nov. 16 memo said “Debt requirements in
+the water and sewer funds are still under review” (<a
+href="https://nederlandco.civicweb.net/document/133495/#page=2">Nov. 16
+memo, p. 2</a>). No result of that review has been posted.</p>
+<h2
+id="the-2023-transfer-went-out-of-sewer-and-matches-arpa-spending-to-the-dollar">The
+2023 transfer went out of Sewer and matches ARPA spending to the
+dollar</h2>
+<p>The Dec. 8 budget shows $48,954 on Sewer’s “TRANSFER (TO)/FROM OTHER
+FUNDS” line for 2023 (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>). The 2023 audit records it as a
+<strong>transfer out of Sewer</strong>. The Sewer column shows
+“Transfers Out (48,954)” (<a
+href="https://nederlandco.civicweb.net/document/114722/#page=26">2023
+audit, p. 26</a>), the Sewer budget schedule lists “Transfers Out” of
+$48,954 as an expenditure (<a
+href="https://nederlandco.civicweb.net/document/114722/#page=54">2023
+audit, p. 54</a>), and the town-wide statement moves $48,954 from
+business-type to governmental activities (<a
+href="https://nederlandco.civicweb.net/document/114722/#page=19">2023
+audit, p. 19</a>). The General Fund’s 2023 transfers in were $106,155
+(<a
+href="https://nederlandco.civicweb.net/document/114722/#page=46">2023
+audit, p. 46</a>), which is $48,954 plus the $57,201 a nonmajor fund
+transferred out (<a
+href="https://nederlandco.civicweb.net/document/114722/#page=51">2023
+audit, p. 51</a>). Sewer’s ledger line 40-45-5998, “Transfer to Other
+Fund,” shows $43,158 in 2022 and $48,954 in 2023 (<a
+href="https://nederlandco.civicweb.net/document/118935/#page=74">2025
+Budget Book, p. 74</a>).</p>
+<p>The General Fund’s American Rescue Plan line (10-99-9465) also shows
+<strong>$48,954 for 2023</strong> (<a
+href="https://nederlandco.civicweb.net/document/118935/#page=67">2025
+Budget Book, p. 67</a>). The 2023 warrant lists charge that account for
+“Nederland Grit Removal” engineering by JVA, a “grit pump - 2021
+American Rescue Plan” from Eutek Systems ($6,630.60), and Fischer
+Construction pay applications for “grit removal - ARPA 2021” ($11,560.79
+and $13,671.21) (<a
+href="https://nederlandco.civicweb.net/document/45118/#page=6">April 18,
+2023, warrants, p. 6</a>; <a
+href="https://nederlandco.civicweb.net/document/109779/#page=3">Dec. 5,
+2023, warrants, p. 3</a>; <a
+href="https://nederlandco.civicweb.net/document/110459/#page=8">Jan. 2,
+2024, warrants, p. 8</a>). The Board had committed $100,000 of ARPA
+money as “Matching funds for DOLA grant application for grit removal”
+(<a
+href="https://nederlandco.civicweb.net/document/32567/#page=3">Dec. 21,
+2021, memo, p. 3</a>), after staff proposed paying for grit removal from
+ARPA, the operating budget, and “sewer reserves” (<a
+href="https://nederlandco.civicweb.net/document/30153/#page=2">Aug. 17,
+2021, memo, pp. 1–2</a>).</p>
+<p>So the records <strong>confirm the amount match</strong> but
+<strong>do not support describing it as ARPA money transferred into
+Sewer</strong>. The audit shows the money moving the other way, from
+Sewer to the General Fund, and the 2022 figures do not match ($43,158
+out of Sewer, against $113,902 on the ARPA line). The 2023 cash-flow
+statement shows no separate transfer line for Sewer, only a net
+“Payments (to) from Other Funds” of +$77,462 (<a
+href="https://nederlandco.civicweb.net/document/114722/#page=27">2023
+audit, p. 27</a>), so it is not clear whether cash moved. No memo or
+audit note found explains either transfer. Either way, it does not
+change the 2026–2027 analysis: it did not add to Sewer’s cash.</p>
+<h2
+id="bottom-line-0-to-0.96-million-permanently-and-a-loan-that-depends-on-repayment-timing">Bottom
+line: $0 to $0.96 million permanently, and a loan that depends on
+repayment timing</h2>
+<p>Staff’s transfer would be made at the end of 2027, and the Citizen
+Plan’s loans are settled then (its advances during 2027 are described
+below), so the readings below are measured at the end of 2027. Two
+starting points bracket Sewer’s end-of-2027 cash before any transfer:
+<strong>$994,855</strong> on the draft plan corrected by $302,257 (which
+keeps the administration charge and assumes $45,600 of PIFs), and
+<strong>$1,120,393</strong> on staff’s Dec. 8 budget ($995,503 plus a
+2027 gain of $124,890, which drops the $105,814 administration charge
+and assumes $65,000 of PIFs) (<a
+href="https://nederlandco.civicweb.net/document/131748/#page=1">draft
+sewer plan, pp. 1–2</a>; <a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget, p. 6</a>).</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Reading</th>
+<th>What is held back</th>
+<th>Arithmetic (end of 2027)</th>
+<th>Plausibly transferable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Permissive (staff’s “user fees”)</td>
+<td>25% operating reserve; $130,000 counted inside it or held
+separately</td>
+<td>Plan basis: $994,855 − $178,704 = $816,151, or $686,151 with
+$130,000 separate. Staff basis: $1,120,393 − $156,669 = $963,724, or
+$833,724</td>
+<td><strong>about $0.69–$0.96 million</strong></td>
+</tr>
+<tr>
+<td>2. Traced dedication</td>
+<td>Reading 1, plus any sales tax and PIFs still in the balance</td>
+<td>Orders A, A3: nothing to add back, same as Reading 1. Pro-rata (B):
+less about $166,000, giving $520,151 to $797,724</td>
+<td><strong>about $0.69–$0.96 million</strong> (A); <strong>about
+$0.52–$0.80 million</strong> (B)</td>
+</tr>
+<tr>
+<td>3. Town’s own corrected draft plan</td>
+<td>Everything the plan needs through 2034, including the 2033
+pipe-lining project</td>
+<td>Thinnest year 2033: $319,879 against a $222,727 reserve, so $97,152
+to spare; about $28,500 in the low cash case; below $0 if the $130,000
+is held separately or the reserve is 50%</td>
+<td><strong>about $0–$97,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Only Reading 1 or 2, on staff’s own 2027 budget and with the $130,000
+counted inside the reserve, covers <strong>staff’s $879,177.50</strong>.
+On staff’s budget, Sewer would end 2027 with $241,215, which is $84,546
+above a 25% reserve but $45,454 below the reserve plus the $130,000. On
+the corrected plan, it would end 2027 with $115,677, <strong>$63,027
+below</strong> the reserve, and 2033 would end at
+<strong>−$559,299</strong>, so the pipe-lining project could not be paid
+for as planned without more debt, grants, or higher rates. Staff’s
+Dec. 1 version ($986,517) would have left about $41,000 (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/716">Dec. 1
+presentation, pp. 10–11</a>). Staff’s memo itself said using the maximum
+“could bring the available budgetary ending balances to $0” (<a
+href="https://nederlandco.civicweb.net/document/133495/#page=2">Nov. 16
+memo, p. 2</a>), and staff later called the amounts subject to “further
+financial analysis and adjustment” (<a
+href="https://nederlandco.civicweb.net/document/134119/#page=5">staff
+reply, Dec. 8, p. 5</a>).</p>
+<h2 id="how-the-citizen-plans-600000-loan-fits-the-corrected-plan">How
+the Citizen Plan’s $600,000 loan fits the corrected plan</h2>
+<p>The Citizen Plan lends <strong>“Up to $600,000”</strong> from Sewer,
+along with up to $750,000 from the Community Center and $319,574
+expected from Water (capped at $750,000), for total loans of $1,669,574.
+Under the plan’s loan resolution, the General Fund’s use of other funds’
+pooled cash during 2027 is treated as advances, drawn from the Community
+Center first, then Sewer, then Water, with interest from each advance
+(4% in the plan’s worksheets, for illustration); the loans are settled
+at the end of 2027. The plan’s worksheets estimate Sewer’s average 2027
+advance at $395,500 and its 2027 interest at $15,820, which is added to
+the balance. Repayment comes from the General Fund’s yearly surplus,
+with interest on the total paid first, then <strong>Sewer
+first</strong>, then Water, then the Community Center (Citizen Plan
+budget worksheets, “Loans” sheet). The test is the corrected draft plan,
+since Sewer’s 2033 project is the one large future need.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Year</th>
+<th>Corrected plan cash above 25% reserve, no loan</th>
+<th>Sewer still owed, main case</th>
+<th>Margin, main case</th>
+<th>Sewer still owed, second case</th>
+<th>Margin, second case</th>
+<th>Margin if nothing is repaid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027</td>
+<td>$816,151</td>
+<td>$600,000</td>
+<td><strong>$216,151</strong></td>
+<td>$600,000</td>
+<td>$216,151</td>
+<td>$216,151</td>
+</tr>
+<tr>
+<td>2028</td>
+<td>$896,110</td>
+<td>$280,686</td>
+<td>$615,424</td>
+<td>$449,686</td>
+<td>$446,424</td>
+<td>$296,110</td>
+</tr>
+<tr>
+<td>2029</td>
+<td>$889,682</td>
+<td>$0</td>
+<td>$889,682</td>
+<td>$282,868</td>
+<td>$606,814</td>
+<td>$289,682</td>
+</tr>
+<tr>
+<td>2030</td>
+<td>$945,293</td>
+<td>$0</td>
+<td>$945,293</td>
+<td>$115,517</td>
+<td>$829,776</td>
+<td>$345,293</td>
+</tr>
+<tr>
+<td>2031</td>
+<td>$1,074,189</td>
+<td>$0</td>
+<td>$1,074,189</td>
+<td>$0</td>
+<td>$1,074,189</td>
+<td>$474,189</td>
+</tr>
+<tr>
+<td>2032</td>
+<td>$1,185,366</td>
+<td>$0</td>
+<td>$1,185,366</td>
+<td>$0</td>
+<td>$1,185,366</td>
+<td>$585,366</td>
+</tr>
+<tr>
+<td>2033</td>
+<td><strong>$97,152</strong></td>
+<td>$0</td>
+<td>$97,152</td>
+<td>$0</td>
+<td>$97,152</td>
+<td><strong>−$502,848</strong></td>
+</tr>
+<tr>
+<td>2034</td>
+<td>$406,709</td>
+<td>$0</td>
+<td>$406,709</td>
+<td>$0</td>
+<td>$406,709</td>
+<td>−$193,291</td>
+</tr>
+</tbody>
+</table></div>
+<p>Amounts owed are from the plan’s worksheets and, from 2028 on,
+include the $15,820 of 2027 interest added at the year-end settlement.
+Subtracting them in full slightly understates the margins, because that
+interest was never paid out of Sewer’s cash, and the margins do not add
+the interest Sewer receives.</p>
+<p>At the end of 2027, the loan leaves Sewer <strong>$394,855</strong>
+in cash: <strong>$216,151 above</strong> the plan’s 25% reserve
+($178,704), $86,151 above the reserve plus the $130,000 if those are
+separate, $143,117 above the 2013 “25% of Operating Expenditures and
+Debt” basis ($251,738), and $37,447 above a 50% reserve. On staff’s 2027
+budget it would leave $520,393. In the low cash case, every margin is
+about $69,000 lower, so the 2027 margin is still about $147,000. Through
+2032, Sewer stays above its reserve even if nothing is repaid.</p>
+<p>The constraint is 2033. With no loan, the corrected plan has only
+$97,152 to spare that year, so <strong>Sewer must be owed no more than
+about $97,000 by the end of 2033</strong>, which means at least about
+<strong>$503,000 of the $600,000 repaid by then</strong>, or about
+$572,000 in the low cash case. In practice that means full repayment
+before the pipe-lining construction and before the 2033 borrowing would
+need to pass a new-debt test. The plan’s <strong>main case</strong> (the
+County bills two of three deputies) meets this: it repays Sewer $335,134
+in 2028 and the last $280,686 in 2029 ($615,820 in all, including the
+2027 interest). Its <strong>second case</strong> (the County bills all
+three) also meets it: after interest on all three loans, Sewer is repaid
+about $167,000 a year from 2028 and the last $115,517 in 2030. (Before
+staff’s Dec. 14 budget lowered the plan’s 2027 need and raised its
+yearly surplus, the second case left about $301,000 owed at the end of
+2033.)</p>
+<p>Two further points limit the conclusion. If the audit’s $130,000 must
+be held as separate cash in addition to a 25% reserve, the corrected
+plan is already about $33,000 short in 2033 with no loan, and the same
+is true with a 50% reserve. And the draft plan assumes PIFs of $45,600
+to $84,000 a year, while actual PIFs were $7,608 in 2024 and $30,953
+through October 2026 (<a
+href="https://nederlandco.civicweb.net/document/118935/#page=74">2025
+Budget Book, p. 74</a>; <a
+href="https://nederlandco.civicweb.net/document/134268/#page=5">October
+2026 report, p. 5</a>). On these figures, a Sewer loan of $600,000 fits
+the corrected plan <strong>if full repayment comes by the end of
+2032</strong>, or if the 2033 project’s funding is the first claim, but
+not with open-ended repayment. The Citizen Plan repays Sewer first,
+which meets this in its main case (repaid in 2030) but not in its second
+case. The plan’s loan resolution also requires Sewer to be repaid in
+full before Jan. 1, 2033, and, if the County does not reduce the Sheriff
+contract as assumed, requires the Board to adopt a revised schedule that
+still meets that date no later than its 2030 budget. The Town has lent
+from Sewer before, to the DDA in 2015 ($13,000, due back by March 31,
+2015) after finding that “the Town Sewer Fund balance can provide the
+necessary funding without hampering the operations or replacement
+schedules of the Sewer Fund” (<a
+href="https://nederlandco.civicweb.net/document/24440/">Res.
+2015-06</a>).</p>
+<h2
+id="little-sewer-work-is-optional-the-pipe-linings-timing-is-the-lever">Little
+Sewer work is optional; the pipe lining’s timing is the lever</h2>
+<p>Sewer’s 10-year project list is short (<a
+href="https://nederlandco.civicweb.net/document/131365/">draft 10-year
+wastewater project list</a>). Most items are required or
+condition-driven: the treatment plant permit renewal (2027, $24,000),
+since the current permit has been “administratively extended from 2016”;
+aeration blowers (2033, $118,000), “Critical to wastewater treatment”;
+SCADA (2027, $52,000); and meters (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=37">Aug. 18,
+2026, presentation, pp. 37–38</a>). Vehicle and vacuum-equipment
+replacements (2029–2033) have flexible timing but are small.</p>
+<p>The one large item is the <strong>sewer pipe lining (CIPP)
+project</strong>: planning of $25,000 in 2032 and construction of
+<strong>$2.37 million in 2033</strong>. The presentation says it is
+“already designed but will be updated,” covers “Lining and repair of
+high priority issues based on sewer pipeline inspection,” about a mile
+of pipe and 16 point repairs, and “Will be revaluated” (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=36">p. 36</a>).
+Because the work addresses problems found by inspection, it is not
+optional, but spreading it over two or three years, or waiting for the
+grant one plan scenario assumes ($1,184,500), would ease 2033, the year
+that limits a Sewer loan. A longer delay would mean living longer with
+known pipe problems. Sewer’s 2027 projects total only about $97,000,
+mostly required, so there is little to defer in the year a loan would be
+made. These are observations from the plan’s own descriptions, not an
+engineering judgment.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>For Sewer, the dedication question that limits Water mostly falls
+away: the sewer sales tax and tap fees were spent on debt and capital as
+fast as they came in, and user fees paid the rest. What limits Sewer is
+its own future, not its past. A Sewer Fund that looks rich at the end of
+2027 is the same fund that the draft plan has paying for a $2.37 million
+pipe-lining project in 2033, partly from cash and partly with $1.27
+million of new debt. A permanent transfer of staff’s size spends that
+money; a loan of $600,000 borrows it and gives it back in time only if
+repayment is scheduled and the General Fund’s surplus arrives as
+projected.</p>
+<p>That makes the repayment terms, not the amount, the main question. A
+resolution that names Sewer’s balance due by the end of 2032, or ties
+repayment to the 2033 project’s start, matches what the Town’s own
+corrected plan can carry. The Citizen Plan’s order, Sewer first, does
+this when the County bills two of three deputies; if the County bills
+all three, Sewer is still repaid in 2030. The loan agreements, the basis
+for the $130,000, and a rerun of the sewer plan from the corrected 2026
+cash would each narrow the range further, and each can be obtained
+before any money moves at the end of 2027.</p>
+<h2 id="questions-for-staff">Questions for staff</h2>
+<ol type="1">
+<li>Can the Town Clerk provide the 2011 leveraged and direct loan
+agreements, the 2018 biosolids loan agreement, and the 2012 amendments
+approved by Ord. 711, with all exhibits? Do any of them limit transfers
+or loans from the Sewer Fund, require a reserve, or require CWRPDA’s
+consent?</li>
+<li>How was the $130,000 “Restricted by Debt Covenant” amount for Sewer
+calculated, and is it meant to be held in addition to the operating
+reserve or as part of it?</li>
+<li>Does the Town send CWRPDA yearly covenant-compliance reports or
+auditor letters? If so, can those for 2020–2025 be posted?</li>
+<li>What starting balance does staff’s Nov. 17 Sewer forecast
+($1,258,630 ending, budgetary basis) use, and how was it derived?</li>
+<li>On what date, and by what entries, did Sewer pay the $608,255 it
+owed other funds in 2026?</li>
+<li>What were the 2022 ($43,158) and 2023 ($48,954) transfers from the
+Sewer Fund to the General Fund for? Is the 2023 transfer connected to
+the ARPA-funded grit removal, and did cash move?</li>
+<li>Will the draft 10-year sewer plan be rerun from the corrected 2026
+cash, with and without a 2027 transfer or loan, and with actual PIF
+levels?</li>
+<li>Has the Town Attorney’s review of “debt requirements in the water
+and sewer funds” been completed? Does it address whether Ord. 831
+changed the use of the sewer sales tax share, and what the share may be
+used for after the sewer loans are repaid?</li>
+<li>Has CWRPDA been told of the 2022 change to Sec. 4-57, which removed
+the “pledged revenues” wording its 2012 amendments relied on?</li>
+<li>Is any Sewer PIF money held in a separate account, and has the Town
+reported PIFs under C.R.S. 29-1-803?</li>
+</ol>
+<h2 id="sources">Sources</h2>
+<p><strong>Town audits and financial reports.</strong> <a
+href="https://nederlandco.civicweb.net/document/26065/#page=23">2008
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/26066/#page=23">2009
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/26068/#page=24">2011
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/26069/#page=26">2012
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/30607/#page=16">2016
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/22779/#page=26">2019
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/38114/#page=25">2021
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/114722/#page=26">2023
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/122108/#page=27">2024
+audit</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit</a>; <a
+href="https://nederlandco.civicweb.net/document/133492/#page=12">September
+2026 financial report</a>; <a
+href="https://nederlandco.civicweb.net/document/134268/#page=5">October
+2026 financial report</a>; the Town’s pooled-cash reconciliation,
+released in response to a public records request (not posted
+online).</p>
+<p><strong>Budgets and staff memos, 2026.</strong> <a
+href="https://nederlandco.civicweb.net/document/133495/#page=2">Nov. 16
+memo</a>; <a
+href="https://nederlandco.civicweb.net/document/133496/#page=3">Nov. 17
+staff tables</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/716">Dec. 1
+presentation</a>; <a
+href="https://nederlandco.civicweb.net/document/134124/#page=6">Dec. 8
+summary budget</a>; <a
+href="https://nederlandco.civicweb.net/document/134119/#page=5">staff
+reply, Dec. 8</a>; <a
+href="https://nederlandco.civicweb.net/document/134104/#page=2">draft
+Res. 2026-33</a>; <a
+href="https://nederlandco.civicweb.net/document/131748/#page=1">draft
+sewer plan, Sept. 1, 2026</a>; <a
+href="https://nederlandco.civicweb.net/document/118935/#page=74">2025
+Budget Book</a>.</p>
+<p><strong>Sales tax.</strong> <a
+href="https://nederlandco.civicweb.net/document/114617/#page=1">Ord.
+703</a>; <a
+href="https://nederlandco.civicweb.net/document/114623/#page=1">Ord.
+710</a>; <a
+href="https://nederlandco.civicweb.net/document/25937/#page=41">July 3,
+2012, packet</a>; <a
+href="https://nederlandco.civicweb.net/document/25979/#page=219">Oct. 4,
+2011, packet</a>; <a
+href="https://nederlandco.civicweb.net/document/42008/#page=3">Ord.
+831</a>; <a
+href="https://nederlandco.civicweb.net/document/42007/#page=2">Nov. 29,
+2022, staff memo</a>; Nederland Code of Ordinances, Secs. 4-11, 4-32,
+4-57, 4-58, 13-24 (<a
+href="https://library.municode.com/co/nederland/codes/code_of_ordinances">Municode</a>).</p>
+<p><strong>State loans.</strong> <a
+href="https://nederlandco.civicweb.net/document/25977/#page=240">Ord.
+696 and the 2008 ballot question, Sept. 6, 2011, packet</a>; <a
+href="https://nederlandco.civicweb.net/document/114624/#page=1">Ord.
+711</a>; <a
+href="https://nederlandco.civicweb.net/document/25433/#page=1">Ord.
+756</a>; <a
+href="https://nederlandco.civicweb.net/document/12105/#page=1">Ord.
+789</a>; <a
+href="https://nederlandco.civicweb.net/document/12110/#page=60">Oct. 2,
+2018, packet</a>; <a
+href="https://nederlandco.civicweb.net/document/25737/#page=28">June 4,
+2013, packet</a>; <a
+href="https://nederlandco.civicweb.net/document/24440/">Res.
+2015-06</a>; <a
+href="https://mccmeetingspublic.blob.core.usgovcloudapi.net/evansco-meet-574860f9cdc34838bb110d63a46dcd5c/ITEM-Attachment-001-09018afdc6294cd38daa1ab556570f6c.pdf">CWRPDA–Evans
+loan agreement draft, 2020 (typical terms only)</a>.</p>
+<p><strong>2023 transfer and ARPA.</strong> <a
+href="https://nederlandco.civicweb.net/document/30153/#page=1">Aug. 17,
+2021, memo</a>; <a
+href="https://nederlandco.civicweb.net/document/32567/#page=3">Dec. 21,
+2021, memo</a>; <a
+href="https://nederlandco.civicweb.net/document/45118/#page=6">April 18,
+2023, warrants</a>; <a
+href="https://nederlandco.civicweb.net/document/109779/#page=3">Dec. 5,
+2023, warrants</a>; <a
+href="https://nederlandco.civicweb.net/document/110459/#page=8">Jan. 2,
+2024, warrants</a>.</p>
+<p><strong>State law.</strong> <a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-802/">C.R.S.
+29-1-802</a>; <a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-803/">C.R.S.
+29-1-803</a>.</p>
+<p><strong>Citizen Plan.</strong> Citizen Plan Town budget worksheets,
+“GF need and sources” (section 5), “Sewer Fund,” and “Loans” sheets,
+revised Dec. 13, 2026 (<a
+href="https://eldorarecord.org/citizen-plan-kit/budget-worksheets.xlsx">budget-worksheets.xlsx</a>).</p>
+
+</div>
+<footer><a href="citizen-plan.html">The full plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+</main>

@@ -1,0 +1,961 @@
+<title>Nederland&#x27;s Water Fund: its cash and the limits on a transfer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.boards>section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem}
+@media (max-width:700px){.boards{grid-template-columns:1fr}}
+.boards h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk b{font:600 12px var(--mono);color:var(--accent);padding-top:.15rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+.big div{background:var(--accent-soft);border-radius:6px;padding:.5rem .7rem}
+.big strong{display:block;font-size:1.5rem;line-height:1.1}
+.big span{font-size:.85rem}
+details{border-top:1px solid var(--line);padding:.4rem 0}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.3rem}
+.files a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2rem;margin:.45rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.docs{list-style:none;padding:0}.docs li{padding:.3rem 0;border-top:1px solid var(--line)}.docs li:first-child{border-top:0}
+</style>
+<style>.dl a{margin-right:1rem}.ws table{font-variant-numeric:tabular-nums}.ws td.n,.ws th.n{text-align:right;white-space:nowrap}.ws h2{margin-top:1.6rem}.steps-doc blockquote{margin:.4rem 0 .8rem;padding:.4rem .9rem;border-left:3px solid var(--accent);background:var(--surface)}</style>
+<main class="page">
+<p class="back"><a href="citizen-plan-research.html">&larr; Research behind the Citizen Plan</a></p>
+<p class="eyebrow">Citizen plan &middot; research</p>
+<h1>Nederland&#x27;s Water Fund: its cash and the limits on a transfer</h1>
+<p class="sub">Research for the Citizen Plan, by Nederland residents. Prepared Dec. 9, 2026; updated Dec. 14, 2026. Not a Town document; not legal advice.</p>
+<p class="dl">Download: <a href="citizen-plan-kit/research-water.pdf">PDF version</a></p>
+<div class="steps-doc">
+<p><strong>Dec. 14, 2026:</strong> Staff’s Dec. 14 Town budget lowers
+the Water transfer to $230,000 (<a
+href="https://nederlandco.civicweb.net/document/134317/#page=4">Dec. 14
+summary, p. 4</a>), the amount this report’s most likely reading leaves
+free (<a
+href="https://eldorarecord.org/citizen-plan-dec15.html#water">how it’s
+figured</a>). A Dec. 14 memo from Kaplan Kirsch LLP, added to the
+Dec. 15 packet, concludes that the Town may move “unrestricted surplus
+user fee revenues” to the General Fund without turning them into taxes
+(<a href="https://nederlandco.civicweb.net/document/134321/" target="_blank" rel="noopener">CivicWeb
+134321</a>). It covers user fees only, “rather than dedicated sales-tax
+revenues or other restricted sources,” and does not address tap fees,
+Ord. 831 and Sec. 4-58, or the state loan’s terms, so the open questions
+below remain. Separately, a Dickinson Wright fee amendment on the
+Dec. 15 consent agenda says $24,654.50 of an Eldora legal bill “will be
+transferred from the remaining legal budgeted expenditure in the Town’s
+water fund” (<a
+href="https://nederlandco.civicweb.net/document/134311/">CivicWeb
+134311</a>).</p>
+<p>The Water Fund should hold about <strong>$2.27 million in cash at
+Dec. 31, 2026</strong> (range about $2.17 million to $2.27 million),
+after it paid other funds roughly $510,000 in 2026. The amount that
+could plausibly be transferred permanently to the General Fund depends
+on which reading of the Town’s records and Colorado law applies:
+<strong>about $1.3 million to $1.8 million</strong> if only the audited
+debt-covenant amount and an operating reserve are held back and
+everything else is treated as user fees; <strong>about $0.44 million to
+$0.75 million</strong> if the voter-dedicated sales tax and the tap fees
+are traced and kept for their purposes; and <strong>$0</strong> if the
+Town’s own draft 10-year water plan, corrected for the 2026 payment, is
+treated as a claim on the cash. Only the most permissive reading covers
+staff’s $879,178 placeholder. The sales tax behind the Water Fund comes
+from voter approvals in 1998 and 2012 that sent the utilities’ share to
+“water debt retirement” and “sewer debt retirement.” The 2012
+voter-adopted text of Code Sec. 4-57 expressly continued that share “On
+January 1, 2024, and thereafter.” Only the Community Center’s 0.42% ever
+had a 2023 sunset. The question still open is whether Ord. 831 (2022),
+which rewrote Sec. 4-57 without the purpose wording, could change the
+use without a vote; Code Sec. 4-58 says use changes need a vote. Staff’s
+own draft Res. 2026-33 says the transferable amount “shall be determined
+based on” voter-dedication and loan restrictions. No Town record yet
+makes that determination. The 2009 state water loan agreement, the
+auditor’s covenant letters, and the basis for the $306,250 restriction
+would settle most of it. The Citizen Plan lends from Water instead of
+transferring: $319,574 expected, capped at $750,000, and repaid after
+Sewer, in 2030 in its main case.</p>
+<p><em>Figures come from Town records; the legal points describe what
+the documents say, not a legal conclusion.</em></p>
+<h2
+id="water-will-hold-about-2.27-million-at-year-end-net-of-a-510000-repayment">Water
+will hold about $2.27 million at year-end, net of a $510,000
+repayment</h2>
+<p>Audited Water cash was <strong>$2,689,961 at Dec. 31, 2025</strong>,
+but that figure was gross: Water also owed other funds
+<strong>$509,933</strong> at that date (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, pp. 25, 27</a>). The audit’s note says these balances come from
+“the time lag between the dates that interfund goods and services are
+provided … and payments between funds are made,” and that “it is
+anticipated that these amounts will clear after year end” (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 41</a>). They did. The Town’s pooled-cash reconciliation,
+released Nov. 28, 2026, in response to a public records request, shows
+Water at $2,795,050 on July 31, 2026, with the General Fund at
+−$1,596,166. By Sept. 30, 2026, the Town’s financial report shows
+<strong>Water pooled cash of $2,237,641</strong>, the General Fund at
+−$105,870, and no “due to other funds” line on Water’s balance sheet (<a
+href="https://nederlandco.civicweb.net/document/133492/#page=13">September
+2026 financial report, p. 13</a>). The arithmetic matches: $2,689,961 at
+the start of the year, plus the January–September budget-basis gain of
+$56,824 (<a
+href="https://nederlandco.civicweb.net/document/133492/#page=6">same
+report, p. 6</a>), less $2,237,641, leaves <strong>$509,144 of other
+outflow</strong>, within $789 of the amount owed. The yearly increases
+in that balance ($85,525 in 2024 and $97,366 in 2025) are close to
+Water’s yearly administration charge to the General Fund ($81,476 and
+$91,253) (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=4">Dec. 8
+summary budget, p. 4</a>), which suggests the balance was mostly
+administration charges recorded but not yet paid. No document gives the
+date or journal entries of the 2026 settlement.</p>
+<p>To roll forward to year-end, staff’s Nov. 17 forecast gives 2026
+Water revenue of $952,125 and spending and transfers of $859,756, a
+full-year gain of $92,369 (<a
+href="https://nederlandco.civicweb.net/document/133496/#page=4">Nov. 17
+staff tables, p. 4</a>). Less the $56,824 already earned through
+September, the fourth quarter adds $35,545, for <strong>$2,237,641 +
+$35,545 = $2,273,186</strong>. If the fourth quarter repeats 2025’s
+pattern instead (a full-year gain of $145,914, <a
+href="https://nederlandco.civicweb.net/document/128478/#page=4">2025
+year-end report, p. 4</a>, less $210,785 through September 2025, or
+−$64,871), the result is <strong>$2,172,770</strong>. The November loan
+payment of about $71,600 falls in this quarter. No Town document reports
+Water cash after Sept. 30, 2026.</p>
+<p>Several larger staff figures are not cash. The Dec. 8 summary budget
+shows a Water “fund beginning balance” of $3,897,857 for 2027 and an
+ending balance of $2,680,348 (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=4">Dec. 8
+summary budget, pp. 4–5</a>). That beginning balance equals the audited
+2025 net position ($3,592,357) plus the 2026 <em>budgeted</em> change
+($305,501), so it includes about <strong>$1.33 million of capital assets
+net of debt</strong> and assumes 2026 tap fees of $293,142, against
+<strong>$9,132 actually received through September</strong>. Staff’s
+Nov. 17 “Ending Balance (Budgetary Basis)” of $2,328,281 is about
+$55,000 above the cash estimate, and no document shows how it was
+derived. The draft 10-year water plan starts 2026 at $2,757,777 and ends
+it at $2,826,956 (<a
+href="https://nederlandco.civicweb.net/document/131747/#page=1">draft
+water plan, Sept. 1, 2026, p. 1</a>), about <strong>$554,559
+above</strong> the audited cash less the amount owed plus staff’s 2026
+forecast ($2,689,961 − $509,933 + $92,369 = $2,272,397), because it does
+not deduct the 2026 payment.</p>
+<h2
+id="voters-dedicated-the-utilities-tax-share-to-debt-and-the-2024-tier-kept-it">Voters
+dedicated the utilities’ tax share to debt, and the 2024 tier kept
+it</h2>
+<p>Nederland’s 4.25% sales tax is built from four pieces, and only one
+carried an expiration date. The <strong>3.33% base</strong> dates to
+1982 (Ord. 218) and never had a sunset in the code. A <strong>0.42%
+increment for the Community Center</strong>, approved in 1997, was set
+to expire Dec. 31, 2007; the Nov. 5, 2002, ballot extended “THE
+EXPIRATION DATE OF THE SALES TAX OF .42% APPROVED IN 1997 … TO DECEMBER
+31, 2023” for the community center (<a
+href="https://nederlandco.civicweb.net/document/25964/#page=20">Jan. 4,
+2011, packet, p. 20</a>), and on April 5, 2022, voters let the Town
+“CONTINUE TO COLLECT THE 0.42% SALES TAX … WITHOUT EXPIRATION” for
+Community Center purposes, 370 to 32 (<a
+href="https://nederlandco.civicweb.net/document/34114/#page=2">Res.
+2022-08, pp. 2–3</a>; <a
+href="https://nederlandco.civicweb.net/document/35066/#page=2">Deputy
+Town Clerk report, p. 2</a>). A <strong>0.25% roads tax</strong> passed
+in April 2018 “in perpetuity” (<a
+href="https://nederlandco.civicweb.net/document/7683/#page=1">Ord.
+780</a>), and a <strong>0.25% tax for public safety and “other lawful
+municipal purposes”</strong> passed in November 2022 (<a
+href="https://nederlandco.civicweb.net/document/40607/#page=2">Res.
+2022-37, p. 2</a>). Ord. 703’s recital that voters in 2002 “approved an
+extension of the 3.75% sales tax rate” (<a
+href="https://nederlandco.civicweb.net/document/114617/#page=1">Ord.
+703, p. 1</a>) describes the combined rate that resulted; the ballot
+itself extended only the 0.42%, and Ord. 687 (2011) codified “the
+extension of .42% the sales tax” (<a
+href="https://nederlandco.civicweb.net/document/25964/#page=18">Jan. 4,
+2011, packet, p. 18</a>).</p>
+<p>The <strong>utilities’ share</strong> rests on two votes. On
+<strong>Nov. 3, 1998</strong>, voters approved amending Sec. 4-57 so
+that 27% of the net revenue of the 3.75% tax “shall be deposited to the
+Town’s Water Fund for the purpose of water debt retirement, and upon
+payment of such water debt, that such revenues shall be used for the
+purpose of sewer debt retirement” (<a
+href="https://nederlandco.civicweb.net/document/114617/#page=1">Ord.
+703, p. 1</a>). The 1998 ballot text itself is not in the archive. On
+<strong>April 3, 2012</strong>, voters approved Ballot Issue A, asking
+whether the share “presently dedicated first to the payment of water
+debt and then to the payment of sewer debt” should be split “so that one
+half of such amount is used to pay water debt of the Town and one half
+is used to pay sewer debt of the Town” (<a
+href="https://nederlandco.civicweb.net/document/114617/#page=2">Ord. 703
+§4, p. 2</a>; <a
+href="https://nederlandco.civicweb.net/document/25937/#page=41">July 3,
+2012, staff memo, packet p. 41</a>). The Sec. 4-57 text adopted with
+that question has two tiers. Until Dec. 31, 2023, 27% goes “as pledged
+revenues to the Town’s Capital Improvement Fund … One half shall be used
+for the purpose of water debt retirement and one half shall be used for
+sewer debt retirement.” <strong>“On January 1, 2024, and
+thereafter,”</strong> 30% goes the same way, with the same purpose words
+(<a href="https://nederlandco.civicweb.net/document/114617/#page=3" target="_blank" rel="noopener">Ord.
+703, pp. 2–3</a>). The step from 27% to 30% offsets the end of the
+0.42%: 27% of 3.75% and 30% of 3.33% are each about 1 percentage point.
+So the voter-adopted code already directed the utilities’ share after
+2023; no separate vote was needed to continue it. Ord. 710, adopted
+after the vote and approved as to form by the Town Attorney, recites
+that “to amend the purposes for which tax revenue is used, voter
+approval is required in accordance with Article X, Section 20” (<a
+href="https://nederlandco.civicweb.net/document/114623/#page=1">Ord.
+710, p. 1</a>).</p>
+<p>The <strong>2008 debt question</strong> that authorized the water
+plant loan is separate. It let the Town borrow up to $6.9 million
+“WITHOUT IMPOSING ANY NEW TAXES” and said the Town “MAY PLEDGE TO THE
+PAYMENT OF THE DEBT THE RATES, FEES, PAYMENTS AND CHARGES OF THE WATER
+SYSTEM … AND ANY PORTION OF THE TOWN’S SALES TAX AS HEREAFTER DETERMINED
+BY THE BOARD OF TRUSTEES” (<a
+href="https://nederlandco.civicweb.net/document/24698/#page=1">Res.
+2008-20, p. 1</a>). It also excluded those revenues from TABOR’s revenue
+and spending limits, which is why a TABOR refund is unlikely to be the
+issue here.</p>
+<p><strong>Ord. 831 (Nov. 29, 2022)</strong> raised the rate to 4.25%
+and “repeals and replaces Section 4-57.” The new text sends 11.76% “in
+the Water Fund” and 11.76% “in the Sewer Fund,” with no purpose; only
+the General Fund share says “used for any municipal purpose” (<a
+href="https://nederlandco.civicweb.net/document/42008/#page=3">Ord. 831,
+pp. 2–3</a>). The 11.76% of 4.25% is 0.50 points to Water, the same as
+before (<a
+href="https://nederlandco.civicweb.net/document/42007/#page=2">Nov. 29,
+2022, staff memo, p. 2</a>). The only stated reason was “Because of the
+increase in the sales tax, draft Ordinance 831 repeals and replaces
+Section 4-57,” and the earlier Nov. 15 draft did not touch Sec. 4-57 at
+all (<a
+href="https://nederlandco.civicweb.net/document/41860/#page=1">Nov. 15,
+2022, memo</a>). No memo, minutes entry, or attorney opinion found
+discusses dropping the “debt retirement” and “pledged revenues” wording
+or whether a vote was needed. Meanwhile the November 2022 referral said
+it “shall [not] amend, alter, impair, or affect the prior voter
+approvals related to the Town’s sales … taxes” (<a
+href="https://nederlandco.civicweb.net/document/40607/#page=2">Res.
+2022-37, p. 2</a>), and two code sections still point back to the old
+text. <strong>Sec. 4-58</strong> lets the Board amend the sales tax
+article by ordinance “Except as to … the use of the sales tax revenues
+provided for in Sections 4-32 and 4-57.” <strong>Sec. 4-32</strong>
+still pledges “the pledged revenue, as defined in Section 4-57” to a
+Capital Improvement Fund whose money “shall be used solely to provide
+capital improvements or to pay debt services” and “shall not be
+available … for any general municipal purpose” (Nederland Code of
+Ordinances, Ch. 4). Since 2023, Sec. 4-57 no longer defines “pledged
+revenue.” The 2026 Budget Book still says the Water share “is designated
+to cover Water Fund debt” (<a
+href="https://nederlandco.civicweb.net/document/128213/#page=44">2026
+Budget Book, pp. 44–45</a>).</p>
+<p>So the post-2023 uses, on the voter-adopted text, are water debt
+retirement (half) and sewer debt retirement (half), through a pledged
+capital improvement fund. On the current code text, the share is simply
+deposited in the Water Fund. Whether Ord. 831 could make that change
+without a vote is the remaining legal question. On the Town’s own Sec.
+4-58 and Ord. 710 recital, the dedication is <strong>likely</strong>
+still binding. The records read also do not say what the water half is
+for once the state loan is paid off in November 2030; the 1998 text sent
+water’s share to sewer debt after water debt was paid, and the draft
+10-year plan assumes new water debt in 2031.</p>
+<h2 id="sales-tax-and-tap-fees-not-user-fees-built-the-balance">Sales
+tax and tap fees, not user fees, built the balance</h2>
+<p>From the 2008 split of the old Utility Fund through Sept. 30, 2026,
+the Water Fund’s audited cash-flow statements show these inflows:
+<strong>$3.65 million of sales tax</strong>, <strong>$1.65 million of
+tap fees</strong> (plant investment fees, or PIFs), $2.55 million of
+loan and lease proceeds, $0.63 million of grants, and $0.26 million of
+interest. Over the same years Water spent $4.47 million on capital and
+$2.53 million on debt. <strong>User fees exceeded operating costs by
+only about $94,000 in total</strong>, and since 2012 they fell about
+$34,000 short; net operating cash was negative in 2017, 2019, 2022,
+2024, and 2025 (<a
+href="https://nederlandco.civicweb.net/document/26065/#page=23">2008
+audit, p. 23</a>; <a
+href="https://nederlandco.civicweb.net/document/30607/#page=16">2016
+audit, p. 16</a>; <a
+href="https://nederlandco.civicweb.net/document/38114/#page=25">2021
+audit, p. 25</a>; <a
+href="https://nederlandco.civicweb.net/document/122108/#page=27">2024
+audit, p. 27</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 27</a>; and the audits between). Sales tax has exceeded the
+loan payments every year: about $270,000 a year now comes in against
+$143,258 of debt service, a gap of about $126,000 a year.</p>
+<p>No Town record assigns Water’s cash to a source, so any breakdown
+depends on an assumed spending order. The table below shows the four
+orders tested, applied to the $2,237,641 at Sept. 30, 2026.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Spending order</th>
+<th>Sales tax left</th>
+<th>Tap fees left</th>
+<th>Sales tax + tap fees</th>
+<th>User fees left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Each source pays its own purpose first: loans and grants, then
+tap fees, pay capital; sales tax pays debt</td>
+<td>$1,118,579</td>
+<td>$360,242</td>
+<td><strong>$1,478,821</strong></td>
+<td>$93,561</td>
+</tr>
+<tr>
+<td>A3. Same, but sales tax pays capital ahead of tap fees (Sec. 4-32
+allows capital or debt)</td>
+<td>$0</td>
+<td>$1,478,821</td>
+<td><strong>$1,478,821</strong></td>
+<td>$93,561</td>
+</tr>
+<tr>
+<td>A′. Same as A, counted from Dec. 31, 2011 (end-2011 balance broken
+down the same way)</td>
+<td>$877,793 + $240,786</td>
+<td>$0 + $82,146</td>
+<td><strong>$1,200,725</strong></td>
+<td>about $0</td>
+</tr>
+<tr>
+<td>C. User fees spent last</td>
+<td>$0</td>
+<td>$0</td>
+<td>$0</td>
+<td>$2,237,641</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under A, the rest of the balance is interest ($262,084), the 2007
+opening cash plus net interfund items ($264,714), and other revenue
+($138,461). Under A′, it includes $510,873 of 2009–2010 loan and grant
+money left at the end of 2011; if that money is treated as tied to the
+treatment plant, the non-dedicated part under A′ is smaller than under
+A.</p>
+<p>Under every order that spends dedicated money on its own purpose
+first, <strong>$1.2 million to $1.5 million of the Sept. 30 cash traces
+to sales tax and tap fees</strong>, and almost none to user fees. Only
+order C, which treats every other source as spent first, makes the
+balance “user fees.” That is the reading in the Nov. 16 memo, which says
+the transfers “would utilize revenues generated from user fees” (<a
+href="https://nederlandco.civicweb.net/document/133495/#page=2">Nov. 16
+memo, p. 2</a>). That reading rests on the chosen order. On a rough
+fourth-quarter roll-forward (about $120,000 of sales tax less the
+$71,629 November payment, about −$29,000 of user fees less operating
+costs, about $13,000 of interest), the dedicated share at Dec. 31 rises
+to about <strong>$1.53 million under A</strong> and <strong>$1.25
+million under A′</strong>. That leaves non-dedicated cash of about
+<strong>$746,000</strong> ($2,273,186 − $1,527,192) or
+<strong>$1,024,000</strong> ($2,273,186 − $1,249,096).</p>
+<p><strong>The Town’s stated practice points to dedicated money
+first.</strong> No ordinance, code section, or Board resolution sets a
+spending order for any fund, and the Town has not adopted a fund balance
+policy; its August 2026 strategic plan lists “Adopt a fund balance
+policy” as a goal (<a
+href="https://nederlandco.civicweb.net/document/130993/">Strategic
+Plan</a>). The audits do state a practice, in the same words every year
+since 2014: “When both restricted and unrestricted resources are
+available for use, it is the Town’s practice to use restricted resources
+first, then unrestricted resources as they are needed,” and the Town
+“would typically use restricted fund balances first, followed by
+committed resources, and then assigned resources” (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit#page=30">2025
+audit, p. 30</a>; <a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit#page=34">p. 34</a>).
+For Water, the audit reports only the $306,250 loan covenant amount as
+restricted, so the practice does not by itself sort sales tax from user
+fees. If the voter-dedicated sales tax and tap fees are treated as
+restricted, the practice matches orders A and A3: dedicated money is
+spent first on its own purpose, and what it does not use stays in the
+balance. That is the order behind the $1.2 million to $1.5 million
+figure above. Order C, the basis of the memo’s “user fees” reading, runs
+opposite to the Town’s stated practice.</p>
+<h2
+id="four-restrictions-from-an-audited-covenant-to-unsettled-tap-fee-law">Four
+restrictions, from an audited covenant to unsettled tap-fee law</h2>
+<p><strong>The state loan pledge and covenant (restricted).</strong>
+Water has one state loan: a $2.5 million Colorado Water Resources and
+Power Development Authority (CWRPDA) drinking-water loan at 2%, approved
+Jan. 30, 2009, under an agreement dated June 15, 2009 (<a
+href="https://nederlandco.civicweb.net/document/26065/#page=36">2008
+audit, p. 36</a>; <a
+href="https://nederlandco.civicweb.net/document/25977/#page=241">Sept. 6,
+2011, packet, p. 241</a>). It “is payable from a 1% sales and use tax,
+and from revenues of the water utility system after deducting operation
+and maintenance expenses,” owed <strong>$678,420 at Dec. 31,
+2025</strong> ($548,083 of it due after 2026), and ends in November 2030
+(<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, p. 43</a>). In 2012, Ord. 711 amended the loan agreements “to
+make them consistent with the directive from the Town’s electors,”
+reciting that “a portion of the sales tax imposed by the Town was
+pledged to the repayment of the loans” (<a
+href="https://nederlandco.civicweb.net/document/114624/#page=1">Ord.
+711, pp. 1–2</a>). Staff wrote then that the agreements “carry certain
+restrictions on the application of the Town’s sales tax as related to
+the Water and Sewer funds” (<a
+href="https://nederlandco.civicweb.net/document/25937/#page=45">July 3,
+2012, packet, p. 45</a>). So the sales tax split is written into a
+contract with the state lender, not only into Town code. Town documents
+describe a rate covenant of “Revenue to Operating costs (ex.
+depreciation)/annual debt burden &gt;110%” (<a
+href="https://nederlandco.civicweb.net/document/25979/#page=71">Oct. 4,
+2011, packet, pp. 71–72</a>). The audit adds that “the Town considers
+amounts required by the debt covenant to be restricted,” and lists
+<strong>$306,250</strong> for Water in 2025, up from $120,000 in
+2020–2024 (<a
+href="https://www.nederlandco.gov/DocumentCenter/View/594/2025-Nederland-Financials-Audit">2025
+audit, pp. 25, 33</a>). No document explains the $306,250 or the
+increase. A 2013 staff analysis described Sewer’s equivalent as a
+“Reserve Required to CDPWA Loan … 25% of Operating Expenditures and
+Debt” (<a
+href="https://nederlandco.civicweb.net/document/25737/#page=40">June 4,
+2013, packet, p. 40</a>). Another borrower’s CWRPDA agreement from the
+same period requires a three-month operations reserve that may be
+“unobligated fund balances” held “for payment of any lawful purpose
+relating to the System,” and sends net revenue left after operations and
+debt service to uses “as provided by resolution” (<a
+href="https://trim22-web.gjcity.org/GJ_WebDrawer/Record/415391/File/document">CWRPDA–Grand
+Junction loan agreement, 2010, Exhibit F</a>). Nederland’s agreement is
+not in the public archive, so whether it has the same terms, or limits
+transfers out, is unknown. A one-time transfer of cash on hand would not
+change the yearly coverage ratio under the typical terms. But without
+the sales tax, Water’s 2025 net revenue was about −$7,500, so the sales
+tax is what keeps Water above 1.10.</p>
+<p><strong>The voter dedication of sales tax (likely
+restricted).</strong> As described above, the 1998 and 2012 votes
+dedicated the utilities’ share to debt retirement, and the voter-adopted
+Sec. 4-57 carried it past 2023. The Colorado Supreme Court has held that
+a city may not use voter-approved money for “a use that materially
+departs from either an approved purpose or the terms of an authorizing
+ordinance” (<a
+href="https://coloradojudicial.gov/sites/default/files/2024-05/02SA356.doc">Busse
+v. City of Golden, 2003</a>). Busse and the cases it cites involve bond
+proceeds, not an earmarked tax, so applying the rule here is an
+inference. Using debt-retirement sales tax to pay General Fund operating
+costs would be hard to describe as incidental to water debt. The
+counterarguments are that Ord. 831 removed the purpose words, and that
+the money is commingled so the sales tax was “already spent.” The first
+runs into Sec. 4-58; the second depends on the spending order, and under
+the orders that follow each source’s purpose, it fails. Staff’s draft
+Res. 2026-33 treats the sales tax allocations to Water as TABOR “grants”
+(<a
+href="https://nederlandco.civicweb.net/document/133958/#page=76">Dec. 8
+packet, p. 76</a>), which treats them as tax money given to the utility,
+not as fees the utility earned.</p>
+<p><strong>Tap fees (likely restricted, legally unsettled).</strong>
+Code Sec. 13-54(b) says “All P.I.F. and connection fees shall be paid in
+full before a building permit will be issued.” A fee relating to a
+capital expenditure imposed “as a prerequisite to obtaining a permit” is
+a “land development charge” under <a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-802/">C.R.S.
+29-1-802(3)</a>, and <a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-803/">C.R.S.
+29-1-803(1)</a> requires such money to be kept in an interest-bearing
+account “which clearly identifies the category, account, or fund of
+capital expenditure for which such charge was imposed.” The Town’s 2019
+rate study assumed “The Town will use PIF fee proceeds to fund
+infrastructure replacement and renewal projects” (<a
+href="https://nederlandco.civicweb.net/document/15948/#page=7">2019 rate
+study, p. 7</a>). The Town records PIFs in the Water Fund’s general
+ledger with no separate account (<a
+href="https://nederlandco.civicweb.net/document/133492/#page=13">September
+2026 financial report, p. 13</a>). The Town could argue PIFs are utility
+tap fees that buy into existing capacity rather than charges for a
+future capital expenditure; no case was found deciding which.</p>
+<p><strong>User-fee surplus (plausibly free).</strong> Moving fee money
+to a general fund “does not alter the essential character of those fees
+as fees” (<a
+href="https://www.coloradojudicial.gov/sites/default/files/2024-05/07SC373.pdf">Barber
+v. Ritter, 2008</a>), and Nederland’s utility chapter has no “pour-over”
+clause of the kind struck in Bloom v. City of Fort Collins. <a
+href="https://codes.findlaw.com/co/title-31-government-municipal/co-rev-st-sect-31-35-411/">C.R.S.
+31-35-411</a> recognizes “surplus and unpledged revenues” of a municipal
+utility. No statute or appellate case found bars a statutory town from
+moving truly surplus, unpledged user-fee money to its General Fund. The
+difficulty is that Water has almost no such surplus on any source-first
+order. Staff’s memo also ties the transfers to future rate increases “to
+support planned CIPs and maintain adequate reserves” (<a
+href="https://nederlandco.civicweb.net/document/133495/#page=3">Nov. 16
+memo, p. 3</a>), the link Barber’s footnote 15 says could matter if
+rates become “unreasonably in excess of the cost of services.”</p>
+<p>Two Town texts frame how these fit together. <strong>Code Sec.
+4-11</strong>, which staff cite for the Board’s power to “transfer out
+of any fund any amount at any time,” also says fund income “shall be
+used for the purpose for which such fund was created,” and grants the
+transfer power only “except as otherwise provided in this Article, by
+other ordinances or laws or by this Code” (Nederland Code of Ordinances,
+Sec. 4-11). <a
+href="https://codes.findlaw.com/co/title-29-government-local/co-rev-st-sect-29-1-109/">C.R.S.
+29-1-109</a> supplies the procedure for moving appropriated money but
+does not lift restrictions on it. And <strong>draft Res. 2026-33,
+Section 2</strong>, says “Any transfers from the Water, Sewer, or
+Community Center Funds must comply with applicable legal restrictions,
+including restrictions on voter-dedicated revenues and the requirements
+of outstanding loan agreements. The amount available for transfer shall
+be determined based on those restrictions and the financial needs of the
+respective funds” (<a
+href="https://nederlandco.civicweb.net/document/133958/#page=77">Dec. 8
+packet, p. 77</a>). The Town’s past practice fits the same pattern: no
+audited permanent transfer from Water to the General Fund appears in
+2018–2025 (<a
+href="https://nederlandco.civicweb.net/document/114722/#page=26">2023
+audit, p. 26</a>), and when the Town used Water money elsewhere, it lent
+it at interest, finding Water could spare it “without hampering the
+operations or replacement schedules of the Water Fund” (<a
+href="https://nederlandco.civicweb.net/document/24492/">Res.
+2014-33</a>).</p>
+<h2 id="bottom-line-0-to-1.8-million-depending-on-the-reading">Bottom
+line: $0 to $1.8 million, depending on the reading</h2>
+<p>The layers below describe the estimated $2,273,186 at Dec. 31, 2026,
+in two ways. The first four rows are <strong>claims on the cash</strong>
+(what it is needed for); the last four are <strong>sources</strong>
+(where it came from). The two groups overlap, so they do not add across
+groups.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Estimated amount</th>
+<th>Basis</th>
+<th>Strength</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Debt-covenant restricted</td>
+<td>$306,250</td>
+<td>2025 audit and Sept. 30, 2026, balance sheet; loan agreement not
+public; basis of amount unexplained</td>
+<td><strong>Restricted</strong> (Town’s own books; external lender)</td>
+</tr>
+<tr>
+<td>Operating reserve</td>
+<td>$169,344 (25% of 2027 O&amp;M of $677,374) to $338,687 (50%)</td>
+<td>2019 and 2021 rate studies and draft plan use 25% (<a
+href="https://nederlandco.civicweb.net/document/30732/#page=7">2021
+study, p. 7</a>); Sept. 1, 2026, presentation says 180 days, 50% (<a
+href="https://nederlandco.civicweb.net/document/131746/#page=5">p. 5</a>);
+may overlap the $306,250</td>
+<td><strong>Policy</strong>, not law, unless it is the covenant
+reserve</td>
+</tr>
+<tr>
+<td>2027 needs</td>
+<td>$338,332</td>
+<td>Staff’s Dec. 8 budget: 2027 change of −$1,217,510 before adding back
+the $879,178 transfer (<a
+href="https://nederlandco.civicweb.net/document/134124/#page=5">p. 5</a>)</td>
+<td><strong>Budget commitment</strong></td>
+</tr>
+<tr>
+<td>Draft 10-year plan needs, 2028–2032</td>
+<td>$1,881,316 to $2,039,694 cumulative deficits</td>
+<td>Draft plan, Scenarios 2 and 1, incl. fire-flow work of $636,000
+(2030) and $7.28 million (2031) (<a
+href="https://nederlandco.civicweb.net/document/131747/#page=1">pp. 1–7</a>)</td>
+<td><strong>Planning need</strong>, draft, not adopted</td>
+</tr>
+<tr>
+<td>Voter-dedicated sales tax</td>
+<td>about $1.17 million (A and A′: sales tax less debt service since
+2008); $0 under A3 (spent on capital instead) or C</td>
+<td>1998 and 2012 votes; Secs. 4-32, 4-58; loan pledge</td>
+<td><strong>Likely restricted</strong>; Ord. 831 question unsettled</td>
+</tr>
+<tr>
+<td>Tap fees (PIFs)</td>
+<td>about $0.08 million (A′) to $0.36 million (A); up to $1.48 million
+(A3)</td>
+<td>C.R.S. 29-1-802 and 29-1-803; Code Sec. 13-54</td>
+<td><strong>Likely restricted</strong> if land development charges;
+<strong>unsettled</strong></td>
+</tr>
+<tr>
+<td>Interest, legacy, and other revenue</td>
+<td>about $0.68 million (A)</td>
+<td>Follows its source under Sec. 4-11 and 29-1-803</td>
+<td><strong>Unsettled</strong></td>
+</tr>
+<tr>
+<td>User-fee money</td>
+<td>about $0.06 million (A) up to all $2.27 million (C)</td>
+<td>Barber; C.R.S. 31-35-411</td>
+<td><strong>Plausibly free</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The most likely reading: about $230,000, or nothing.</strong>
+If interest stays with the money that earned it, and the $264,714 Water
+carried over from the old Utility Fund (which received the 1998
+dedicated sales tax) is treated as dedicated too, the dedicated share at
+Dec. 31, 2026, is about $2.04 million: $1,527,192 of sales tax and tap
+fees, $264,714 of carried-over cash, and about $250,000 of interest
+(about 90% of Water’s interest, in proportion to the balance). That
+leaves about <strong>$230,000</strong> not dedicated: other revenue,
+customer fees above operating costs, and the rest of the interest. If
+the $306,250 covenant amount must be held apart from the dedicated
+money, nothing is left to transfer. This is the reading the Citizen Plan
+uses as most likely; the readings below show how the answer changes if
+the Town Attorney reads the law differently.</p>
+<p>Applying these layers in different combinations gives five readings.
+All use the central cash estimate; at the low estimate of $2,172,770,
+subtract about $100,000 from each.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Reading</th>
+<th>What is held back</th>
+<th>Arithmetic</th>
+<th>Plausibly transferable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Permissive (staff’s “user fees,” order C)</td>
+<td>Covenant + 25% reserve</td>
+<td>$2,273,186 − $306,250 − $169,344 = $1,797,592</td>
+<td><strong>about $1.80 million</strong></td>
+</tr>
+<tr>
+<td>2. Permissive, with 2027 needs</td>
+<td>Reading 1 + 2027 shortfall; or with 50% reserve</td>
+<td>$1,797,592 − $338,332 = $1,459,260; with 50% reserve,
+$1,289,917</td>
+<td><strong>about $1.29–$1.46 million</strong></td>
+</tr>
+<tr>
+<td>3. Dedications honored; $306,250 counted inside the dedicated
+balance</td>
+<td>Sales tax + tap fees (A or A′), plus a 25% reserve if separate</td>
+<td>A: $2,273,186 − $1,527,192 = $745,994; A′: $1,024,090 (includes
+$510,873 of old loan and grant money); less $169,344 = $576,650 or
+$854,746</td>
+<td><strong>about $0.58–$0.75 million</strong> (up to $0.85–$1.02
+million under A′)</td>
+</tr>
+<tr>
+<td>4. Dedications honored; covenant held separately</td>
+<td>Reading 3 − $306,250 (as the reserve)</td>
+<td>A: $745,994 − $306,250 = $439,744; A′: $717,840</td>
+<td><strong>about $0.44–$0.72 million</strong></td>
+</tr>
+<tr>
+<td>5. Town’s own corrected draft plan</td>
+<td>Everything the plan needs through 2032</td>
+<td>Plan’s 2032 low of $447,718 (Scenario 1) or $581,663 (Scenario 2),
+less $554,559 = <strong>−$106,841 or $27,104</strong>, before any
+reserve or the $306,250</td>
+<td><strong>$0</strong> without higher rates, more debt, more grants, or
+deferring fire flow</td>
+</tr>
+</tbody>
+</table></div>
+<p>The most defensible middle range, which honors the dedications and
+keeps the covenant amount, is <strong>about $0.44 million to $0.75
+million</strong>. Under Method A, staff’s <strong>$879,178 placeholder
+exceeds the non-dedicated cash by $133,184</strong> ($879,178 −
+$745,994) before any reserve, and by <strong>$439,434</strong> once the
+$306,250 is held separately. Only Reading 1 or 2 covers it. Those
+readings match the reconstruction of staff’s “up to $1,400,000” figure,
+which comes within about $25,000 of staff’s own 2027 ending balance
+($1,866,315) less $306,250 and a 25% reserve of $182,438 (<a
+href="https://nederlandco.civicweb.net/document/133495/#page=2">Nov. 16
+memo, p. 2</a>; <a
+href="https://nederlandco.civicweb.net/document/133496/#page=4">Nov. 17
+tables, p. 4</a>). That memo’s own footnote says using the maximum
+“could bring the available budgetary ending balances to $0.” Staff later
+called the amounts “placeholders” that “remain subject to further
+financial analysis,” with the Town Attorney’s review limited to “the
+legality of the proposed transfers, not the specific dollar amounts,”
+and the amount left to a Treasurer not yet hired (<a
+href="https://nederlandco.civicweb.net/document/134119/#page=2">staff
+reply, Dec. 8, pp. 2–3</a>). Staff also say the transfers would not
+occur until the end of 2027. That is when the budget records them; the
+General Fund uses Water’s pooled cash all year (see the cash-timing
+report). On staff’s 2027 budget, Water’s cash at that point would be
+about $1.93 million without the transfer ($2,273,186 − $338,332 =
+$1,934,854), so a year-end 2027 transfer starts from a smaller base than
+the one analyzed here.</p>
+<h2
+id="the-2031-shortfall-comes-from-one-project-whose-timing-is-a-choice">The
+2031 shortfall comes from one project whose timing is a choice</h2>
+<p>The draft plan’s trouble years come mostly from the <strong>fire flow
+and fire hydrant spacing project</strong>: design of $636,000 in 2030
+and construction of <strong>$7.28 million in 2031</strong>, paid with a
+$5.98 million revenue bond in one scenario or $2.64 million of debt plus
+a grant in the other (<a
+href="https://nederlandco.civicweb.net/document/131364/">draft 10-year
+water project list</a>; <a
+href="https://nederlandco.civicweb.net/document/131747/">draft water
+plan</a>). The Aug. 18 presentation says it is “Based on the results of
+2024 Water Model,” targets 4-inch and some 6-inch lines “that prevent
+fire flow above 1,000 GPM,” adds about 30 hydrants to bring spacing
+below 600 feet, and “Also replaces aging pipe and addresses freezing
+issues” (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=24">Aug. 18,
+2026, presentation, p. 24</a>). No record found describes it as required
+by a regulator. Its scale and timing are a service-level choice for the
+Board; it could be phased over several years or wait for grant money,
+which would ease 2031–2033 and leave more room for a loan.</p>
+<p>Other projects whose timing the plan’s own descriptions leave
+open:</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Project</th>
+<th>Year and cost</th>
+<th>What the plan says</th>
+<th>Timing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Big Springs high-service pump</td>
+<td>2028, $108,000</td>
+<td>A “Barrier to fire flow even if water mains were made larger” (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=30">p. 30</a>)</td>
+<td>Could move with the fire-flow project</td>
+</tr>
+<tr>
+<td>Raw water storage feasibility study</td>
+<td>2027, $208,000</td>
+<td>Tied to a Colorado Water Plan grant application due in December;
+construction ($5.5 million) is outside the 10 years (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=17">p. 17</a>)</td>
+<td>Could wait unless the grant is awarded</td>
+</tr>
+<tr>
+<td>Community Center / Forest Road main extension</td>
+<td>2027, $115,000</td>
+<td>“Approximately 600 feet of new water main on Forest road and two
+fire hydrants” (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=31">p. 31</a>)</td>
+<td>A new extension, not a repair</td>
+</tr>
+<tr>
+<td>Backup wells (three)</td>
+<td>2028, 2030, 2032; $135,000–$158,000 each</td>
+<td>Redevelop wells the Town used before; the membrane replacement is
+“Best to wait until after a well is developed” (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=20">pp. 20–21</a>)</td>
+<td>Could be spread out</td>
+</tr>
+<tr>
+<td>Trucks (jet/vac, fleet, dump)</td>
+<td>2029–2035</td>
+<td>Mostly used trucks replacing 1990s–2000s vehicles (<a
+href="https://nederlandco.civicweb.net/document/131366/#page=32">p. 32</a>)</td>
+<td>Flexible</td>
+</tr>
+</tbody>
+</table></div>
+<p>Items tied to permits or equipment condition, such as membrane
+permitting ($21,000), SCADA ($52,000), pump rehabilitation ($31,000),
+generators, and meters, are not in this group. Deferring the Forest Road
+extension and the storage study would lower 2027 Water capital from
+about $534,000 to about $211,000. These are observations from the plan’s
+own descriptions, not an engineering judgment; the plans are still the
+Sept. 1 drafts, and staff asked the Board then for direction on the mix
+of cash, debt, and grants (<a
+href="https://nederlandco.civicweb.net/document/131745/">Sept. 1, 2026,
+memo</a>).</p>
+<h2 id="what-would-settle-each-open-question">What would settle each
+open question</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Open question</th>
+<th>What would settle it</th>
+<th>Documents to request</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the state loan restricts: pledge, reserve, transfers,
+enterprise status</td>
+<td>The loan agreement’s Pledged Property definition, rate covenant,
+reserve covenant, and any limit on transfers</td>
+<td>June 15, 2009, CWRPDA drinking-water loan agreement with all
+exhibits; the 2009 authorizing ordinance (not in the archive; likely
+numbered 671–674); the 2012 loan amendments approved by Ord. 711 (Town
+Clerk, or CWRPDA by records request)</td>
+</tr>
+<tr>
+<td>Whether the Town has complied and what was certified</td>
+<td>Auditor’s yearly no-default reports to CWRPDA, which the typical
+agreement requires</td>
+<td>Auditor covenant-compliance letters to CWRPDA, 2010–2025; CWRPDA
+borrower reviews</td>
+</tr>
+<tr>
+<td>How the $306,250 was set and why it rose from $120,000</td>
+<td>The calculation and the covenant section it relies on</td>
+<td>Finance or auditor workpaper for the 2025 “Restricted by Debt
+Covenant” amount</td>
+</tr>
+<tr>
+<td>Whether Ord. 831 could drop the 1998 and 2012 purpose without a
+vote</td>
+<td>A written legal opinion on Secs. 4-32, 4-57, and 4-58, Ord. 710, and
+Res. 2022-37 §2</td>
+<td>Town Attorney’s opinion and the Kaplan Kirsch second opinion that
+staff describe; any 2022 drafting notes on Ord. 831</td>
+</tr>
+<tr>
+<td>Whether PIFs are land development charges</td>
+<td>A legal opinion on C.R.S. 29-1-802 and 29-1-803, and a PIF account
+history</td>
+<td>Any PIF account, 29-1-803 report, or ledger detail for GL
+50454830</td>
+</tr>
+<tr>
+<td>How much of the cash is each source</td>
+<td>A source-by-source breakdown by the auditor or Treasurer</td>
+<td>The “comprehensive analysis of available, unrestricted, and
+unencumbered” funds that staff promised for early 2027</td>
+</tr>
+<tr>
+<td>Whether Water can afford a transfer</td>
+<td>The draft 10-year plan rerun from the corrected 2026 cash, with and
+without the transfer</td>
+<td>Updated water financial plan model; Board direction on reserve
+target (25% or 50%)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-the-citizen-plan-handles-the-water-fund">How the Citizen
+Plan handles the Water Fund</h2>
+<p>The Citizen Plan Town budget lends from the Water Fund instead of
+transferring, with the loan set at the amount still needed after its
+savings and the other two loans: <strong>$319,574 expected, capped at
+$750,000</strong>, the top of this report’s middle range (Reading 3,
+Method A: $745,994). Under the plan’s loan resolution, the General
+Fund’s use of other funds’ pooled cash during 2027 is treated as
+advances drawn from the Community Center Fund first, then Sewer, then
+Water, with interest from each advance; the General Fund may not use
+Water’s share of the pooled cash until the Town Attorney and the auditor
+have reported in writing, by March 31, 2027; and the loans are settled
+at the end of 2027. Repayment goes to Sewer first, then Water, then the
+Community Center, and the resolution requires Water to be repaid in full
+before its fire-flow project begins. In the plan’s budget worksheets,
+Water is repaid in 2030 if the County bills the Town for two of the
+three Sheriff’s deputies, before its draft plan falls below its reserve
+in 2031–2033 because of the fire-flow project; if the County bills all
+three, Water is repaid in 2033, so the loan would add to that shortfall
+in 2031–2032 unless the project moves.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The question is not whether the Board may move money between funds.
+It may, by resolution, subject to “other ordinances or laws,” as Sec.
+4-11 and staff’s own Res. 2026-33 both say. The question is what the
+Water Fund’s money is. The audits speak to that question: since 2008,
+Water’s customers have paid roughly its operating costs and no more,
+while a voter-dedicated sales tax and building-permit tap fees supplied
+most of what is now in the bank. Any reading that follows each dollar to
+its stated purpose leaves well under $879,178 free to move, and the
+Town’s own draft water plan leaves nothing.</p>
+<p>That points to a sequence rather than a number. The loan agreement,
+the auditor’s covenant letters, and a written opinion on Ord. 831 can
+each be obtained before any transfer is made at the end of 2027, and
+each would narrow the range above sharply. Until then, the records
+support treating Water’s cash as lendable at interest, as the Town has
+done before, more readily than as transferable for good.</p>
+
+</div>
+<footer><a href="citizen-plan.html">The full plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+</main>

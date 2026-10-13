@@ -1,0 +1,182 @@
+<title>Object to the 2027 Budget</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.boards>section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem}
+@media (max-width:700px){.boards{grid-template-columns:1fr}}
+.boards h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk b{font:600 12px var(--mono);color:var(--accent);padding-top:.15rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+.big div{background:var(--accent-soft);border-radius:6px;padding:.5rem .7rem}
+.big strong{display:block;font-size:1.5rem;line-height:1.1}
+.big span{font-size:.85rem}
+details{border-top:1px solid var(--line);padding:.4rem 0}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.3rem}
+.files a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2rem;margin:.45rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.docs{list-style:none;padding:0}.docs li{padding:.3rem 0;border-top:1px solid var(--line)}.docs li:first-child{border-top:0}
+</style>
+<style>.dl a{margin-right:1rem}.ws table{font-variant-numeric:tabular-nums}.ws td.n,.ws th.n{text-align:right;white-space:nowrap}.ws h2{margin-top:1.6rem}.steps-doc blockquote{margin:.4rem 0 .8rem;padding:.4rem .9rem;border-left:3px solid var(--accent);background:var(--surface)}</style><style>.key{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:.6rem 1rem;margin:.8rem 0;max-width:80ch}.key p{margin:.2rem 0;max-width:none}.tmpl{font-style:italic}ol.steps{max-width:80ch;padding-left:1.6rem}ol.steps li{margin:.3rem 0}.letter{border:1px solid var(--rule,#ccc);border-radius:6px;padding:.4rem 1.2rem;max-width:80ch}.letter h4{margin:1.1rem 0 .3rem}.muted{color:var(--muted)}.letter table{border-collapse:collapse;margin:.5rem 0 .8rem;font-size:.92em}.letter th,.letter td{padding:.3rem .5rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule,#ccc)}.letter th{border-bottom:2px solid var(--rule,#999)}.letter .tw{overflow-x:auto}</style>
+<main class="page">
+<p class="back"><a href="citizen-plan.html">&larr; The Citizen Plan</a></p>
+<p class="eyebrow">Citizen plan &middot; the 2027 budget vote</p>
+<h1>Object to the 2027 Budget</h1>
+<p class="sub">Dallas Masters, Nederland resident. Updated Dec. 14, 2026; first version Dec. 13. Not a Town document or legal advice.</p>
+<p class="lede">The Board of Trustees is scheduled to adopt the 2027 Town budget on Tues., Dec. 15, 2026, at 7 p.m. Staff posted the revised budget on Mon., Dec. 14. It lowers the Water transfer to $230,000, the Citizen Plan&rsquo;s figure, but still moves $1,990,195 out of the Community Center, Sewer, and Water funds, and the General Fund ends 2027 with nothing above its emergency reserve (<a href="https://eldorarecord.org/citizen-plan-dec15.html">what to resolve</a>). Under the Town&rsquo;s own budget notice, any Nederland elector &ldquo;may file or register objections to the proposed budgets&rdquo; by emailing the Board &ldquo;at any time prior to final adoption&rdquo; (<a href="https://nederlandco.civicweb.net/document/133957/">public notice, CivicWeb 133957</a>). Below is my objection to the Board and the Town Manager, and <a href="#followup">a follow-up</a> on how little cash three funds would have left for emergencies. You are welcome to use them, or any ideas from them, to file your own.</p>
+<div class="steps-doc">
+<h2 id="how">How to file your own objection</h2>
+<ol class="steps">
+<li><strong>Email the Board</strong> at <b>bot@nederlandco.org</b> before the vote on Tues., Dec. 15. To have it included in the meeting record, copy the Town Clerk at <b>townclerk@nederlandco.org</b> and ask that it be included.</li>
+<li><strong>Say that it is a formal objection</strong> to the proposed 2027 budget, and that you are a Nederland elector.</li>
+<li><strong>Name the issues that matter to you</strong>, in your own words. A few sentences is enough. Copying the letter below in full is fine too, but a short letter in your own words often carries more weight.</li>
+<li><strong>Or object in person</strong> during public comment at the Dec. 15 meeting, 7 p.m.</li>
+</ol>
+<div class="key"><p><strong>A short objection you can adapt:</strong></p>
+<p class="tmpl">Mayor and Trustees: As a Nederland elector, I formally object to the proposed 2027 Town budget. The final figures were posted on Monday, Dec. 14, the day before the vote, too late for residents to review the budget the Board will adopt. The General Fund ends 2027 with nothing above its emergency reserve, yet the budget counts about $399,000 of Eldora fee reductions that no posted document shows, and it moves almost $2 million out of the Community Center, Sewer, and Water funds with no obligation to pay it back. I ask the Board not to adopt the budget until the figures have been public long enough to review, to count only fee reductions the firms have signed, and to make any money taken from those funds a loan repaid with interest. Please include this objection in the record of the Dec. 15 meeting. [Your name], Nederland</p></div>
+<p class="prose">The issues, with sources, are summarized in <a href="https://eldorarecord.org/citizen-plan-dec15.html">What to Resolve Before the Dec. 15 Budget Vote</a>, and the full list is in <a href="citizen-plan-errors.html">Errors in Staff&rsquo;s 2027 Budgets</a>.</p>
+<h2 id="letter">My objection</h2>
+<p class="prose muted">To: Mayor and Board of Trustees; Miranda Gordon, Town Manager. Copy: Town Clerk. Subject: Formal objection to the proposed 2027 Town budget and the adoption process (Dec. 15 agenda item 8.3).</p>
+<div class="letter">
+<p>Mayor Sterling, Trustees, and Ms. Gordon,</p>
+
+<p>As the Town&rsquo;s budget notice provides, any interested elector &ldquo;may file or register objections to the proposed budgets&rdquo; by email &ldquo;at any time prior to final adoption&rdquo; (<a href="https://nederlandco.civicweb.net/document/133957/">public notice, CivicWeb 133957</a>). As a Nederland elector, I object to the proposed 2027 Town budget scheduled for adoption on Tues., Dec. 15 (agenda item 8.3), and to the process by which it is being adopted. I ask the Town Clerk to include this objection in the record of the Dec. 15 meeting.</p>
+
+<p>The issues below are summarized, with sources, at <a href="https://eldorarecord.org/citizen-plan-dec15.html">What to Resolve Before the Dec. 15 Budget Vote</a>, and the full list is at <a href="citizen-plan-errors.html">Errors in Staff&rsquo;s 2027 Budgets</a>. Some may be fixed in the revised figures due Monday; I will check them when they are posted.</p>
+
+<h4>1. Objection to the process: the budget the Board will adopt is not available to the public</h4>
+<p>The Dec. 15 packet contains only a one-page memo for the budget. It says revised figures and a summary of changes since Dec. 8 will be posted &ldquo;by Monday, December 14,&rdquo; the day before the vote (<a href="https://nederlandco.civicweb.net/document/134277/">Dec. 15 budget memo</a>). The amendment staff described to the Board in emails on Dec. 8, which moves $900,000 from Water, $908,355 from Sewer, and $750,000 from the Community Center, has never been posted as tables. The Dec. 8 public hearing was held on figures that have since changed. If the revised budget is posted Monday night, residents will have less than one day, and no hearing, to read the budget the Board adopts, and the Board itself will have little more.</p>
+<p><strong>I ask</strong> that the Board not adopt the budget until the final figures, the summary of changes, and the adoption resolutions have been available to the public long enough to be read and commented on. If more time is needed, the Board could hold a special meeting later in December.</p>
+
+<h4>2. The Water transfer likely isn&rsquo;t allowed</h4>
+<p>Staff&rsquo;s budget takes $900,000 from the Water Fund ($879,178 in the posted tables). On the most likely reading of the Town&rsquo;s records, Water has about $230,000 that could be transferred without a vote of the people, and none if the $306,250 its state loan requires is kept separately. Most of Water&rsquo;s cash is sales tax voters dedicated to water debt in 1998 and 2012, tap fees, and the interest on them. Town Code Sec. 4-58 says the use of that sales tax can&rsquo;t be changed without a vote, and staff&rsquo;s own draft Resolution 2026-33 says transfers must respect &ldquo;restrictions on voter-dedicated revenues&rdquo; (<a href="https://nederlandco.civicweb.net/document/133958/#page=77">Dec. 8 packet, p. 77</a>). Without the Water money, staff&rsquo;s budget is $670,000 to $900,000 short, and Sewer and the Community Center can&rsquo;t make up the difference. (<a href="https://eldorarecord.org/citizen-plan-dec15.html#water">How it&rsquo;s figured</a>; <a href="citizen-plan-research-water.html">Water Fund research</a>.)</p>
+<p><strong>I ask</strong> that the Board not adopt a budget that counts the Water money until the Town Attorney answers in writing: whether Ord. 831 (2022) ended the voters&rsquo; dedications; whether the tap fees must be kept for capital (C.R.S. 29-1-803); whether interest stays with the money that earned it; and what the state loan agreement requires. Otherwise, any money from Water should be a loan with interest and a written repayment schedule.</p>
+
+<h4>3. The transfers are already happening, not just at the end of 2027</h4>
+<p>Staff say the transfers would not occur until the end of 2027 (<a href="https://nederlandco.civicweb.net/document/134119/">CivicWeb 134119</a>). But the Town keeps every fund&rsquo;s cash in one pooled account, and the General Fund&rsquo;s share was already &minus;$105,870 on Sept. 30, 2026 (<a href="https://nederlandco.civicweb.net/document/133492/#page=8">September financial report, p. 8</a>). Its bills, including the Eldora bills, are being paid now with other funds&rsquo; cash, most of which is Water&rsquo;s and Sewer&rsquo;s, and by the Citizen Plan&rsquo;s estimate it will use about $1.76 million to $2.2 million of their cash during 2027. A year-end transfer would only make permanent what has already been spent. If the Water transfer isn&rsquo;t allowed, the money will already be gone. (<a href="https://eldorarecord.org/citizen-plan-dec15.html#repay">Details</a>; <a href="citizen-plan-research-cash-timing.html">cash timing research</a>.)</p>
+<p><strong>I ask</strong> that staff state which funds&rsquo; pooled cash is covering the General Fund and how much, report it monthly, and that the Board decide which funds may be used, and on what terms, before the money is spent.</p>
+
+<h4>4. Other issues to resolve before the vote</h4>
+<ul>
+<li><strong>Federal ARPA money.</strong> About $138,058 of the Town&rsquo;s $385,319 was unspent at the end of 2025, and no 2026 charge appears to meet Treasury&rsquo;s Dec. 31, 2024, deadline. The budget has no line for returning it. (<a href="citizen-plan-errors.html#d2">Details</a>; <a href="citizen-plan-research-arpa.html">ARPA research</a>.)</li>
+<li><strong>Staff time.</strong> The budget drops the General Fund&rsquo;s $236,345 credit for staff time spent on the Community Center, Water, and Sewer, but the General Fund departments that time comes from cut personnel costs by only about $125,000. Staff should show the allocation by position. (<a href="citizen-plan-errors.html#c1">Details</a>.)</li>
+<li><strong>Community Center Fund.</strong> The posted budget ends the fund at &minus;$27,861, which C.R.S. 29-1-103(2) doesn&rsquo;t allow; the amendment&rsquo;s fix hasn&rsquo;t been posted. The audit also lists the fund&rsquo;s whole balance as restricted. (<a href="citizen-plan-errors.html#n1">Details</a>; <a href="citizen-plan-research-community-center.html">Community Center research</a>.)</li>
+<li><strong>Health &amp; Human Services Fund.</strong> Town Code Sec. 4-156 requires at least 51% of the lodging tax, $28,795; the budget sends $23,000. (<a href="citizen-plan-errors.html#n2">Details</a>.)</li>
+</ul>
+
+<h4>5. Errors from my Dec. 7 list that are still open</h4>
+<ul>
+<li><strong>Health &amp; Human Services transfers</strong> in and out still don&rsquo;t balance, by $24,539. (<a href="citizen-plan-errors.html#a3">A3</a>)</li>
+<li><strong>Labels:</strong> use tax is labeled as a transfer, a percent column shows &minus;100.0%, and two Visitor Center amounts differ by $9. (<a href="citizen-plan-errors.html#a5">A5</a>)</li>
+<li><strong>Kline Alvarado Veio amendment</strong> (consent item 3.5) makes the firm&rsquo;s future Eldora work payable by Sept. 30, 2027, whether or not bonds are issued, with no limit and no budget line. (<a href="citizen-plan-errors.html#e1">E1</a>)</li>
+</ul>
+<p>Staff corrected four items from my Dec. 7 list within a day, and I appreciate it.</p>
+
+<p>Our alternative, the <a href="citizen-plan.html">Citizen Plan</a>, is built on staff&rsquo;s own Dec. 8 line items and balances 2027 by saving first and lending the rest, to be repaid. Every report behind it is at <a href="citizen-plan-research.html">Research behind the Citizen Plan</a>.</p>
+
+<p>Thank you for considering this objection.</p>
+
+<p>Dallas Masters<br>Nederland resident</p>
+</div>
+<h2 id="followup">My follow-up: cash left for emergencies</h2>
+<p class="prose muted">To: Mayor and Board of Trustees; Miranda Gordon, Town Manager. Copy: Town Clerk. Subject: Follow-up to my budget objection: little or no cash left for emergencies in the Community Center, Sewer, and Water funds.</p>
+<div class="letter">
+<p>Mayor Sterling, Trustees, and Ms. Gordon,</p>
+
+<p>As a follow-up to my objection to the proposed 2027 budget, here is how much cash each fund that staff&rsquo;s budget transfers from would have left for unexpected expenses at the end of 2027. These are estimates from staff&rsquo;s Dec. 8 budget, with the transfers in staff&rsquo;s amendment: $750,000 from the Community Center, $908,355 from Sewer, and $900,000 from Water. I ask that this be included in the record with my objection.</p>
+
+<div class="tw"><table>
+<thead><tr>
+<th>Fund</th><th>Cash at end of 2027</th><th>Held by loan agreement</th><th>Left for unexpected expenses</th><th>Reserve target</th></tr></thead>
+<tbody>
+<tr><td>Community Center</td><td>about $22,000</td><td>none</td><td><strong>about $0 to $22,000</strong></td><td>$17,490 (3%) to $51,477 (one month)</td></tr>
+<tr><td>Sewer</td><td>about $212,000</td><td>$130,000</td><td><strong>about $82,000</strong></td><td>$156,669 (25%)</td></tr>
+<tr><td>Water</td><td>about $1,035,000</td><td>$306,250</td><td><strong>likely $0</strong> for an operating emergency ($729,000 on paper, nearly all dedicated)</td><td>$169,344 (25%)</td></tr>
+</tbody></table></div>
+
+<ul>
+<li><strong>Community Center:</strong> almost no cash for a repair or a drop in revenue. Its cash runs about $24,000 lower at year-end, because December sales tax comes in January. With the posted $800,000 transfer, the fund ends 2027 below zero.</li>
+<li><strong>Sewer:</strong> about half of a 25% operating reserve. On the Town&rsquo;s draft sewer plan, corrected for the 2026 repayment, nothing would be left after the $130,000 the loan agreement holds back.</li>
+<li><strong>Water:</strong> likely no non-dedicated cash for an operating emergency. On the most likely reading of the Town&rsquo;s records, Water has about $230,000 that isn&rsquo;t voter-dedicated sales tax or tap fees, and a $900,000 transfer would use all of it and about $670,000 of dedicated money. What is left can pay for water debt and capital work, not operating costs, and the draft water plan needs it for fire-flow work by 2030&ndash;2031.</li>
+<li><strong>During the year, there is even less.</strong> These are year-end figures. The General Fund draws on the same pooled cash all year, about $1.76 million to $2.2 million by late 2027 on the Citizen Plan&rsquo;s estimate, so a main break, a pump failure, or a drop in revenue in mid-2027 would come when these funds&rsquo; cash is already being used to pay General Fund bills.</li>
+</ul>
+
+<p>If staff&rsquo;s budget is adopted as proposed, the three funds would have little or no money for an emergency, and any emergency would add to the General Fund&rsquo;s shortfall instead of being covered by the fund&rsquo;s own reserve. <strong>I ask</strong> that before adopting the budget the Board ask staff for each fund&rsquo;s projected ending cash and reserve after the transfers, and what the Town would do if one of these funds faced an emergency in 2027.</p>
+
+<p>The table and sources are at <a href="https://eldorarecord.org/citizen-plan-dec15.html#cushion">What to Resolve Before the Dec. 15 Budget Vote</a>; the fund reports are at <a href="citizen-plan-research.html">Research behind the Citizen Plan</a>. I will update the figures when the revised budget is posted Monday.</p>
+
+<p>Thank you,</p>
+
+<p>Dallas Masters<br>Nederland resident</p>
+</div>
+
+</div>
+<footer><a href="citizen-plan.html">The full plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+</main>

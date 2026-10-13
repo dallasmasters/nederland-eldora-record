@@ -1,0 +1,301 @@
+model_version,run,deal,test,within_40_years_pct,money_reaches_town_within_10_years_pct,within_20_years_pct,within_30_years_pct,investors_paid_nothing_left_pct,misses_main_bond_payment_within_30_years_pct,income_short_within_10_years_pct,money_before_any_shortfall_pct,income_ratio_fourth_year_median,all_bonds_paid_within_30_years_pct
+2.0,e_1_10,May 2026 deal,Starting earnings $10M,,0,0.18,1.59,27.19,71.22,98.22,0.4,0.877,
+2.0,e_1_11,May 2026 deal,Starting earnings $11M,,0,0.53,3.42,36.09,60.49,93.94,1.2,0.98,
+2.0,e_1_12,May 2026 deal,Starting earnings $12M,,0,1.38,6.98,43.92,49.11,84.9,3.16,1.085,
+2.0,e_1_13,May 2026 deal,Starting earnings $13M,,0.04,3.65,13.36,48.45,38.18,71.27,7.08,1.188,
+2.0,e_1_14,May 2026 deal,Starting earnings $14M,,0.18,8.84,22.29,49.19,28.52,56.31,13.87,1.29,
+2.0,e_1_15,May 2026 deal,Starting earnings $15M,,0.74,17.69,33.94,45.27,20.79,43.06,23.42,1.39,
+2.0,e_1_16,May 2026 deal,Starting earnings $16M,,2.58,30.01,46.5,38.77,14.73,32.84,34.7,1.487,
+2.0,e_1_17,May 2026 deal,Starting earnings $17M,,6.82,44.17,58.48,31.25,10.27,25.26,46.37,1.583,
+2.0,e_1_18,May 2026 deal,Starting earnings $18M,,14.69,57.59,68.58,24.09,7.34,19.71,57.2,1.677,
+2.0,e_1_19,May 2026 deal,Starting earnings $19M,,25.95,69.17,76.74,17.85,5.44,15.69,66.61,1.769,
+2.0,e_1_20,May 2026 deal,Starting earnings $20M,,39.43,78.32,83.23,12.71,4.13,12.53,74.7,1.861,
+2.0,e_2_10,2027: the resort pays for all capital projects,Starting earnings $10M,,0,0.11,1.12,24.04,74.84,99.19,0.23,0.795,
+2.0,e_2_11,2027: the resort pays for all capital projects,Starting earnings $11M,,0,0.31,2.49,32.62,64.89,97.22,0.78,0.89,
+2.0,e_2_12,2027: the resort pays for all capital projects,Starting earnings $12M,,0,0.82,5.12,40.85,54.03,91.98,2.11,0.986,
+2.0,e_2_13,2027: the resort pays for all capital projects,Starting earnings $13M,,0.01,2.21,9.61,47.2,43.19,82.61,4.65,1.081,
+2.0,e_2_14,2027: the resort pays for all capital projects,Starting earnings $14M,,0.06,5.31,16.72,50.04,33.23,69.95,9.49,1.175,
+2.0,e_2_15,2027: the resort pays for all capital projects,Starting earnings $15M,,0.21,11.34,26.06,48.84,25.11,56.84,16.82,1.266,
+2.0,e_2_16,2027: the resort pays for all capital projects,Starting earnings $16M,,0.74,20.48,36.85,44.29,18.86,45.18,26.02,1.356,
+2.0,e_2_17,2027: the resort pays for all capital projects,Starting earnings $17M,,2.17,31.74,47.86,37.94,14.2,35.69,36.02,1.443,
+2.0,e_2_18,2027: the resort pays for all capital projects,Starting earnings $18M,,5.42,43.92,58.13,31.09,10.78,28.67,45.87,1.529,
+2.0,e_2_19,2027: the resort pays for all capital projects,Starting earnings $19M,,11.07,55.29,66.83,24.85,8.32,23.29,55.03,1.613,
+2.0,e_2_20,2027: the resort pays for all capital projects,Starting earnings $20M,,19.43,65.46,73.94,19.51,6.56,19.14,63.03,1.697,
+2.0,e_3_10,"2027: $20M in donations, and the resort pays the rest",Starting earnings $10M,,0,0.2,1.71,23.46,74.83,99.19,0.3,0.795,
+2.0,e_3_11,"2027: $20M in donations, and the resort pays the rest",Starting earnings $11M,,0,0.6,3.66,31.54,64.8,97.14,1.01,0.89,
+2.0,e_3_12,"2027: $20M in donations, and the resort pays the rest",Starting earnings $12M,,0.01,1.68,7.14,39.17,53.69,91.64,2.81,0.986,
+2.0,e_3_13,"2027: $20M in donations, and the resort pays the rest",Starting earnings $13M,,0.02,4.39,13.34,44.68,41.98,81.57,6.59,1.081,
+2.0,e_3_14,"2027: $20M in donations, and the resort pays the rest",Starting earnings $14M,,0.08,9.85,22.79,46.5,30.72,67.83,13.39,1.175,
+2.0,e_3_15,"2027: $20M in donations, and the resort pays the rest",Starting earnings $15M,,0.33,18.88,34.35,44.14,21.5,53.75,22.83,1.267,
+2.0,e_3_16,"2027: $20M in donations, and the resort pays the rest",Starting earnings $16M,,1.14,30.8,46.48,38.6,14.92,41.69,33.58,1.357,
+2.0,e_3_17,"2027: $20M in donations, and the resort pays the rest",Starting earnings $17M,,3.17,43.86,57.94,31.73,10.34,32.13,44.59,1.447,
+2.0,e_3_18,"2027: $20M in donations, and the resort pays the rest",Starting earnings $18M,,7.45,56.17,67.52,24.97,7.51,25.25,54.69,1.535,
+2.0,e_3_19,"2027: $20M in donations, and the resort pays the rest",Starting earnings $19M,,14.35,66.71,75.09,19.31,5.6,20.27,63.27,1.623,
+2.0,e_3_20,"2027: $20M in donations, and the resort pays the rest",Starting earnings $20M,,23.97,75.22,81.03,14.76,4.22,16.47,70.59,1.711,
+2.0,e_4_10,"2027: $20M in donations, and bonds pay the rest",Starting earnings $10M,,0,0.08,0.48,33.38,66.14,98.49,0.22,0.824,
+2.0,e_4_11,"2027: $20M in donations, and bonds pay the rest",Starting earnings $11M,,0,0.26,1.23,44.49,54.28,94.78,0.72,0.925,
+2.0,e_4_12,"2027: $20M in donations, and bonds pay the rest",Starting earnings $12M,,0.01,0.69,2.9,55.09,42.02,86.48,1.97,1.027,
+2.0,e_4_13,"2027: $20M in donations, and bonds pay the rest",Starting earnings $13M,,0.05,1.96,6.17,63.56,30.27,73.42,4.59,1.128,
+2.0,e_4_14,"2027: $20M in donations, and bonds pay the rest",Starting earnings $14M,,0.19,4.73,11.89,67.89,20.23,58.14,9.54,1.227,
+2.0,e_4_15,"2027: $20M in donations, and bonds pay the rest",Starting earnings $15M,,0.69,10,20.51,66.29,13.2,44.27,17.23,1.324,
+2.0,e_4_16,"2027: $20M in donations, and bonds pay the rest",Starting earnings $16M,,2.11,18.09,30.83,60.78,8.39,33.27,26.97,1.418,
+2.0,e_4_17,"2027: $20M in donations, and bonds pay the rest",Starting earnings $17M,,5.43,28.16,41.93,52.71,5.36,25.09,37.78,1.511,
+2.0,e_4_18,"2027: $20M in donations, and bonds pay the rest",Starting earnings $18M,,11.3,39.01,52.48,43.93,3.58,19.46,48.07,1.601,
+2.0,e_4_19,"2027: $20M in donations, and bonds pay the rest",Starting earnings $19M,,19.88,49.54,62.16,35.3,2.55,15.38,57.73,1.69,
+2.0,e_4_20,"2027: $20M in donations, and bonds pay the rest",Starting earnings $20M,,30.11,59.17,70.33,27.8,1.86,12.31,66.13,1.778,
+2.0,e_5_10,"2027: $20M in donations, and the rest is optional",Starting earnings $10M,,0,0.69,3.41,30.45,66.14,98.49,0.7,0.824,
+2.0,e_5_11,"2027: $20M in donations, and the rest is optional",Starting earnings $11M,,0,1.92,7.02,38.71,54.28,94.78,2.29,0.925,
+2.0,e_5_12,"2027: $20M in donations, and the rest is optional",Starting earnings $12M,,0.01,4.91,13.4,44.58,42.02,86.48,5.82,1.027,
+2.0,e_5_13,"2027: $20M in donations, and the rest is optional",Starting earnings $13M,,0.05,11.06,23.31,46.42,30.27,73.42,12.67,1.128,
+2.0,e_5_14,"2027: $20M in donations, and the rest is optional",Starting earnings $14M,,0.19,21.3,35.96,43.82,20.22,58.14,22.81,1.227,
+2.0,e_5_15,"2027: $20M in donations, and the rest is optional",Starting earnings $15M,,0.69,34.79,49.23,37.57,13.19,44.27,34.77,1.324,
+2.0,e_5_16,"2027: $20M in donations, and the rest is optional",Starting earnings $16M,,2.11,49.08,61.77,29.84,8.39,33.27,47.02,1.418,
+2.0,e_5_17,"2027: $20M in donations, and the rest is optional",Starting earnings $17M,,5.43,62.11,71.97,22.68,5.35,25.09,58.25,1.511,
+2.0,e_5_18,"2027: $20M in donations, and the rest is optional",Starting earnings $18M,,11.3,72.52,79.59,16.84,3.58,19.46,67.36,1.601,
+2.0,e_5_19,"2027: $20M in donations, and the rest is optional",Starting earnings $19M,,19.9,80.14,85.04,12.43,2.53,15.38,74.47,1.69,
+2.0,e_5_20,"2027: $20M in donations, and the rest is optional",Starting earnings $20M,,30.18,85.72,89.21,8.94,1.85,12.31,80.21,1.778,
+2.0,g_100_3,"2027: $20M in donations, and the resort pays the rest",Price $100M,,4.94,25.55,33.8,38.55,27.65,54.6,26.15,1.323,33.52
+2.0,g_100_4,"2027: $20M in donations, and bonds pay the rest",Price $100M,,7.08,13.63,22.48,58.16,19.37,47.07,20.48,1.381,21.91
+2.0,g_100_5,"2027: $20M in donations, and the rest is optional",Price $100M,,7.09,37.89,46.08,34.56,19.37,47.07,36.31,1.381,45.71
+2.0,g_105_3,"2027: $20M in donations, and the resort pays the rest",Price $105M,,2.77,20.8,29.67,39.43,30.9,60.13,22.05,1.253,29.52
+2.0,g_105_4,"2027: $20M in donations, and bonds pay the rest",Price $105M,,4.16,10.73,18.92,58.96,22.13,52.58,16.95,1.307,18.69
+2.0,g_105_5,"2027: $20M in donations, and the rest is optional",Price $105M,,4.16,32.52,41.46,36.42,22.13,52.58,31.47,1.307,41.22
+2.0,g_110_3,"2027: $20M in donations, and the resort pays the rest",Price $110M,,1.46,16.64,25.85,39.82,34.33,65.58,18.36,1.19,25.79
+2.0,g_110_4,"2027: $20M in donations, and bonds pay the rest",Price $110M,,2.35,8.72,15.91,58.93,25.16,58.2,14.01,1.241,15.82
+2.0,g_110_5,"2027: $20M in donations, and the rest is optional",Price $110M,,2.35,27.32,37.03,37.81,25.16,58.2,26.86,1.241,36.88
+2.0,g_115_3,"2027: $20M in donations, and the resort pays the rest",Price $115M,,0.74,13.05,22.46,39.73,37.8,70.75,15.13,1.133,22.43
+2.0,g_115_4,"2027: $20M in donations, and bonds pay the rest",Price $115M,,1.26,6.86,13.3,58.48,28.23,63.67,11.47,1.182,13.26
+2.0,g_115_5,"2027: $20M in donations, and the rest is optional",Price $115M,,1.26,22.48,32.65,39.13,28.23,63.67,22.68,1.182,32.56
+2.0,g_120_3,"2027: $20M in donations, and the resort pays the rest",Price $120M,,0.36,9.97,19.2,39.35,41.45,75.45,12.33,1.081,19.19
+2.0,g_120_4,"2027: $20M in donations, and bonds pay the rest",Price $120M,,0.61,5.46,11.07,57.34,31.59,68.92,9.32,1.127,11.05
+2.0,g_120_5,"2027: $20M in donations, and the rest is optional",Price $120M,,0.61,18.28,28.69,39.72,31.59,68.92,18.94,1.127,28.64
+2.0,g_50_3,"2027: $20M in donations, and the resort pays the rest",Price $50M,,87.85,91.45,91.72,3.98,6.23,10.97,88.8,3.043,72.84
+2.0,g_50_4,"2027: $20M in donations, and bonds pay the rest",Price $50M,,35.36,82.12,87.7,10.62,2,6.72,86.42,3.13,70.44
+2.0,g_50_5,"2027: $20M in donations, and the rest is optional",Price $50M,,75.96,93.46,94.33,4,2,6.72,92.17,3.13,86.97
+2.0,g_55_3,"2027: $20M in donations, and the resort pays the rest",Price $55M,,82.28,86.53,86.97,7,7.57,13.52,83.59,2.691,69.38
+2.0,g_55_4,"2027: $20M in donations, and bonds pay the rest",Price $55M,,45.07,81.63,85.75,11.64,2.91,9.33,84.08,2.81,63.82
+2.0,g_55_5,"2027: $20M in donations, and the rest is optional",Price $55M,,75.57,90.11,91.45,5.94,2.91,9.33,88.65,2.81,83.25
+2.0,g_60_3,"2027: $20M in donations, and the resort pays the rest",Price $60M,,74.16,79.94,80.73,11.36,8.91,16.54,76.91,2.413,65.99
+2.0,g_60_4,"2027: $20M in donations, and bonds pay the rest",Price $60M,,52.7,76.84,80.83,15.46,3.99,12.07,78.94,2.524,57.4
+2.0,g_60_5,"2027: $20M in donations, and the rest is optional",Price $60M,,72.2,85.37,87.29,9,3.99,12.07,83.8,2.524,79.25
+2.0,g_65_3,"2027: $20M in donations, and the resort pays the rest",Price $65M,,63.97,72.24,73.59,16.41,10.57,20.05,69.3,2.186,62.47
+2.0,g_65_4,"2027: $20M in donations, and bonds pay the rest",Price $65M,,54.7,69.08,73.48,21.39,5.3,15.14,71.44,2.287,51.35
+2.0,g_65_5,"2027: $20M in donations, and the rest is optional",Price $65M,,65.02,79.34,82.08,12.8,5.3,15.14,77.92,2.287,75.46
+2.0,g_70_3,"2027: $20M in donations, and the resort pays the rest",Price $70M,,52.48,64.22,66.39,21.45,12.43,23.85,61.51,1.999,58.95
+2.0,g_70_4,"2027: $20M in donations, and bonds pay the rest",Price $70M,,51.16,59.46,64.38,28.99,6.74,18.63,62.37,2.091,45.91
+2.0,g_70_5,"2027: $20M in donations, and the rest is optional",Price $70M,,55.43,72.75,76.46,16.9,6.74,18.63,71.45,2.091,71.67
+2.0,g_75_3,"2027: $20M in donations, and the resort pays the rest",Price $75M,,40.86,56.56,59.79,25.89,14.47,28.18,54.24,1.842,55.12
+2.0,g_75_4,"2027: $20M in donations, and bonds pay the rest",Price $75M,,43.48,48.99,54.88,36.83,8.37,22.45,52.91,1.925,41.12
+2.0,g_75_5,"2027: $20M in donations, and the rest is optional",Price $75M,,45,66.27,70.82,20.88,8.36,22.45,64.84,1.925,67.76
+2.0,g_80_3,"2027: $20M in donations, and the resort pays the rest",Price $80M,,29.9,49.35,53.69,29.64,16.71,32.99,47.45,1.708,50.88
+2.0,g_80_4,"2027: $20M in donations, and bonds pay the rest",Price $80M,,34.37,38.85,45.99,43.83,10.19,26.66,44.08,1.785,36.85
+2.0,g_80_5,"2027: $20M in donations, and the rest is optional",Price $80M,,34.86,60.26,65.54,24.29,10.19,26.66,58.54,1.785,63.54
+2.0,g_85_3,"2027: $20M in donations, and the resort pays the rest",Price $85M,,20.76,42.78,48.17,32.77,19.08,38.05,41.35,1.592,46.51
+2.0,g_85_4,"2027: $20M in donations, and bonds pay the rest",Price $85M,,25.31,29.81,38.15,49.69,12.17,31.29,36.23,1.663,32.75
+2.0,g_85_5,"2027: $20M in donations, and the rest is optional",Price $85M,,25.46,54.51,60.58,27.27,12.17,31.29,52.62,1.663,59.28
+2.0,g_90_3,"2027: $20M in donations, and the resort pays the rest",Price $90M,,13.58,36.57,42.98,35.33,21.7,43.48,35.66,1.491,42.11
+2.0,g_90_4,"2027: $20M in donations, and bonds pay the rest",Price $90M,,17.55,22.64,31.72,53.95,14.33,36.28,29.8,1.557,28.92
+2.0,g_90_5,"2027: $20M in donations, and the rest is optional",Price $90M,,17.6,48.98,55.7,29.97,14.33,36.28,46.97,1.557,54.86
+2.0,g_95_3,"2027: $20M in donations, and the resort pays the rest",Price $95M,,8.33,30.79,38.36,37.06,24.57,48.98,30.71,1.402,37.88
+2.0,g_95_4,"2027: $20M in donations, and bonds pay the rest",Price $95M,,11.42,17.36,26.55,56.62,16.83,41.59,24.59,1.464,25.24
+2.0,g_95_5,"2027: $20M in donations, and the rest is optional",Price $95M,,11.44,43.34,50.82,32.36,16.83,41.59,41.54,1.464,50.26
+2.0,h_100_3_10,"2027: $20M in donations, and the resort pays the rest","Price $100M; starting earnings $10M (12,000 futures)",,0,1.45,5.04,35.52,59.43,93.3,1.99,0.972,5.04
+2.0,h_100_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $100M; starting earnings $12.5M (12,000 futures)",,0.43,13.63,23.3,44.97,31.73,63.53,15.09,1.266,23.27
+2.0,h_100_3_15,"2027: $20M in donations, and the resort pays the rest","Price $100M; starting earnings $15M (12,000 futures)",,8.55,47.95,56.11,32.73,11.17,29.18,46.09,1.551,55.33
+2.0,h_100_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $100M; starting earnings $17.5M (12,000 futures)",,38.41,77.99,81.48,14.78,3.76,13.27,74.01,1.829,79.59
+2.0,h_100_3_20,"2027: $20M in donations, and the resort pays the rest","Price $100M; starting earnings $20M (12,000 futures)",,70.28,92.42,93.32,5.15,1.59,7.33,88.92,2.099,89.96
+2.0,h_100_4_10,"2027: $20M in donations, and bonds pay the rest","Price $100M; starting earnings $10M (12,000 futures)",,0.02,0.41,1.81,47.93,50.26,89.15,1.23,1.009,1.81
+2.0,h_100_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $100M; starting earnings $12.5M (12,000 futures)",,1.03,5.02,12.22,66.67,21.12,53.99,10.31,1.32,12.11
+2.0,h_100_4_15,"2027: $20M in donations, and bonds pay the rest","Price $100M; starting earnings $15M (12,000 futures)",,13.63,26.29,40.69,53.63,5.67,22.36,37.77,1.623,39.48
+2.0,h_100_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $100M; starting earnings $17.5M (12,000 futures)",,45.13,59.83,71.28,27.34,1.39,9.39,68.78,1.908,66.77
+2.0,h_100_4_20,"2027: $20M in donations, and bonds pay the rest","Price $100M; starting earnings $20M (12,000 futures)",,68.99,84.26,89.53,10.05,0.42,5.12,87.63,2.182,82.43
+2.0,h_100_5_10,"2027: $20M in donations, and the rest is optional","Price $100M; starting earnings $10M (12,000 futures)",,0.02,4.33,9.81,39.93,50.26,89.15,4.38,1.009,9.79
+2.0,h_100_5_12.5,"2027: $20M in donations, and the rest is optional","Price $100M; starting earnings $12.5M (12,000 futures)",,1.03,26.23,36.42,42.46,21.12,53.99,25.07,1.32,36.24
+2.0,h_100_5_15,"2027: $20M in donations, and the rest is optional","Price $100M; starting earnings $15M (12,000 futures)",,13.64,64.16,71.05,23.28,5.67,22.36,60.49,1.623,70.23
+2.0,h_100_5_17.5,"2027: $20M in donations, and the rest is optional","Price $100M; starting earnings $17.5M (12,000 futures)",,45.23,87.61,90.45,8.18,1.38,9.39,84.32,1.908,88.9
+2.0,h_100_5_20,"2027: $20M in donations, and the rest is optional","Price $100M; starting earnings $20M (12,000 futures)",,70.68,95.49,96.66,2.92,0.42,5.12,93.35,2.182,95.07
+2.0,h_110_3_10,"2027: $20M in donations, and the resort pays the rest","Price $110M; starting earnings $10M (12,000 futures)",,0,0.57,2.83,30.23,66.94,97.44,0.79,0.874,2.83
+2.0,h_110_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $110M; starting earnings $12.5M (12,000 futures)",,0.03,6.5,15.83,44.61,39.56,76.32,8.82,1.139,15.82
+2.0,h_110_3_15,"2027: $20M in donations, and the resort pays the rest","Price $110M; starting earnings $15M (12,000 futures)",,1.8,32.38,45.2,38.88,15.92,41.08,33.83,1.395,45.08
+2.0,h_110_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $110M; starting earnings $17.5M (12,000 futures)",,16.02,64.92,72.57,21.57,5.87,19.99,62.17,1.644,71.8
+2.0,h_110_3_20,"2027: $20M in donations, and the resort pays the rest","Price $110M; starting earnings $20M (12,000 futures)",,46.23,84.81,87.52,9.69,2.82,11.2,80.28,1.886,85.53
+2.0,h_110_4_10,"2027: $20M in donations, and bonds pay the rest","Price $110M; starting earnings $10M (12,000 futures)",,0,0.18,0.94,40.79,58.27,95.56,0.53,0.907,0.94
+2.0,h_110_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $110M; starting earnings $12.5M (12,000 futures)",,0.12,2.55,7.26,64.48,28.26,68.09,5.58,1.186,7.25
+2.0,h_110_4_15,"2027: $20M in donations, and bonds pay the rest","Price $110M; starting earnings $15M (12,000 futures)",,3.49,17.11,29.55,61.56,8.89,32.33,26.09,1.458,29.33
+2.0,h_110_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $110M; starting earnings $17.5M (12,000 futures)",,22.63,44.96,58.5,38.9,2.6,14.87,54.86,1.715,57.27
+2.0,h_110_4_20,"2027: $20M in donations, and bonds pay the rest","Price $110M; starting earnings $20M (12,000 futures)",,50.88,71.04,79.8,19.23,0.98,8.14,76.9,1.961,76.14
+2.0,h_110_5_10,"2027: $20M in donations, and the rest is optional","Price $110M; starting earnings $10M (12,000 futures)",,0,1.75,5.78,35.95,58.27,95.56,1.77,0.907,5.78
+2.0,h_110_5_12.5,"2027: $20M in donations, and the rest is optional","Price $110M; starting earnings $12.5M (12,000 futures)",,0.12,15.42,26.63,45.12,28.26,68.09,15.68,1.186,26.61
+2.0,h_110_5_15,"2027: $20M in donations, and the rest is optional","Price $110M; starting earnings $15M (12,000 futures)",,3.49,50.4,60.18,30.93,8.89,32.33,47.31,1.458,59.69
+2.0,h_110_5_17.5,"2027: $20M in donations, and the rest is optional","Price $110M; starting earnings $17.5M (12,000 futures)",,22.65,78.69,83.78,13.63,2.59,14.87,74,1.715,82.73
+2.0,h_110_5_20,"2027: $20M in donations, and the rest is optional","Price $110M; starting earnings $20M (12,000 futures)",,51.42,91.58,93.59,5.45,0.98,8.14,87.9,1.961,92.13
+2.0,h_120_3_10,"2027: $20M in donations, and the resort pays the rest","Price $120M; starting earnings $10M (12,000 futures)",,0,0.17,1.68,24.04,74.28,99.29,0.24,0.795,1.68
+2.0,h_120_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $120M; starting earnings $12.5M (12,000 futures)",,0,2.76,9.97,41.92,48.1,87.1,4.46,1.035,9.97
+2.0,h_120_3_15,"2027: $20M in donations, and the resort pays the rest","Price $120M; starting earnings $15M (12,000 futures)",,0.24,19.13,34.84,43.5,21.66,54.02,22.76,1.267,34.83
+2.0,h_120_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $120M; starting earnings $17.5M (12,000 futures)",,4.94,50.77,62.58,28.6,8.82,28.26,49.91,1.493,62.33
+2.0,h_120_3_20,"2027: $20M in donations, and the resort pays the rest","Price $120M; starting earnings $20M (12,000 futures)",,24.02,74.81,80.83,14.86,4.32,16.2,70.59,1.713,79.92
+2.0,h_120_4_10,"2027: $20M in donations, and bonds pay the rest","Price $120M; starting earnings $10M (12,000 futures)",,0,0.04,0.5,33.63,65.88,98.66,0.19,0.824,0.5
+2.0,h_120_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $120M; starting earnings $12.5M (12,000 futures)",,0,1.17,4.19,59.58,36.23,80.21,2.9,1.078,4.2
+2.0,h_120_4_15,"2027: $20M in donations, and bonds pay the rest","Price $120M; starting earnings $15M (12,000 futures)",,0.63,10.08,20.93,65.64,13.43,44.69,17.39,1.324,20.93
+2.0,h_120_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $120M; starting earnings $17.5M (12,000 futures)",,7.99,34.08,47.83,47.76,4.42,21.96,43.48,1.557,47.47
+2.0,h_120_4_20,"2027: $20M in donations, and bonds pay the rest","Price $120M; starting earnings $20M (12,000 futures)",,29.87,59.13,70.03,28.02,1.94,12.36,65.72,1.78,68.78
+2.0,h_120_5_10,"2027: $20M in donations, and the rest is optional","Price $120M; starting earnings $10M (12,000 futures)",,0,0.67,3.36,30.77,65.88,98.66,0.63,0.824,3.36
+2.0,h_120_5_12.5,"2027: $20M in donations, and the rest is optional","Price $120M; starting earnings $12.5M (12,000 futures)",,0,7.61,18.56,45.21,36.23,80.21,9.11,1.078,18.56
+2.0,h_120_5_15,"2027: $20M in donations, and the rest is optional","Price $120M; starting earnings $15M (12,000 futures)",,0.63,35.3,49.22,37.36,13.43,44.69,34.84,1.324,49.13
+2.0,h_120_5_17.5,"2027: $20M in donations, and the rest is optional","Price $120M; starting earnings $17.5M (12,000 futures)",,7.99,67.3,75.74,19.86,4.4,21.96,63.01,1.557,75.22
+2.0,h_120_5_20,"2027: $20M in donations, and the rest is optional","Price $120M; starting earnings $20M (12,000 futures)",,29.96,85.7,89.13,8.93,1.93,12.36,79.89,1.78,87.95
+2.0,h_40_3_10,"2027: $20M in donations, and the resort pays the rest","Price $40M; starting earnings $10M (12,000 futures)",,78.31,80.88,81.33,6.31,17.56,25.05,75.59,3.012,44.17
+2.0,h_40_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $40M; starting earnings $12.5M (12,000 futures)",,92.22,97.63,97.98,1.04,3.42,6.62,95.77,3.94,78.83
+2.0,h_40_3_15,"2027: $20M in donations, and the resort pays the rest","Price $40M; starting earnings $15M (12,000 futures)",,91.75,99.66,99.7,0.23,0.24,0.91,99.41,4.841,96.75
+2.0,h_40_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $40M; starting earnings $17.5M (12,000 futures)",,97.63,99.91,99.91,0.08,0.02,0.08,99.86,5.713,99.74
+2.0,h_40_3_20,"2027: $20M in donations, and the resort pays the rest","Price $40M; starting earnings $20M (12,000 futures)",,99.61,99.99,99.99,0.01,0,0.03,99.97,6.419,99.95
+2.0,h_40_4_10,"2027: $20M in donations, and bonds pay the rest","Price $40M; starting earnings $10M (12,000 futures)",,31.47,55.56,68.67,27.27,5.56,15.2,66.33,3.137,40.91
+2.0,h_40_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $40M; starting earnings $12.5M (12,000 futures)",,8.18,74.58,82.44,17.39,0.33,1.68,81.97,3.876,79.83
+2.0,h_40_4_15,"2027: $20M in donations, and bonds pay the rest","Price $40M; starting earnings $15M (12,000 futures)",,50.38,96.31,97,2.99,0.01,0.13,96.96,0,96.93
+2.0,h_40_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $40M; starting earnings $17.5M (12,000 futures)",,89.79,99.66,99.69,0.31,0,0,99.69,0,99.69
+2.0,h_40_4_20,"2027: $20M in donations, and bonds pay the rest","Price $40M; starting earnings $20M (12,000 futures)",,98.37,99.93,99.93,0.07,0,0,99.93,0,99.93
+2.0,h_40_5_10,"2027: $20M in donations, and the rest is optional","Price $40M; starting earnings $10M (12,000 futures)",,46.61,83.33,85.71,10.22,5.56,15.2,81.45,3.137,68.51
+2.0,h_40_5_12.5,"2027: $20M in donations, and the rest is optional","Price $40M; starting earnings $12.5M (12,000 futures)",,76.75,96.5,96.67,3.16,0.33,1.68,95.86,3.876,95.03
+2.0,h_40_5_15,"2027: $20M in donations, and the rest is optional","Price $40M; starting earnings $15M (12,000 futures)",,98.47,99.72,99.72,0.27,0.01,0.13,99.66,0,99.68
+2.0,h_40_5_17.5,"2027: $20M in donations, and the rest is optional","Price $40M; starting earnings $17.5M (12,000 futures)",,99.91,99.97,99.97,0.03,0,0,99.97,0,99.97
+2.0,h_40_5_20,"2027: $20M in donations, and the rest is optional","Price $40M; starting earnings $20M (12,000 futures)",,99.99,100,100,0,0,0,100,0,100
+2.0,h_50_3_10,"2027: $20M in donations, and the resort pays the rest","Price $50M; starting earnings $10M (12,000 futures)",,54.88,58.5,59.26,19.6,22.82,35.67,53.43,2.227,36.04
+2.0,h_50_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $50M; starting earnings $12.5M (12,000 futures)",,89.42,93.17,93.44,3.16,6.1,11.14,90.05,2.91,69.02
+2.0,h_50_3_15,"2027: $20M in donations, and the resort pays the rest","Price $50M; starting earnings $15M (12,000 futures)",,95.2,99.44,99.55,0.28,0.78,2.34,98.53,3.574,91.96
+2.0,h_50_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $50M; starting earnings $17.5M (12,000 futures)",,97.58,99.92,99.95,0.03,0.07,0.38,99.75,4.22,98.67
+2.0,h_50_3_20,"2027: $20M in donations, and the resort pays the rest","Price $50M; starting earnings $20M (12,000 futures)",,99.04,99.94,99.95,0.04,0.03,0.13,99.87,4.846,99.73
+2.0,h_50_4_10,"2027: $20M in donations, and bonds pay the rest","Price $50M; starting earnings $10M (12,000 futures)",,54.99,59.78,64.46,24.98,11.67,27.75,60.49,2.322,25.44
+2.0,h_50_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $50M; starting earnings $12.5M (12,000 futures)",,33.41,79.35,87.51,11.63,1.27,5.79,86.17,3.043,66.58
+2.0,h_50_4_15,"2027: $20M in donations, and bonds pay the rest","Price $50M; starting earnings $15M (12,000 futures)",,20.41,92.37,95.2,4.75,0.06,0.59,94.95,3.707,93.26
+2.0,h_50_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $50M; starting earnings $17.5M (12,000 futures)",,65.53,98.79,99.13,0.87,0,0.04,99.11,3.796,99.07
+2.0,h_50_4_20,"2027: $20M in donations, and bonds pay the rest","Price $50M; starting earnings $20M (12,000 futures)",,91.75,99.76,99.77,0.23,0,0.01,99.76,0,99.77
+2.0,h_50_5_10,"2027: $20M in donations, and the rest is optional","Price $50M; starting earnings $10M (12,000 futures)",,56.63,69.27,72.49,16.95,11.67,27.75,66.27,2.322,52.99
+2.0,h_50_5_12.5,"2027: $20M in donations, and the rest is optional","Price $50M; starting earnings $12.5M (12,000 futures)",,68.73,94.98,95.71,3.43,1.27,5.79,93.22,3.043,87.34
+2.0,h_50_5_15,"2027: $20M in donations, and the rest is optional","Price $50M; starting earnings $15M (12,000 futures)",,91.6,99.49,99.55,0.4,0.06,0.59,99.19,3.707,98.94
+2.0,h_50_5_17.5,"2027: $20M in donations, and the rest is optional","Price $50M; starting earnings $17.5M (12,000 futures)",,99.31,99.93,99.93,0.07,0,0.04,99.91,3.796,99.91
+2.0,h_50_5_20,"2027: $20M in donations, and the rest is optional","Price $50M; starting earnings $20M (12,000 futures)",,99.92,99.98,99.98,0.02,0,0.01,99.97,0,99.98
+2.0,h_60_3_10,"2027: $20M in donations, and the resort pays the rest","Price $60M; starting earnings $10M (12,000 futures)",,25.63,33.18,36.12,34.89,29.21,48,30.05,1.767,28.49
+2.0,h_60_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $60M; starting earnings $12.5M (12,000 futures)",,73.21,79.74,80.46,11.88,9.11,17.52,75.42,2.307,60.92
+2.0,h_60_3_15,"2027: $20M in donations, and the resort pays the rest","Price $60M; starting earnings $15M (12,000 futures)",,93.39,97.79,97.97,1.34,1.5,4.72,96.08,2.832,86.44
+2.0,h_60_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $60M; starting earnings $17.5M (12,000 futures)",,95.73,99.71,99.73,0.17,0.21,1.16,99.27,3.344,96.28
+2.0,h_60_3_20,"2027: $20M in donations, and the resort pays the rest","Price $60M; starting earnings $20M (12,000 futures)",,97.79,99.92,99.93,0.03,0.06,0.48,99.67,3.84,98.96
+2.0,h_60_4_10,"2027: $20M in donations, and bonds pay the rest","Price $60M; starting earnings $10M (12,000 futures)",,33.5,34.52,37.78,43.88,18.53,40.24,34.8,1.841,15.25
+2.0,h_60_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $60M; starting earnings $12.5M (12,000 futures)",,67.13,76.05,81.17,15.96,3.21,12.38,78.5,2.412,48.76
+2.0,h_60_4_15,"2027: $20M in donations, and bonds pay the rest","Price $60M; starting earnings $15M (12,000 futures)",,38.51,93.02,95.92,3.94,0.24,2.09,95.21,2.967,84.25
+2.0,h_60_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $60M; starting earnings $17.5M (12,000 futures)",,35.92,97.58,98.41,1.57,0.03,0.28,98.28,3.485,96.74
+2.0,h_60_4_20,"2027: $20M in donations, and bonds pay the rest","Price $60M; starting earnings $20M (12,000 futures)",,72.5,99.33,99.47,0.53,0.01,0.08,99.42,3.88,99.32
+2.0,h_60_5_10,"2027: $20M in donations, and the rest is optional","Price $60M; starting earnings $10M (12,000 futures)",,33.52,45.09,50.03,31.63,18.53,40.24,43,1.841,42.36
+2.0,h_60_5_12.5,"2027: $20M in donations, and the rest is optional","Price $60M; starting earnings $12.5M (12,000 futures)",,71.38,86.35,88.54,8.58,3.19,12.38,84.21,2.412,77.59
+2.0,h_60_5_15,"2027: $20M in donations, and the rest is optional","Price $60M; starting earnings $15M (12,000 futures)",,86.2,98.53,98.79,1.07,0.24,2.09,97.75,2.967,95.92
+2.0,h_60_5_17.5,"2027: $20M in donations, and the rest is optional","Price $60M; starting earnings $17.5M (12,000 futures)",,96.12,99.88,99.88,0.09,0.03,0.28,99.68,3.485,99.66
+2.0,h_60_5_20,"2027: $20M in donations, and the rest is optional","Price $60M; starting earnings $20M (12,000 futures)",,99.31,99.97,99.97,0.03,0.01,0.08,99.91,3.88,99.93
+2.0,h_70_3_10,"2027: $20M in donations, and the resort pays the rest","Price $70M; starting earnings $10M (12,000 futures)",,6.51,16.57,21.43,42.27,36.31,61.14,15.88,1.465,20.17
+2.0,h_70_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $70M; starting earnings $12.5M (12,000 futures)",,42.68,58.03,60.4,26.48,13.38,26.03,54.13,1.912,52.29
+2.0,h_70_3_15,"2027: $20M in donations, and the resort pays the rest","Price $70M; starting earnings $15M (12,000 futures)",,83.04,91.62,92.13,5.63,2.69,7.92,88.64,2.346,81.09
+2.0,h_70_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $70M; starting earnings $17.5M (12,000 futures)",,93.78,98.86,98.95,0.78,0.57,2.67,97.78,2.769,93.32
+2.0,h_70_3_20,"2027: $20M in donations, and the resort pays the rest","Price $70M; starting earnings $20M (12,000 futures)",,95.69,99.76,99.79,0.14,0.15,1.18,99.27,3.179,97.13
+2.0,h_70_4_10,"2027: $20M in donations, and bonds pay the rest","Price $70M; starting earnings $10M (12,000 futures)",,11.07,11.82,15.38,58.91,25.73,52.98,13.5,1.525,9.66
+2.0,h_70_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $70M; starting earnings $12.5M (12,000 futures)",,48.78,52.27,58.22,35.6,6.29,19.69,55.71,1.998,36.2
+2.0,h_70_4_15,"2027: $20M in donations, and bonds pay the rest","Price $70M; starting earnings $15M (12,000 futures)",,73.67,86.85,91.02,8.38,0.69,5.08,89.7,2.457,71.36
+2.0,h_70_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $70M; starting earnings $17.5M (12,000 futures)",,50.62,96.7,98.09,1.85,0.07,1.07,97.68,2.891,91.28
+2.0,h_70_4_20,"2027: $20M in donations, and bonds pay the rest","Price $70M; starting earnings $20M (12,000 futures)",,51.7,98.93,99.2,0.78,0.03,0.43,98.96,3.305,97.24
+2.0,h_70_5_10,"2027: $20M in donations, and the rest is optional","Price $70M; starting earnings $10M (12,000 futures)",,11.07,27.32,34.13,40.17,25.73,52.98,25.88,1.525,32.69
+2.0,h_70_5_12.5,"2027: $20M in donations, and the rest is optional","Price $70M; starting earnings $12.5M (12,000 futures)",,48.84,69.17,74.03,19.79,6.29,19.69,67.52,1.998,67.93
+2.0,h_70_5_15,"2027: $20M in donations, and the rest is optional","Price $70M; starting earnings $15M (12,000 futures)",,79.73,95.08,96.01,3.38,0.69,5.08,93.72,2.457,91.38
+2.0,h_70_5_17.5,"2027: $20M in donations, and the rest is optional","Price $70M; starting earnings $17.5M (12,000 futures)",,92.09,99.44,99.6,0.34,0.07,1.07,99.01,2.891,98.24
+2.0,h_70_5_20,"2027: $20M in donations, and the rest is optional","Price $70M; starting earnings $20M (12,000 futures)",,97.55,99.88,99.9,0.08,0.03,0.43,99.6,3.305,99.68
+2.0,h_80_3_10,"2027: $20M in donations, and the resort pays the rest","Price $80M; starting earnings $10M (12,000 futures)",,0.93,8.21,13.38,42.56,44.06,74.05,8.47,1.252,13.22
+2.0,h_80_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $80M; starting earnings $12.5M (12,000 futures)",,15.07,39.01,44.67,37.08,18.29,37.1,36.88,1.633,42.81
+2.0,h_80_3_15,"2027: $20M in donations, and the resort pays the rest","Price $80M; starting earnings $15M (12,000 futures)",,57.07,78.6,80.63,14.88,4.58,13.1,75.11,2.003,74.84
+2.0,h_80_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $80M; starting earnings $17.5M (12,000 futures)",,86.46,95.82,96.11,3.05,1.09,5.09,93.58,2.363,89.89
+2.0,h_80_3_20,"2027: $20M in donations, and the resort pays the rest","Price $80M; starting earnings $20M (12,000 futures)",,93.45,99.05,99.13,0.63,0.43,2.52,97.92,2.713,95.17
+2.0,h_80_4_10,"2027: $20M in donations, and bonds pay the rest","Price $80M; starting earnings $10M (12,000 futures)",,1.97,2.87,6.45,59.63,33.92,66.83,5.22,1.302,5.88
+2.0,h_80_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $80M; starting earnings $12.5M (12,000 futures)",,22.63,25.27,33.82,55.78,10.4,29,31.22,1.705,26.77
+2.0,h_80_4_15,"2027: $20M in donations, and bonds pay the rest","Price $80M; starting earnings $15M (12,000 futures)",,60.81,68.73,76.09,22.33,1.63,8.91,74.05,2.097,59.62
+2.0,h_80_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $80M; starting earnings $17.5M (12,000 futures)",,76.61,91.92,94.97,4.84,0.23,2.99,93.95,2.467,83.14
+2.0,h_80_4_20,"2027: $20M in donations, and bonds pay the rest","Price $80M; starting earnings $20M (12,000 futures)",,64.49,97.42,98.46,1.49,0.05,1.07,98.01,2.821,93.46
+2.0,h_80_5_10,"2027: $20M in donations, and the rest is optional","Price $80M; starting earnings $10M (12,000 futures)",,1.97,16.42,23.54,42.54,33.92,66.83,15.45,1.302,23.38
+2.0,h_80_5_12.5,"2027: $20M in donations, and the rest is optional","Price $80M; starting earnings $12.5M (12,000 futures)",,22.64,53.45,59.54,30.06,10.4,29,50.82,1.705,57.55
+2.0,h_80_5_15,"2027: $20M in donations, and the rest is optional","Price $80M; starting earnings $15M (12,000 futures)",,61.16,86.42,89.73,8.69,1.63,8.91,85.31,2.097,86.1
+2.0,h_80_5_17.5,"2027: $20M in donations, and the rest is optional","Price $80M; starting earnings $17.5M (12,000 futures)",,83.44,97.67,98.32,1.49,0.23,2.99,96.75,2.467,96.04
+2.0,h_80_5_20,"2027: $20M in donations, and the rest is optional","Price $80M; starting earnings $20M (12,000 futures)",,92.97,99.57,99.67,0.28,0.05,1.07,99.05,2.821,98.67
+2.0,h_90_3_10,"2027: $20M in donations, and the resort pays the rest","Price $90M; starting earnings $10M (12,000 futures)",,0.08,3.67,8.27,40.28,51.45,85.54,4.38,1.094,8.27
+2.0,h_90_3_12.5,"2027: $20M in donations, and the resort pays the rest","Price $90M; starting earnings $12.5M (12,000 futures)",,3.29,24.28,33.02,42.57,24.43,49.57,24.15,1.426,32.66
+2.0,h_90_3_15,"2027: $20M in donations, and the resort pays the rest","Price $90M; starting earnings $15M (12,000 futures)",,27.67,63.37,68.17,24.33,7.52,19.95,60.33,1.748,65.91
+2.0,h_90_3_17.5,"2027: $20M in donations, and the resort pays the rest","Price $90M; starting earnings $17.5M (12,000 futures)",,66.16,88.86,90.16,7.75,2.14,8.42,85.45,2.062,85.78
+2.0,h_90_3_20,"2027: $20M in donations, and the resort pays the rest","Price $90M; starting earnings $20M (12,000 futures)",,86.53,96.72,97.12,2.25,0.79,4.61,94.57,2.367,92.9
+2.0,h_90_4_10,"2027: $20M in donations, and bonds pay the rest","Price $90M; starting earnings $10M (12,000 futures)",,0.22,1,3.42,54.39,42.18,79.58,2.59,1.137,3.39
+2.0,h_90_4_12.5,"2027: $20M in donations, and bonds pay the rest","Price $90M; starting earnings $12.5M (12,000 futures)",,6.17,10.32,19.87,64.67,15.46,40.91,17.55,1.488,18.75
+2.0,h_90_4_15,"2027: $20M in donations, and bonds pay the rest","Price $90M; starting earnings $15M (12,000 futures)",,35.73,43.77,55.73,41.08,3.18,14.87,53.28,1.829,49.43
+2.0,h_90_4_17.5,"2027: $20M in donations, and bonds pay the rest","Price $90M; starting earnings $17.5M (12,000 futures)",,66.95,79.22,85.63,13.82,0.57,5.69,83.93,2.152,75.33
+2.0,h_90_4_20,"2027: $20M in donations, and bonds pay the rest","Price $90M; starting earnings $20M (12,000 futures)",,78.5,93.56,95.97,3.88,0.16,2.79,94.96,2.461,88.18
+2.0,h_90_5_10,"2027: $20M in donations, and the rest is optional","Price $90M; starting earnings $10M (12,000 futures)",,0.22,8.95,15.57,42.24,42.18,79.58,8.64,1.137,15.54
+2.0,h_90_5_12.5,"2027: $20M in donations, and the rest is optional","Price $90M; starting earnings $12.5M (12,000 futures)",,6.17,39.65,47.65,36.89,15.46,40.91,37.1,1.488,46.97
+2.0,h_90_5_15,"2027: $20M in donations, and the rest is optional","Price $90M; starting earnings $15M (12,000 futures)",,35.75,75.84,80.94,15.88,3.18,14.87,73.16,1.829,79.13
+2.0,h_90_5_17.5,"2027: $20M in donations, and the rest is optional","Price $90M; starting earnings $17.5M (12,000 futures)",,67.75,93.4,95.2,4.27,0.56,5.69,91.83,2.152,93.21
+2.0,h_90_5_20,"2027: $20M in donations, and the rest is optional","Price $90M; starting earnings $20M (12,000 futures)",,84.72,98.29,98.69,1.16,0.16,2.79,97.16,2.461,97.08
+2.0,m_1,May 2026 deal,Main result,30.6,0.76,9.3,19.17,42.3,38.54,67.61,12.82,1.188,19.15
+2.0,m_2,2027: the resort pays for all capital projects,Main result,25.34,0.24,6.24,14.55,42.5,42.95,76.85,9.21,1.081,14.54
+2.0,m_3,"2027: $20M in donations, and the resort pays the rest",Main result,29.7,0.36,9.97,19.2,39.35,41.45,75.45,12.33,1.081,19.19
+2.0,m_4,"2027: $20M in donations, and bonds pay the rest",Main result,19.83,0.61,5.46,11.07,57.34,31.59,68.92,9.32,1.127,11.05
+2.0,m_5,"2027: $20M in donations, and the rest is optional",Main result,38.61,0.61,18.28,28.69,39.72,31.59,68.92,18.94,1.127,28.64
+2.0,r_0,"2027: $20M in donations, and the rest is optional",POWDR's interest rate: 0%,,0.62,29.71,55.42,13.14,31.44,68.92,24.02,1.127,55.45
+2.0,r_4,"2027: $20M in donations, and the rest is optional",POWDR's interest rate: 4%,,0.61,25.57,47.92,20.53,31.55,68.92,22.98,1.127,47.92
+2.0,r_6,"2027: $20M in donations, and the rest is optional",POWDR's interest rate: 6%,,0.61,23.21,41.68,26.74,31.58,68.92,22,1.127,41.67
+2.0,r_7.5,"2027: $20M in donations, and the rest is optional",POWDR's interest rate: 7.5%,,0.61,21.02,35.68,32.73,31.59,68.92,20.84,1.127,35.66
+2.0,t_1_bullet,May 2026 deal,All of POWDR's bonds due in the last year,,0.76,16.39,20.7,41.18,38.12,67.61,14.71,1.188,
+2.0,t_1_chrono,May 2026 deal,First main bonds due are paid early,,0.76,13.66,19.64,41.76,38.6,67.61,13.85,1.188,
+2.0,t_1_cnt0,May 2026 deal,First two years count toward the 2.0 test,,1.04,9.33,19.18,42.28,38.54,67.61,12.86,1.188,
+2.0,t_1_draft,May 2026 deal,Bond draft earnings only,,1.28,13.78,25.8,44.94,29.26,56.52,18.9,1.252,
+2.0,t_1_early,May 2026 deal,Early payoff as soon as there is spare cash,,1.33,9.87,19.33,42.14,38.53,67.51,13.15,1.188,
+2.0,t_1_litcov,May 2026 deal,Reserve interest also lowers the bond payment in the tests,,1.18,10.02,19.19,42.27,38.54,64.1,13.62,1.228,
+2.0,t_1_opx,May 2026 deal,Extra operating reserve is never spent,,0.81,10.01,20.04,41.6,38.36,67.5,13.42,1.188,
+2.0,t_1_pace,May 2026 deal,Capital projects spread over 10 years,,1.12,10.32,20.03,46.2,33.78,63.26,14.21,1.217,
+2.0,t_1_pr85,May 2026 deal,POWDR's interest rate: 8.5%,,0.76,9.83,21.16,40.3,38.54,67.61,13.55,1.188,
+2.0,t_1_press,May 2026 deal,Trade press earnings only,,0.26,5.27,12.67,40.32,47.01,78.1,6.93,1.127,
+2.0,t_1_seed202,May 2026 deal,Different random draws,,0.75,9.37,19.2,42.45,38.34,67.35,12.97,1.188,
+2.0,t_1_seed777,May 2026 deal,Different random draws,,0.77,9.47,19.22,42.28,38.5,67.69,13.02,1.188,
+2.0,t_2_early,2027: the resort pays for all capital projects,Early payoff as soon as there is spare cash,,0.57,6.65,14.69,42.37,42.95,76.75,9.48,1.081,
+2.0,t_2_pace,2027: the resort pays for all capital projects,Capital projects spread over 10 years,,0.37,7.01,15.27,46.45,38.29,73.21,10.41,1.104,
+2.0,t_2_pr85,2027: the resort pays for all capital projects,POWDR's interest rate: 8.5%,,0.24,6.67,16.32,40.73,42.94,76.85,9.88,1.081,
+2.0,t_3_early,"2027: $20M in donations, and the resort pays the rest",Early payoff as soon as there is spare cash,,2.01,11.6,19.96,38.62,41.41,74.7,13.53,1.082,
+2.0,t_3_pace,"2027: $20M in donations, and the resort pays the rest",Capital projects spread over 10 years,,0.44,10.79,20.21,44.02,35.77,71.65,13.64,1.114,
+2.0,t_3_pr85,"2027: $20M in donations, and the resort pays the rest",POWDR's interest rate: 8.5%,,0.36,10.6,21.21,37.34,41.45,75.45,12.98,1.081,
+2.0,t_3_r80,"2027: $20M in donations, and the resort pays the rest",Interest rate on the main bonds: 8%,,0.89,13,22.25,39.39,38.36,69.4,15.24,1.148,
+2.0,t_3_r90,"2027: $20M in donations, and the resort pays the rest",Interest rate on the main bonds: 9%,,0.13,7.54,16.41,38.97,44.62,80.82,9.65,1.022,
+2.0,t_4_bullet,"2027: $20M in donations, and bonds pay the rest",All of POWDR's bonds due in the last year,,0.61,17.53,24.45,44.34,31.22,68.92,17,1.127,
+2.0,t_4_chrono,"2027: $20M in donations, and bonds pay the rest",First main bonds due are paid early,,0.61,8.39,11.1,54.47,34.43,68.92,9.42,1.127,
+2.0,t_4_cnt0,"2027: $20M in donations, and bonds pay the rest",First two years count toward the 2.0 test,,39.18,39.73,40.76,30.66,31.67,69.09,40.05,1.127,
+2.0,t_4_early,"2027: $20M in donations, and bonds pay the rest",Early payoff as soon as there is spare cash,,10.28,12.88,16.62,53.17,30.21,59.27,15.3,1.2,
+2.0,t_4_litcov,"2027: $20M in donations, and bonds pay the rest",Reserve interest also lowers the bond payment in the tests,,1,5.58,11.09,57.33,31.59,65.47,9.62,1.165,
+2.0,t_4_opx,"2027: $20M in donations, and bonds pay the rest",Extra operating reserve is never spent,,0.64,5.8,11.76,57.66,30.58,68.02,9.94,1.135,
+2.0,t_4_pr85,"2027: $20M in donations, and bonds pay the rest",POWDR's interest rate: 8.5%,,0.61,7.18,13.62,54.79,31.59,68.92,11.1,1.127,
+2.0,t_4_r80,"2027: $20M in donations, and bonds pay the rest",Interest rate on the main bonds: 8%,,1.51,6.77,12.76,58.3,28.94,62.17,11.15,1.197,
+2.0,t_4_r90,"2027: $20M in donations, and bonds pay the rest",Interest rate on the main bonds: 9%,,0.23,4.44,9.49,56.17,34.34,74.97,7.69,1.065,
+2.0,t_5_b10,"2027: $20M in donations, and the rest is optional",POWDR's bonds: $10 million,,0.62,26.92,47.65,20.82,31.53,68.92,23.28,1.127,
+2.0,t_5_b60,"2027: $20M in donations, and the rest is optional",POWDR's bonds: $60 million,,0.61,4.7,9.91,58.5,31.59,68.92,8.46,1.127,
+2.0,t_5_bad10,"2027: $20M in donations, and the rest is optional",Very bad winters: About 10% of years,,0.55,16.22,26.62,38.27,35.11,74.55,15.46,1.11,
+2.0,t_5_bullet,"2027: $20M in donations, and the rest is optional",All of POWDR's bonds due in the last year,,0.61,23.38,31.7,37.08,31.22,68.92,21.24,1.127,
+2.0,t_5_chrono,"2027: $20M in donations, and the rest is optional",First main bonds due are paid early,,0.61,26.83,29.96,35.62,34.42,68.92,20.66,1.127,
+2.0,t_5_cnt0,"2027: $20M in donations, and the rest is optional",First two years count toward the 2.0 test,,39.18,42.25,46.2,25.22,31.67,69.09,41.87,1.127,
+2.0,t_5_draft,"2027: $20M in donations, and the rest is optional",Which earnings evidence to trust: Bond draft only,,0.96,25.08,37.28,40.38,22.35,58.27,26.74,1.192,
+2.0,t_5_early,"2027: $20M in donations, and the rest is optional",Early payoff as soon as there is spare cash,,10.28,25.24,33.38,36.41,30.21,59.27,26.02,1.2,
+2.0,t_5_fee1,"2027: $20M in donations, and the rest is optional",Yearly charge from POWDR: $1 million every year,,0.25,11.97,21.01,39.4,39.59,78.64,12.37,1.036,
+2.0,t_5_gf5,"2027: $20M in donations, and the rest is optional",Growth in costs compared with revenue: 0.5 points faster,,0.31,10.03,16.05,33.86,50.09,76.98,10.9,1.071,
+2.0,t_5_gs3,"2027: $20M in donations, and the rest is optional",Growth in costs compared with revenue: 0.3 points slower,,1.85,39.08,56.34,34.03,9.62,53.31,37.14,1.22,
+2.0,t_5_inv0,"2027: $20M in donations, and the rest is optional",Interest earned on reserves: None,,0.08,10.34,19.84,42.96,37.2,82.99,9.95,1.005,
+2.0,t_5_inv45,"2027: $20M in donations, and the rest is optional",Interest earned on reserves: 4.5%,,1.29,22.2,32.82,37.98,29.2,62.08,23.5,1.179,
+2.0,t_5_litcov,"2027: $20M in donations, and the rest is optional",Reserve interest also lowers the bond payment in the tests,,1,19.09,28.7,39.71,31.59,65.47,20.13,1.165,
+2.0,t_5_nobad,"2027: $20M in donations, and the rest is optional",Very bad winters: None,,0.75,22,32.79,41.79,25.43,55.33,29.26,1.157,
+2.0,t_5_noclim,"2027: $20M in donations, and the rest is optional",Warming: No effect,,1.02,26.4,39.72,39.79,20.49,61.8,26.56,1.164,
+2.0,t_5_notsa,"2027: $20M in donations, and the rest is optional",Yearly charge from POWDR: None,,0.62,18.95,29.4,39.68,30.92,68.42,19.43,1.132,
+2.0,t_5_opx,"2027: $20M in donations, and the rest is optional",Extra operating reserve is never spent,,0.64,19.54,29.98,39.44,30.57,68.02,19.92,1.135,
+2.0,t_5_pr75,"2027: $20M in donations, and the rest is optional",POWDR's interest rate: 7.5%,,0.61,21.02,35.68,32.73,31.59,68.92,20.84,1.127,
+2.0,t_5_pr85,"2027: $20M in donations, and the rest is optional",POWDR's interest rate: 8.5%,,0.61,19.29,31.06,37.35,31.59,68.92,19.69,1.127,
+2.0,t_5_press,"2027: $20M in donations, and the rest is optional",Which earnings evidence to trust: Trade press only,,0.22,11.14,19.88,39.21,40.91,79.69,10.67,1.065,
+2.0,t_5_r80,"2027: $20M in donations, and the rest is optional",Interest rate on the main bonds: 8%,,1.51,22.13,32.07,38.99,28.94,62.17,22.75,1.197,
+2.0,t_5_r90,"2027: $20M in donations, and the rest is optional",Interest rate on the main bonds: 9%,,0.23,14.71,25.33,40.33,34.34,74.97,15.48,1.065,
+2.0,t_5_rhi,"2027: $20M in donations, and the rest is optional",Revenue growth: 0.5 points faster,,1.14,24.38,36.21,37.16,26.63,64.73,23.63,1.16,
+2.0,t_5_rlo,"2027: $20M in donations, and the rest is optional",Revenue growth: 0.5 points slower,,0.32,12.9,21.65,40.86,37.49,73.04,14.51,1.096,
+2.0,t_5_seed202,"2027: $20M in donations, and the rest is optional",Different random draws,,0.64,18.23,28.65,39.84,31.51,69.19,18.85,1.127,
+2.0,t_5_seed777,"2027: $20M in donations, and the rest is optional",Different random draws,,0.55,18.34,28.75,39.8,31.44,68.85,18.97,1.128,

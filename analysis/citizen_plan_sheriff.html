@@ -1,0 +1,1630 @@
+<title>The Sheriff Contract</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.boards>section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem}
+@media (max-width:700px){.boards{grid-template-columns:1fr}}
+.boards h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk b{font:600 12px var(--mono);color:var(--accent);padding-top:.15rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+.big div{background:var(--accent-soft);border-radius:6px;padding:.5rem .7rem}
+.big strong{display:block;font-size:1.5rem;line-height:1.1}
+.big span{font-size:.85rem}
+details{border-top:1px solid var(--line);padding:.4rem 0}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.3rem}
+.files a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2rem;margin:.45rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+</style>
+<style>
+.risk{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 6px 6px 0;padding:.5rem 1rem;margin:.8rem 0;max-width:80ch}
+.risk h3{margin:.2rem 0 .3rem;font-size:1rem}
+.risk p,.risk li{font-size:.95rem}
+.tw{overflow-x:auto;margin:.4rem 0}
+.tw table{min-width:34rem}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding-top:.7rem}
+.cbar{display:grid;grid-template-columns:9.5rem 1fr;gap:.3rem .6rem;align-items:center;max-width:36rem;margin:.4rem 0}
+.cbar span{font-size:.88rem}
+.cbar b{display:block;padding:.25rem .45rem;border-radius:3px;color:var(--on-fill);font-size:.85rem;white-space:nowrap}
+.cbar .hot{background:var(--c5)}.cbar .cool{background:var(--c4)}.cbar .planb{background:var(--c2)}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-size:.9rem;color:var(--muted)}
+footer a{margin-right:1rem}
+@media print{details{border:0}summary{list-style:none}}
+</style>
+<main class="page">
+<p class="back"><a href="citizen-plan.html">&larr; The Citizen Plan</a></p>
+<p class="eyebrow">Citizen plan &middot; supporting report</p>
+<h1>The Sheriff Contract</h1>
+<p class="sub">What the Citizen Plan proposes for the Boulder County Sheriff&rsquo;s Office contract, and why. Written by Nederland residents Melody Baumhover, Dallas Masters, and Ben White. Dec. 6, 2026; revised Dec. 13, 2026. Not a Town document or legal advice.</p>
+
+<h2>Summary</h2>
+<p>The Town pays the Sheriff&rsquo;s Office $931,629 in 2026 for a sergeant, three deputies, half of a detective, and part of an animal control officer. The Citizen Plan keeps the three deputies and drops the dedicated sergeant, detective, and animal control. It also asks Boulder County to bill the Town for two of the three deputies, because they spend about half of their patrol time outside town.</p>
+<div class="big">
+<div><strong>$931,629</strong><span>the contract in 2026</span></div>
+<div><strong>about $412,500</strong><span>the Citizen Plan contract, at 2026 rates</span></div>
+<div><strong>$259,500</strong><span>savings in the Sheriff&rsquo;s contract in 2027 under the Citizen Plan, starting July 1</span></div>
+<div><strong>$519,000</strong><span>saved each year after 2027 under the Citizen Plan</span></div>
+</div>
+
+<h2>The steps, in order</h2>
+<ol class="steps">
+<li><strong>Dec. 15:</strong> The Board of Trustees directs the Interim Town Manager to give the Sheriff&rsquo;s Office written notice to reduce the contract.</li>
+<li><strong>Dec. 15 (no later than Dec. 31):</strong> The Board of Trustees approves the co-responder&rsquo;s 2027 budget, with the County paying at least half. Without an approved budget, the service stops on Jan. 1.</li>
+<li><strong>By Dec. 31:</strong> The notice is delivered by certified mail or by hand to the Sheriff&rsquo;s Office and the Board of County Commissioners. Each month of delay costs about $43,000 of 2027 savings.</li>
+
+<li><strong>January to June 2027:</strong> The Town and the Sheriff&rsquo;s Office agree in writing on the hours the deputies cover, who supervises them, and who is the Town&rsquo;s contact. The Town asks the County to bill for two of the three deputies and to share the co-responder&rsquo;s cost.</li>
+<li><strong>July 1, 2027:</strong> The smaller contract takes effect, six months after the Sheriff contract notice.</li>
+</ol>
+
+<div class="risk">
+<h3>Why it should work, and the risk</h3>
+<p><strong>Why reducing the Sheriff contract should work:</strong></p>
+<ul>
+<li>Staff&rsquo;s Town budget (Dec. 1 version) lists the sergeant ($245,976 at 2027 rates) and animal control ($27,995) as &ldquo;the most feasible reductions,&rdquo; after talking with the Sheriff&rsquo;s Office (<a href="https://nederlandco.civicweb.net/document/133860/" target="_blank" rel="noopener">presentation</a>).</li>
+<li>The contract lets the Town reduce positions with six months&rsquo; written notice (<a href="https://nederlandco.civicweb.net/document/118140/#page=5" target="_blank" rel="noopener">Second Amendment</a>).</li>
+<li>The Town pays the full cost of deputies who spend about half of their uncommitted patrol time outside town.</li>
+<li>Nederland pays $657 per resident for its contract. Lyons pays $357 and Superior $222.</li>
+</ul>
+<p><strong>The risk in reducing the Sheriff contract:</strong></p>
+<ul>
+<li><strong>Nothing shows the County will agree to bill for two of three deputies.</strong> That is a request, not a known option.</li>
+<li><strong>In 2023, the Sheriff&rsquo;s Office called a sergeant, two deputies, and a backup deputy &ldquo;the lowest staffing level that it will consider&rdquo;</strong> (<a href="https://nederlandco.civicweb.net/document/43979/#page=2" target="_blank" rel="noopener">Town Attorney&rsquo;s report</a>). Three deputies with no dedicated sergeant is below that level. Every town with a contract pays for a sergeant.</li>
+<li>If the County bills for all three deputies, the yearly saving is about $350,000, and repaying the Citizen Plan&rsquo;s inter-fund loans takes longer.</li>
+</ul>
+<p>The Board should put these questions to the Sheriff&rsquo;s Office in writing now. The six-month notice leaves time to settle the answers before July 1.</p>
+</div>
+
+<h2>Questions for the Sheriff&rsquo;s Office and staff</h2>
+<ol>
+<li>Without a dedicated sergeant, who would supervise the deputies and serve as the Town&rsquo;s contact?</li>
+<li>What hours would the three positions cover, and what service continues in the other hours?</li>
+<li>Will the County bill the Town for two of the three deputies?</li>
+<li>Will the County share the cost of the co-responder?</li>
+<li>Is the Town meeting with the Sheriff&rsquo;s Office about the contract? When, and will the meeting be public?</li>
+</ol>
+
+<h2>Details</h2>
+<p>Short notes on parts of the plan. The full research behind this page, with sources, is in <a href="#background">Background research</a> below.</p>
+<details><summary>The notice period</summary>
+<ul>
+<li>The contract&rsquo;s Second Amendment, approved by Resolution 2025-04, says a reduction in positions takes effect six months after written notice.</li>
+<li>Staff&rsquo;s Dec. 1 notes say a change takes six months&rsquo; notice and ending the contract takes one year. A Sept. 15, 2026, staff memo also refers to one year, which matches the earlier 2023 wording.</li>
+<li>No notice is known to have gone out.</li>
+<li>The Town should get the signed copies of the agreement and its amendments before it sends the notice.</li>
+</ul>
+</details>
+
+<details><summary>Evidence that the Town pays for coverage outside town</summary>
+<ul>
+<li>Under the Second Amendment, the day deputy and the night deputy each spend about half of their uncommitted patrol time in town. The base agreement makes them responsible for calls in the nearby unincorporated mountain area. The Town pays the full cost of each position.</li>
+<li>About a third of the mountain co-responder team&rsquo;s 2025 contacts were outside Nederland.</li>
+<li>Property owners and shoppers in town pay about $1.79 million a year in County property and sales taxes. In proportion to the County&rsquo;s budget, about $208,000 of the property tax supports the Sheriff&rsquo;s Office, before the contract.</li>
+</ul>
+</details>
+
+<details><summary>What three positions would cover</summary>
+<p>Three positions can&rsquo;t staff every shift. In the other hours, the Town would get the same service the Sheriff&rsquo;s Office gives the unincorporated areas next to it, such as Ridge Road and Magnolia Road. The Sheriff has a countywide duty to keep the peace (C.R.S. 30-10-516). In January 2023, when the Town had no marshal, it reported that the Sheriff&rsquo;s Office was answering all priority 1 calls and covering nights.</p>
+<p>The Sheriff&rsquo;s Office logged about 2,900 calls in Nederland in each of 2024 and 2025. More than half in 2026 were traffic stops. Other calls run about three to six a day.</p>
+</details>
+
+<details><summary>Traffic shifts, the co-responder, and the substation</summary>
+<ul>
+<li><strong>Traffic shifts stay.</strong> The extra-duty traffic shifts cost $124,000 a year and are budgeted to bring in $230,000 in fines, so cutting them would make the gap bigger.</li>
+<li><strong>The co-responder stays.</strong> A behavioral health clinician works with the deputies under a separate agreement with Boulder County Community Services (<a href="https://nederlandco.civicweb.net/document/127188/" target="_blank" rel="noopener">agreement</a>). It costs $130,461 a year. The County paid half of 2026. The agreement says &ldquo;no services shall be provided, and no payment shall be due, for any contract year for which a budget has not been approved,&rdquo; so the Board must approve a 2027 budget by Dec. 31. The Citizen Plan counts the Town&rsquo;s half less $23,000 of Health and Human Services money, about $42,230 a year, and assumes no grant. Voters approved the lodging tax for health and human services and law enforcement, so it could pay part of the cost.</li>
+<li><strong>The substation rent is already gone.</strong> Staff&rsquo;s Town budget removes the $21,660 rent and plans to move the Sheriff&rsquo;s Office into the Magnolia School House at the Community Center. The Citizen Plan budgets the $15,000 of upgrades there in the Community Center Fund. Staff should say whether the substation&rsquo;s other costs, about $11,200 in 2026 for maintenance, utilities, phones, internet, and cleaning supplies, leave the General Fund too.</li>
+<li><strong>Dispatch</strong> is a separate County agreement, $56,514 in 2026, with 12 months&rsquo; notice. The Citizen Plan doesn&rsquo;t change it.</li>
+</ul>
+</details>
+
+<h2 id="background">Background research (November 2026)</h2>
+<p>The sections below are the research behind this page, prepared in
+November 2026 and updated Dec. 13, 2026. Their figures use 2026 rates,
+and their list of options came before the Citizen Plan chose three
+deputies with no dedicated sergeant. Where they differ from the sections
+above, the sections above are current.</p>
+
+<details><summary>What the $931,629 buys: 4.7 positions and 50% of two deputies’ free
+time</summary>
+<p>The 2026 price is confirmed by the one-page Exhibit A and by
+Resolution 2026-04, adopted on the consent agenda on Jan. 20, 2026 (<a
+href="https://nederlandco.civicweb.net/document/127162/">Doc 127162</a>;
+<a href="https://nederlandco.civicweb.net/document/127163/" target="_blank" rel="noopener">Doc
+127163</a>). Exhibit A states only the total. The line items are on the
+Sheriff’s Office cost sheet in the same packet (<a
+href="https://nederlandco.civicweb.net/document/127161/">Doc
+127161</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><strong>2026 line</strong></th>
+<th><strong>Cost per FTE</strong></th>
+<th><strong>FTEs</strong></th>
+<th><strong>Total</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deputy I</td>
+<td>$168,664</td>
+<td>3.00</td>
+<td>$505,991</td>
+</tr>
+<tr>
+<td>Deputy I (detective)</td>
+<td>$178,538</td>
+<td>0.50</td>
+<td>$89,269</td>
+</tr>
+<tr>
+<td>Sergeant</td>
+<td>$234,835</td>
+<td>1.00</td>
+<td>$234,835</td>
+</tr>
+<tr>
+<td>Animal control</td>
+<td>$131,868</td>
+<td>0.20</td>
+<td>$26,374</td>
+</tr>
+<tr>
+<td>Overtime</td>
+<td>$7,845</td>
+<td>4.70</td>
+<td>$36,869</td>
+</tr>
+<tr>
+<td>Indirect cost</td>
+<td>flat</td>
+<td>n/a</td>
+<td>$38,291</td>
+</tr>
+<tr>
+<td><strong>Contract total</strong></td>
+<td></td>
+<td><strong>4.70</strong></td>
+<td><strong>$931,629</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The Town pays in 12 equal installments of $77,635.75 (<a
+href="https://nederlandco.civicweb.net/document/133064/">Doc
+133064</a>). Each per-FTE rate is built from an estimated median salary,
+benefits at 38%, workers’ compensation, vehicle rotation and
+maintenance, and a $14,859 share of overhead (<a
+href="https://nederlandco.civicweb.net/document/127161/">Doc
+127161</a>).</p>
+<p><strong>Staffing and hours.</strong> The Second Amendment, effective
+Jan. 1, 2025, defines the staffing still in place: one sergeant who
+supervises Town operations; one day deputy who spends 50% of uncommitted
+patrol time in town from 6 a.m. to 6 p.m.; one night deputy who spends
+about 50% of uncommitted patrol time in town from 6 p.m. to 6 a.m.; one
+deputy position for backfill during leave and training; half of a
+detective; and 20% of an animal protection officer. The Sheriff’s Office
+“will ensure that services are provided 24 hours a day, 7 days a week,
+excluding extraordinary circumstances as defined by the Sheriff” (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+pp. 3–5</a>). Staff explained in 2022 that “50%” means a deputy with no
+calls on a 12-hour shift must spend at least six hours in town (<a
+href="https://nederlandco.civicweb.net/document/40621/">Doc 40621</a>).
+The sergeant works Monday through Thursday, per an October 2024 staff
+memo (<a href="https://nederlandco.civicweb.net/document/116150/" target="_blank" rel="noopener">Doc
+116150</a>). Animal control officers work 6 a.m. to 6 p.m. seven days a
+week, and a deputy handles animal calls at other times (<a
+href="https://nederlandco.civicweb.net/document/110169/">Doc
+110169</a>).</p>
+<p>The Town therefore pays for three full deputy positions and receives
+about half of the uncommitted time of one deputy on each shift. The
+other half can be spent in unincorporated Boulder County. The base
+agreement (draft wording) also makes Town deputies “responsible for
+calls for service in the unincorporated mountain districts of Boulder
+County” (<a href="https://nederlandco.civicweb.net/document/44623/" target="_blank" rel="noopener">Doc
+44623, p. 2</a>).</p>
+<p><strong>Included at no added charge.</strong> The contract gives Town
+personnel the services of the Sheriff’s evidence, records, training,
+internal affairs, detective, K9, SWAT, bomb squad, and drug task force
+units, and deputies enforce Town ordinances and cite violations into
+Nederland Municipal Court (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+p. 4</a>; <a href="https://nederlandco.civicweb.net/document/44623/" target="_blank" rel="noopener">Doc
+44623, pp. 2–3</a>). The Sheriff’s Office pays overtime above the
+budgeted amount, except that the Town pays all added costs of an
+“extraordinary criminal investigation,” and the Sheriff decides when an
+investigation is extraordinary (<a
+href="https://nederlandco.civicweb.net/document/44623/">Doc 44623,
+p. 4</a>).</p>
+<p><strong>Outside the $931,629.</strong> The Town must provide a
+substation, furniture, utilities, computers, four mobile data terminals,
+four body cameras, and four radios (<a
+href="https://nederlandco.civicweb.net/document/44623/">Doc 44623,
+p. 6</a>). The 2026 budget also carries $124,000 for extra-duty traffic
+shifts, $56,514 for dispatch under a separate agreement, $21,660 for
+rent, and about $85,000 for Town salaries and benefits in the Law
+Enforcement department; the department total is $1,249,399, about 22% of
+General Fund spending (<a
+href="https://nederlandco.civicweb.net/document/125947/">Doc 125947,
+p. 17</a>; <a
+href="https://nederlandco.civicweb.net/document/127543/">Doc 127543,
+p. 8</a>). The co-responder is a separate agreement (see below).</p>
+</details>
+<details><summary>Term, reduction, and termination: six months is the better-supported
+reading</summary>
+<p>The agreement has no end date. It stays in effect until replaced or
+terminated, and the price is reset each year by a budget exhibit (<a
+href="https://nederlandco.civicweb.net/document/44623/">Doc 44623,
+pp. 8–9</a>).</p>
+<p><strong>Reductions take six months under every version
+found.</strong> The Second Amendment says a reduction of budgeted
+positions “shall not be effective until six (6) months after the Town
+has provided written notification,” unless the Sheriff’s Office agrees
+to an earlier date “as resources allow,” and a vacant position can be
+removed on any agreed date. Overhead for the removed position is
+recalculated as of the effective date (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+p. 5</a>). Staff’s 2023 summary of the original terms also gave six
+months for reductions (<a
+href="https://nederlandco.civicweb.net/document/43873/">Doc 43873,
+p. 4</a>).</p>
+<p><strong>Termination notice is where the documents disagree.</strong>
+The March 17, 2023, draft base agreement requires 12 months’ written
+notice (<a href="https://nederlandco.civicweb.net/document/44623/" target="_blank" rel="noopener">Doc
+44623, p. 9</a>). The Second Amendment, approved unanimously by
+Resolution 2025-04 on Jan. 7, 2025, replaces that clause: termination
+“shall be effective after the terminating Party provides to the other
+Party at least six (6) months written notice,” and the Town owes only
+prorated costs for any part of the notice period that falls in a new
+fiscal year (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+pp. 5–6</a>; <a
+href="https://nederlandco.civicweb.net/document/118545/">Doc
+118545</a>). A Sept. 15, 2026, staff memo on the strategic plan
+nevertheless refers to “the required one-year BCSO notice period” (<a
+href="https://nederlandco.civicweb.net/document/132058/">Doc
+132058</a>).</p>
+<p>This report treats six months as the operative period. Confidence is
+moderate to high. The basis is that the Board approved the amendment,
+the Town paid the amendment’s reduced price throughout 2025, and the
+2026 Budget Book describes the amended contract as in effect since
+Jan. 1, 2025 (<a
+href="https://nederlandco.civicweb.net/document/127543/">Doc
+127543</a>). The one-year figure in the September 2026 memo matches the
+original 2023 wording. Two cautions apply. No copy of the Second
+Amendment with a County signature was found, and the signed May 24,
+2023, base agreement was not found either; the only full base text is a
+draft written for Option C. The Town should obtain the executed
+documents before it sets a schedule. The timing section below shows both
+cases.</p>
+<p>No termination fee, vehicle buyout, or transition charge appears in
+the draft agreement or either amendment. Notice must go by certified
+mail or hand delivery to both the Sheriff’s Office and the Board of
+County Commissioners (<a
+href="https://nederlandco.civicweb.net/document/44623/">Doc 44623,
+pp. 9–10</a>). The County can terminate on 60 days’ notice if the Town
+fails to pay (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+p. 6</a>). The separate dispatch agreement still requires 12 months’
+notice (<a href="https://nederlandco.civicweb.net/document/20431/" target="_blank" rel="noopener">Doc
+20431</a>).</p>
+</details>
+<details><summary>How the price got here: Option B in 2023, a cut in 2025</summary>
+<p>On Feb. 28, 2023, the Board chose Option C ($711,596: sergeant, two
+deputies, one backfill deputy, half a detective; 50% day and 50% night
+coverage). On March 21, 2023, the Board repealed that choice 4–3,
+approved Option B 4–3 ($851,479: one more deputy for 100% day coverage,
+no animal control), and then unanimously approved Resolution 2023-18
+with Option B (<a
+href="https://nederlandco.civicweb.net/document/45276/">Doc 45276,
+p. 2</a>; <a href="https://nederlandco.civicweb.net/document/44621/" target="_blank" rel="noopener">Doc
+44621</a>; <a
+href="https://nederlandco.civicweb.net/document/43878/">Doc 43878</a>).
+The agreement was signed May 24, 2023 (<a
+href="https://nederlandco.civicweb.net/document/110825/">Doc
+110825</a>). The First Amendment added animal control for $23,650.92 in
+2024, bringing the 2024 price to $932,198.92 (<a
+href="https://nederlandco.civicweb.net/document/110825/">Doc 110825</a>;
+<a href="https://nederlandco.civicweb.net/document/116151/" target="_blank" rel="noopener">Doc
+116151</a>). The Sheriff’s Office proposed $1,054,037 for 2025, a 13%
+increase; the Board instead cut daytime coverage to 50%, which removed
+exactly one deputy and its overtime share ($168,239) and set the 2025
+price at $885,798 (<a
+href="https://nederlandco.civicweb.net/document/116150/">Doc 116150</a>;
+<a href="https://nederlandco.civicweb.net/document/118140/" target="_blank" rel="noopener">Doc 118140,
+p. 8</a>). The 2026 price is 5.17% higher with no change in service (<a
+href="https://nederlandco.civicweb.net/document/125947/">Doc 125947,
+p. 17</a>).</p>
+<p>Two observations follow. The cost of one deputy position rose from
+$139,926 in 2023 to $168,664 in 2026, about 20.5% in three years. And
+the current staffing equals Option C plus animal control. In February
+2023 the Town Attorney reported that the Sheriff’s Office called Option
+C “the lowest staffing level that it will consider” (<a
+href="https://nederlandco.civicweb.net/document/43979/">Doc 43979,
+pp. 2–3</a>). Any further deputy cut would go below that stated minimum,
+although Lyons holds a smaller contract in 2026, as shown next.</p>
+</details>
+<details><summary>Lyons pays $357 per resident and Superior $222; Nederland pays
+$657</summary>
+<p>The Sheriff’s Office uses the same 2026 unit rates for all three
+contract towns, and the same flat $38,291 indirect charge regardless of
+town size. The Lyons and Superior sheets were found only as copies
+hosted by the Niwot Community Association; the Lyons total matches the
+Town of Lyons’ own budget projection, and the Nederland sheet matches
+the Town’s packet copy (<a
+href="https://niwot.org/wp-content/uploads/2026/02/BCSO-Lyons-2026.pdf">Lyons
+sheet</a>; <a
+href="https://niwot.org/wp-content/uploads/2026/02/BCSO-Superior-2026.pdf">Superior
+sheet</a>; <a
+href="https://nederlandco.civicweb.net/document/127161/">Doc
+127161</a>). Populations are State Demography Office estimates for July
+2024 (<a
+href="https://gis.dola.colorado.gov/lookups/munipophousing?year=2024&amp;compressed=no&amp;countyfips=13">SDO
+lookup</a>). Per-resident and per-FTE figures are arithmetic done for
+this report.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>Nederland</strong></th>
+<th><strong>Lyons</strong></th>
+<th><strong>Superior</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Population (July 2024)</td>
+<td>1,418</td>
+<td>2,155</td>
+<td>12,797</td>
+</tr>
+<tr>
+<td>2026 contract total</td>
+<td>$931,629</td>
+<td>$770,121</td>
+<td>$2,843,846</td>
+</tr>
+<tr>
+<td>Deputy I FTEs</td>
+<td>3.00 ($505,991)</td>
+<td>2.00 ($337,327)</td>
+<td>11.00 ($1,855,300)</td>
+</tr>
+<tr>
+<td>Detective FTEs</td>
+<td>0.50 ($89,269)</td>
+<td>0.50 ($89,269)</td>
+<td>2.00 ($357,077)</td>
+</tr>
+<tr>
+<td>Sergeant</td>
+<td>1.00 ($234,835)</td>
+<td>1.00 ($234,835)</td>
+<td>1.00 ($234,835)</td>
+</tr>
+<tr>
+<td>Animal control FTEs</td>
+<td>0.20 ($26,374)</td>
+<td>0.20 ($26,374)</td>
+<td>0.70 ($92,307)</td>
+</tr>
+<tr>
+<td>Law enforcement technician</td>
+<td>none</td>
+<td>none</td>
+<td>1.00 ($102,946)</td>
+</tr>
+<tr>
+<td>Overtime</td>
+<td>$36,869</td>
+<td>$29,025</td>
+<td>$115,315</td>
+</tr>
+<tr>
+<td>Investigative technology (cameras)</td>
+<td>none</td>
+<td>$15,000</td>
+<td>$47,775</td>
+</tr>
+<tr>
+<td>Indirect cost</td>
+<td>$38,291</td>
+<td>$38,291</td>
+<td>$38,291</td>
+</tr>
+<tr>
+<td>Total FTEs</td>
+<td>4.70</td>
+<td>3.70</td>
+<td>14.70</td>
+</tr>
+<tr>
+<td>Contract cost per resident</td>
+<td>$657</td>
+<td>$357</td>
+<td>$222</td>
+</tr>
+<tr>
+<td>Contract cost per FTE</td>
+<td>$198,219</td>
+<td>$208,141</td>
+<td>$193,459</td>
+</tr>
+<tr>
+<td>Sergeant plus indirect as share of total</td>
+<td>29%</td>
+<td>35%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>Extra-duty or directed enforcement (separate)</td>
+<td>$124,000</td>
+<td>$37,000</td>
+<td>$75,000</td>
+</tr>
+<tr>
+<td>Dispatch (separate)</td>
+<td>$56,514</td>
+<td>not identified</td>
+<td>$195,000</td>
+</tr>
+<tr>
+<td>Co-responder (separate)</td>
+<td>$130,461 agreement; Town pays July–December 2026 only</td>
+<td>no position based in town since June 2023</td>
+<td>$162,470 budget line</td>
+</tr>
+<tr>
+<td>Contract since</td>
+<td>nights 2018; full service 2023</td>
+<td>1989</td>
+<td>1993</td>
+</tr>
+<tr>
+<td>Term and termination notice</td>
+<td>no end date; six months as amended (see above)</td>
+<td>agreement text not found</td>
+<td>agreement text not found</td>
+</tr>
+<tr>
+<td>Direction of change</td>
+<td>cut one deputy in 2025</td>
+<td>2025 actual $578,208; 2027 draft $879,888</td>
+<td>added a backfill deputy in 2024</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources for the Lyons and Superior rows beyond the cost sheets: <a
+href="https://www.townoflyons.com/DocumentCenter/View/3433/Town-of-Lyons_2027-Draft-Budget">Lyons
+2027 Draft Budget, p. 26</a>; <a
+href="https://townoflyons.com/483/Public-Safety">Town of Lyons public
+safety page</a>; <a
+href="https://www.superiorcolorado.gov/files/assets/town/v/1/finance/documents/financial-reports-and-budgets/2026/2026-preliminary-budget.pdf">Superior
+2026 Preliminary Budget, p. 5</a>; <a
+href="https://www.superiorcolorado.gov/Services/Public-Safety/Law-Enforcement-Services">Superior
+law enforcement page</a>. The Lyons co-responder entry is from the
+County program’s 2023 annual report (<a
+href="https://nederlandco.civicweb.net/document/115882/">Doc 115882,
+p. 20</a>).</p>
+<p><strong>What the comparison shows.</strong> Nederland costs more per
+resident for two reasons. It buys three deputy positions to Lyons’ two
+with about two-thirds of Lyons’ population, and every town pays the same
+$273,126 for one sergeant and the indirect charge, which weighs most on
+the smallest town. No town receives a discounted rate. Removing one
+Nederland deputy would bring the contract to $755,120, almost exactly
+Lyons’ 2026 budgeted amount of $755,121.</p>
+<p><strong>Lyons is moving up, not down.</strong> Lyons’ payments rose
+from $421,328 in 2023 to a projected $770,121 in 2026, and its 2027
+draft budget carries $879,888, described as a “16.5% contract increase,”
+with a warning that further increases are expected in 2028 (<a
+href="https://www.townoflyons.com/DocumentCenter/View/3433/Town-of-Lyons_2027-Draft-Budget">Lyons
+2027 Draft Budget, pp. 3–4, 26</a>). The 33% increase matches Lyons’
+budget documents. This is evidence that the Sheriff’s Office is raising
+small-town staffing toward Nederland’s level. That is an inference, held
+with low to moderate confidence, and it bears on how the Sheriff’s
+Office would receive a request to go lower.</p>
+<p><strong>Other pricing rules.</strong> A February 2026 analysis by the
+Niwot Community Association, which its authors say the Sheriff’s Office
+reviewed, reports that the sergeant cannot be bought as a fraction, that
+rates are expected to rise 4% to 6% a year, and that a new town must buy
+a 24-hour contract (<a
+href="https://niwot.org/2026-incorporation-002/">Niwot analysis,
+secondary source</a>). No Sheriff’s Office or County document stating
+these rules was found. The Sheriff’s Office told the County in its 2026
+budget presentation that it is “reviewing town contracts to make sure
+all expenses are covered” (<a
+href="https://assets.bouldercounty.gov/wp-content/uploads/2025/10/05_2026-bcso-budget-presentation.pdf">BCSO
+2026 budget presentation</a>).</p>
+</details>
+<details><summary>Other small Colorado towns: two pricing patterns</summary>
+<p>Figures come from county and town documents; those taken from one
+town’s staff summary, rather than the contract itself, are marked
+unverified.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Town (county), population</strong></th>
+<th><strong>Year</strong></th>
+<th><strong>Annual cost</strong></th>
+<th><strong>What it buys</strong></th>
+<th><strong>Per resident</strong></th>
+<th><strong>Source and status</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Georgetown (Clear Creek), 1,178</td>
+<td>2026–2030</td>
+<td>up to $633,000</td>
+<td>up to three deputies, up to 120 patrol hours a week; county
+supervisor; no dedicated sergeant</td>
+<td>$537</td>
+<td><a
+href="https://co.clear-creek.co.us/CivicAlerts.aspx?AID=848&amp;ARC=1749">County
+news release</a>; contract text not read</td>
+</tr>
+<tr>
+<td>Dolores (Montezuma), 933</td>
+<td>2026, 2027</td>
+<td>$143,000</td>
+<td>one deputy, 40 hours a week (cut from two deputies at $274,000 in
+2025)</td>
+<td>$153</td>
+<td><a
+href="https://montezumacounty.gov/response-to-dolores-contract-article-in-the-journal/">County
+statement</a>; hours from a news report</td>
+</tr>
+<tr>
+<td>Lake City (Hinsdale), 416</td>
+<td>2026</td>
+<td>$70,000 (county first proposed $100,549)</td>
+<td>patrols at the sheriff’s discretion; no dedicated deputy</td>
+<td>$168</td>
+<td><a
+href="https://www.townoflakecityco.gov/files/8f9abc34e/IGA+Sheriff+-+TLC.+HC+DSK+clean+6.30.26.pdf">Town-posted
+draft</a>; signed copy not confirmed</td>
+</tr>
+<tr>
+<td>Creede (Mineral), 260</td>
+<td>2026</td>
+<td>$60,000</td>
+<td>state-law enforcement in town; no dedicated hours</td>
+<td>$231</td>
+<td><a
+href="https://www.townoflakecityco.gov/files/24815650f/Mineral+County+IGA+with+Creede+2025.pdf">Recorded
+agreement</a></td>
+</tr>
+<tr>
+<td>San Luis (Costilla), 632</td>
+<td>2025</td>
+<td>$60,059</td>
+<td>average of 120 patrol hours a month</td>
+<td>$95</td>
+<td><a
+href="https://www.townoflakecityco.gov/files/c251a446d/Information+for+Sheriff+IGA+Discussion.pdf">Lake
+City staff summary</a>; unverified</td>
+</tr>
+<tr>
+<td>Silverton (San Juan), 726</td>
+<td>about 2025</td>
+<td>$378,189</td>
+<td>Town share of a combined sheriff’s office</td>
+<td>$521</td>
+<td>same staff summary; unverified</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two patterns appear. Contracts priced per dedicated deputy run about
+$137,000 to $211,000 per deputy per year (Boulder, Clear Creek, and
+Montezuma counties). Flat-fee contracts in very small counties run
+$58,000 to about $100,000 for patrols with no dedicated deputy.
+Nederland’s contract is of the first kind and is the most fully staffed
+found for any town under 5,000 residents. Georgetown is the closest
+match in setting and size; its cap is $298,629 below Nederland’s price,
+mainly because Georgetown does not pay for a dedicated sergeant, a
+detective share, animal control, or a flat indirect charge, even though
+its per-deputy rate ($211,000) is higher than Boulder County’s.
+Montezuma County’s commissioners state that the $143,000 Dolores
+contract “does not cover the expense of the services provided,” so some
+low prices reflect a county subsidy (<a
+href="https://montezumacounty.gov/response-to-dolores-contract-article-in-the-journal/">County
+statement</a>).</p>
+</details>
+<details><summary>The co-responder can be kept alone, but it has no funding after
+2026</summary>
+<p><strong>It is a separate agreement.</strong> The co-responder is not
+a line on the Sheriff’s cost sheet. Staff wrote in March 2023 that
+“co-responders and victim’s advocates are not included in the contract
+price” (<a href="https://nederlandco.civicweb.net/document/44621/" target="_blank" rel="noopener">Doc
+44621, p. 3</a>). The current agreement runs from Jan. 1, 2026, to
+Dec. 31, 2029, and is between the Town and the Board of County
+Commissioners for the Community Services Department; the amount is
+$130,461.38, of which $127,010 is salary and fringe for one full-time
+clinician (<a
+href="https://nederlandco.civicweb.net/document/127188/">Doc 127188</a>;
+<a href="https://nederlandco.civicweb.net/document/127159/" target="_blank" rel="noopener">Doc 127159,
+p. 3</a>). The title of Town Resolution 2026-03 describes the agreement
+as one with the Sheriff’s Office, but the agreement itself names
+Community Services (<a
+href="https://nederlandco.civicweb.net/document/127160/">Doc
+127160</a>). The County employs, supervises, and equips the clinician,
+who works 9:30 a.m. to 7:30 p.m. Tuesday through Friday plus a weekend
+rotation, from the Nederland substation (<a
+href="https://nederlandco.civicweb.net/document/127159/">Doc 127159,
+pp. 1–3</a>). Either party can end the agreement on seven days’ notice
+(<a href="https://nederlandco.civicweb.net/document/127188/" target="_blank" rel="noopener">Doc 127188,
+p. 3</a>).</p>
+<p><strong>So yes, the Town can keep it without the patrol contract, on
+paper.</strong> Ending or reducing the Sheriff contract would not by its
+terms end the co-responder agreement. In practice the service depends on
+deputies. The scope of work says deputies and the clinician “respond
+together,” mostly “upon law enforcement request,” and the office is the
+Town-provided substation (<a
+href="https://nederlandco.civicweb.net/document/127159/">Doc 127159,
+pp. 1–2</a>). The clinician rode with deputies for only 52 hours in
+Nederland in all of 2025; most of the work was secondary response,
+referrals, and follow-up (<a
+href="https://nederlandco.civicweb.net/document/128994/">Doc 128994,
+pp. 12, 18</a>). Because the Sheriff’s Office would remain the law
+enforcement agency for the area either way, pairing would still be
+possible, but no document says the County would keep a clinician based
+in Nederland if the Town had no patrol contract. Confidence that the
+County would continue: low; this needs a direct answer.</p>
+<p><strong>Grant history.</strong> The position has never been paid from
+recurring General Fund revenue, based on the documents reviewed. The
+Town itself was the grantee of a $167,890 state Peace Officers
+Behavioral Health Support and Community Partnerships grant from the
+Department of Local Affairs, which paid 100% of the cost from May 2023
+to Nov. 30, 2024 (<a
+href="https://nederlandco.civicweb.net/document/45724/">Doc 45724</a>;
+<a
+href="https://content.leg.colorado.gov/sites/default/files/images/pomh_smart_report_dec_2023_.docx_-_google_docs_1.pdf">DOLA
+report, p. 5</a>). The Board then allocated federal American Rescue Plan
+Act money ($120,000 for 2025), and a second state grant of about $54,000
+covered the first half of 2025 (<a
+href="https://nederlandco.civicweb.net/document/116122/">Doc 116122</a>;
+<a href="https://nederlandco.civicweb.net/document/120173/" target="_blank" rel="noopener">Doc 120173,
+p. 4</a>). For 2026, the County pays all costs from January through June
+and the Town pays only for July through December, about $65,231 by this
+report’s arithmetic (<a
+href="https://nederlandco.civicweb.net/document/127159/">Doc 127159,
+p. 3</a>). In October 2025 the Town had $66,000 of American Rescue Plan
+Act money left for the program, and that money must be spent by Dec. 31,
+2026 (<a href="https://nederlandco.civicweb.net/document/124850/" target="_blank" rel="noopener">Doc
+124850</a>). No document states that this money pays the Town’s 2026
+share. (Update, Dec. 13, 2026: the Town’s 2026 co-responder bills have
+been charged to its ARPA account, but they fall under an agreement
+signed in 2026, after Treasury’s Dec. 31, 2024, deadline to commit the
+money; see the companion report on ARPA money to be returned.)</p>
+<p><strong>The 2027 problem.</strong> The scope of work says budgets for
+later years must be agreed in writing before each year begins, and “no
+services shall be provided, and no payment shall be due, for any
+contract year for which a budget has not been approved” (<a
+href="https://nederlandco.civicweb.net/document/127159/">Doc 127159,
+p. 4</a>). No 2027 budget exhibit was found, and the four 2027 budget
+documents reviewed do not mention the co-responder. A full year at the
+agreement’s 5% planning increase would be about $136,984 (estimate). In
+September 2025 staff recommended keeping the program “only if
+grant-funded” and negotiating a shared model with the County (<a
+href="https://nederlandco.civicweb.net/document/124467/">Doc 124467,
+p. 2</a>). The co-responder is therefore a possible new 2027 cost of
+$65,000 to $137,000, or a service that stops on Jan. 1, 2027, whatever
+the Board does with the Sheriff contract. (Update, Dec. 13, 2026:
+staff’s Dec. 8 budget and the Citizen Plan both now budget the Town’s
+share of the co-responder for 2027, staff’s from the Health and Human
+Services Fund and the plan’s from the General Fund less $23,000 of
+Health and Human Services money.)</p>
+<p><strong>Can it be funded directly?</strong> Four routes exist; the
+first three are grants and County cost sharing. The Town can apply again
+for the state grant; the statute makes law enforcement agencies, public
+safety agencies (which the Department of Local Affairs says include fire
+and emergency medical services), behavioral health entities, and
+community providers eligible, with funding subject to annual
+appropriation (<a
+href="https://colorado.public.law/statutes/crs_24-32-3501">C.R.S.
+24-32-3501</a>). Whether the Town reapplied in 2025 or 2026 was not
+found. A second state program, described by staff as a $100,000 grant
+from the Department of Human Services, prohibits replacing money already
+budgeted (<a
+href="https://nederlandco.civicweb.net/document/118134/">Doc
+118134</a>). The third route is County cost sharing. Staff wrote in
+October 2024 that much of the clinician’s work is outside town and that
+the County “should be asked to assume a greater financial
+responsibility” (<a
+href="https://nederlandco.civicweb.net/document/115880/">Doc
+115880</a>). In 2025 the County report counted 168 contacts in Nederland
+and 101 in the rural mountain area, Ward, and Allenspark, so about 38%
+of mapped contacts were outside town (<a
+href="https://nederlandco.civicweb.net/document/128994/">Doc 128994,
+p. 11</a>). If the Town paid nothing, it would still receive the County
+team’s general coverage, as Ward and Allenspark do; before a clinician
+was based in town, Nederland had 27 contacts in 2022, compared with 165
+in 2024 and 168 in 2025, though the counting method changed between
+those years (<a
+href="https://nederlandco.civicweb.net/document/46451/">Doc 46451,
+p. 11</a>).</p>
+<p><strong>A fourth route: the lodging occupation tax.</strong> Voters
+approved this tax in April 2020 and raised it to $4 per bedroom per
+night in November 2022. Both ballot questions said the proceeds are “to
+be used for health and human services programs and activities and law
+enforcement services” (<a
+href="https://nederlandco.civicweb.net/document/23906/">Doc 23906</a>;
+<a href="https://nederlandco.civicweb.net/document/40610/" target="_blank" rel="noopener">Doc
+40610</a>). The municipal code sends 51% to 99% of the tax to a Health
+and Human Services Fund, whose first listed use is “accessibility to
+physical and mental health services, including but not limited to
+addiction treatment, counseling, and emergency services,” and allocates
+the rest to law enforcement services (<a
+href="https://nederlandco.civicweb.net/document/32183/">Ordinance 808,
+section 4-156, Doc 32183</a>). The Board sets the split by resolution;
+it is 51% and 49% now (<a
+href="https://nederlandco.civicweb.net/document/110762/">Resolution
+2024-05, Doc 110762</a>). A co-responder plausibly fits either use, so
+the Board could direct the whole tax to the position without an
+ordinance change or an election; the Town Attorney should confirm that
+reading. The amount is the limit. The 2026 budget is $45,000, and
+collections were $39,698 through September 2026, 46% ahead of the same
+point in 2025 (<a
+href="https://nederlandco.civicweb.net/document/133492/">Doc
+133492</a>). That is about a third of the full-year cost, or most of a
+half share if the County kept paying the other half. The money is
+already in use: $22,950 goes to the Health and Human Services Fund,
+which has $24,884 of budgeted spending, and the rest offsets the Sheriff
+contract. Raising the rate above $4 would need another election, because
+voters approved $4 and a tax rate increase requires advance voter
+approval under the Taxpayer’s Bill of Rights.</p>
+<p><strong>The agreement names the Town as the service area, but the
+work reaches beyond it.</strong> The scope of work says “staff under
+this IGA will serve the statutory Town of Nederland,” and reports are to
+be “specific to Nederland Co-Responder activities” (<a
+href="https://nederlandco.civicweb.net/document/127159/">Doc 127159,
+pp. 1, 3</a>). Nothing in the agreement addresses calls outside the town
+limits or how their cost would be shared. Three terms reach beyond the
+town: the clinician “will often work off site and in the community,”
+including hospital emergency rooms, psychiatric units, and jails; the
+position joins a weekend rotation with the County’s other co-responders;
+and the clinician responds “upon law enforcement request” alongside
+deputies who also cover the unincorporated mountain districts. The
+County’s reports don’t say how many of the contacts outside town were
+handled by the Nederland-based clinician. The agreement says adjustments
+to the “service approach, hours and setting of expectations will be
+determined collaboratively,” and each year’s budget exhibit must be
+agreed in writing, so the 2027 exhibit is where a cost share based on
+contacts outside town would be negotiated.</p>
+<p><strong>The cost is probably not in the 2027 General Fund
+baseline.</strong> The 2026 Budget Book’s Law Enforcement department has
+no co-responder line. Its Sheriff coverage line of $1,055,629 equals the
+$931,629 contract plus $124,000 of extra-duty shifts, and the budget
+carries $107,000 of American Rescue Plan spending separately (<a
+href="https://nederlandco.civicweb.net/document/127543/">2026 Budget
+Book, “2026 Final Budget Details,” Doc 127543</a>). This is an
+inference: if the Town’s 2026 share came from that federal money,
+staff’s 2027 figures don’t include the position, and letting it lapse
+saves nothing against those figures, while keeping it adds a new
+cost.</p>
+<p><strong>The Board has to act to keep the service.</strong> Because no
+services are provided in a year without an approved budget, doing
+nothing ends the service after Dec. 31, 2026. Keeping it takes a 2027
+budget exhibit agreed with the County and an appropriation in the Town’s
+2027 budget, which is set for adoption on Dec. 15, 2026.</p>
+<p><strong>Other parts.</strong> Animal control is a separately priced
+line ($26,374) and the Town held the contract without it from May 2023
+to January 2024, so it can be dropped. State law allows a stand-alone
+animal control agreement, but no document shows Boulder County selling
+animal control to a town without a law enforcement contract (<a
+href="https://nederlandco.civicweb.net/document/110825/">Doc 110825</a>;
+<a href="https://colorado.public.law/statutes/crs_30-15-101" target="_blank" rel="noopener">C.R.S.
+30-15-101</a>). Dispatch is already separate. The detective is a
+separate line. Extra-duty shifts are bought by the shift, but under the
+agreement. Before 2023 the Town bought only a night deputy at 50% for
+about $133,000 a year, with no sergeant (<a
+href="https://nederlandco.civicweb.net/document/8320/">Doc 8320</a>; <a
+href="https://nederlandco.civicweb.net/document/43307/">Doc 43307</a>).
+Whether the Sheriff’s Office would sell such a partial contract today is
+not documented.</p>
+</details>
+<details><summary>About 2,900 calls a year, more than half of them traffic stops</summary>
+<p>The Sheriff’s Office has given the Board a monthly letter and
+dispatch charts since November 2023. The annual totals below are sums of
+those monthly charts made for this research, not figures the Sheriff’s
+Office reported.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Measure</strong></th>
+<th><strong>2024</strong></th>
+<th><strong>2025</strong></th>
+<th><strong>January–October 2026</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calls for service (dispatch records)</td>
+<td>2,915</td>
+<td>2,918</td>
+<td>2,841</td>
+</tr>
+<tr>
+<td>Traffic stops (dispatch records)</td>
+<td>not summed</td>
+<td>1,348 (46%)</td>
+<td>1,568 (55%)</td>
+</tr>
+<tr>
+<td>Summonses (dispatch records)</td>
+<td>not summed</td>
+<td>1,071</td>
+<td>1,215</td>
+</tr>
+<tr>
+<td>Arrest dispositions per month</td>
+<td>0 to 4</td>
+<td>0 to 7</td>
+<td>0 to 4</td>
+</tr>
+<tr>
+<td>Animal complaints per month</td>
+<td>3 to 15</td>
+<td>2 to 14</td>
+<td>1 to 16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources are the monthly packets, for example October 2026 (<a
+href="https://nederlandco.civicweb.net/document/133380/">Doc 133380</a>;
+<a href="https://nederlandco.civicweb.net/document/133382/" target="_blank" rel="noopener">Doc
+133382</a>) and December 2025 (<a
+href="https://nederlandco.civicweb.net/document/127168/">Doc
+127168</a>). The sergeant’s letters give higher, approximate traffic
+counts because stops made just outside town limits are logged to the
+unincorporated county even when the ticket goes to Nederland Municipal
+Court (<a href="https://nederlandco.civicweb.net/document/111955/" target="_blank" rel="noopener">Doc
+111955</a>).</p>
+<p><strong>Call volume did not fall when daytime coverage was
+halved.</strong> Calls were flat from 2024 to 2025, and the first 10
+months of 2026 are about 20% above the same months of 2025, driven by
+traffic stops. Non-traffic calls run about 100 to 170 a month, or three
+to six a day. In October 2026, 162 of 267 calls were traffic; the 105
+others included 15 follow-ups, nine medical calls, eight assists, seven
+animal complaints, five welfare checks, three domestic violence calls,
+and three thefts. Eleven of the 267 calls came between 10 p.m. and 6
+a.m. (<a href="https://nederlandco.civicweb.net/document/133382/" target="_blank" rel="noopener">Doc
+133382</a>; <a
+href="https://nederlandco.civicweb.net/document/133384/">Doc
+133384</a>).</p>
+<p><strong>Response times were reported once.</strong> A Nov. 6, 2024,
+email from the Nederland sergeant gave average response times for May 1,
+2023, through Oct. 31, 2024: 22 minutes for all calls, 12 minutes for
+priority 2 (disturbances, drunk persons, DUIs), 18 minutes for priority
+3, 25 for priority 4, and 54 for priority 5. Average time on a call was
+43 minutes (<a
+href="https://nederlandco.civicweb.net/document/116832/">Doc 116832</a>;
+<a href="https://nederlandco.civicweb.net/document/116831/" target="_blank" rel="noopener">Doc
+116831</a>). The same data show a 192-minute average for priority 1,
+which the email does not define and which is not treated here as a
+typical emergency response. All of this data dates from the period of
+100% daytime coverage. No response-time data was found for 2025 or
+2026.</p>
+<p><strong>What does not exist.</strong> No report of deputy hours in
+town was found, so the 50% commitment cannot be checked from Board
+packets. No annual report for Nederland was found. The Board asked on
+Oct. 15, 2024, how much revenue traffic tickets generate; no answer was
+found (<a href="https://nederlandco.civicweb.net/document/117294/" target="_blank" rel="noopener">Doc
+117294</a>). The agreement requires monthly reports and gives the Town
+continued access to Sheriff’s Office records, which is a basis for
+asking for these figures (<a
+href="https://nederlandco.civicweb.net/document/44623/">Doc 44623,
+p. 3</a>).</p>
+<p><strong>Money statistics.</strong> The 2026 budget expects $278,600
+in law enforcement revenue, of which $273,000 is speeding fines,
+annotated “$43k for Ned Deputies and $230k for extra duty traffic” (<a
+href="https://nederlandco.civicweb.net/document/125947/">Doc 125947,
+p. 16</a>). Through Sept. 30, 2026, law enforcement revenue was
+$248,287, which is 89% of the full-year budget and 59% above the prior
+year (<a href="https://nederlandco.civicweb.net/document/133492/" target="_blank" rel="noopener">Doc
+133492</a>). The co-responder logged 168 contacts in Nederland in 2025
+(<a href="https://nederlandco.civicweb.net/document/128994/" target="_blank" rel="noopener">Doc 128994,
+p. 11</a>).</p>
+</details>
+<details><summary>Without a contract: emergency response likely continues, ordinance
+enforcement likely stops</summary>
+<p><strong>The law.</strong> A sheriff’s duty is “to keep and preserve
+the peace in their respective counties,” with no exception for
+incorporated towns, and deputies may enforce “all laws of the state of
+Colorado” (<a
+href="https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-30.pdf">C.R.S.
+30-10-516 and Title 30</a>; <a
+href="https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-16.pdf">C.R.S.
+16-2.5-103</a>). A statutory town must appoint a clerk, treasurer, and
+attorney; a marshal is not on the mandatory list, and the contract
+statute says a town and county “may” contract for law enforcement,
+“including enforcement of municipal ordinances” (<a
+href="https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-31.pdf">C.R.S.
+31-4-304</a>; <a
+href="https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-30.pdf">C.R.S.
+30-11-410</a>). The statutes were read in their 2024 form and need to be
+checked for later changes. No Colorado appellate decision or Attorney
+General opinion was found that sets a minimum level of service inside a
+town, and state law leaves the number of deputies to the sheriff.</p>
+<p>From this text, three inferences follow. The Town is probably not
+required to have a marshal, a police department, or a contract
+(confidence moderately high on the wording; unconfirmed by any court).
+The Sheriff keeps authority and a general duty in town (high
+confidence), but no court is likely to order a specific staffing or
+response level (the lack of any case supports this). And without a
+contract deputies would most likely not enforce Town ordinances or cite
+into Nederland Municipal Court; state-law offenses would go to Boulder
+County Court and the fines would not come to the Town (confidence
+moderately high). All three need an attorney’s confirmation.</p>
+<p><strong>Nederland’s own experience.</strong> From mid-2022 to May
+2023 the Town had almost no officers and only a night contract. A
+January 2023 staff report says the Sheriff’s Office was “responding to
+all priority 1 calls and providing nighttime coverage” (<a
+href="https://nederlandco.civicweb.net/document/43215/">Doc 43215</a>).
+Daytime patrol in that period was bought as extra-duty shifts. Early
+2023 Board minutes record the Town Administrator relaying concerns that
+dispatch was not always sending a deputy to calls and that the fire
+district had arrived at domestic violence calls with no officer present
+(<a href="https://nederlandco.civicweb.net/document/43576/" target="_blank" rel="noopener">Doc
+43576</a>).</p>
+<p><strong>Other towns.</strong> In Dolores and Lake City, towns that
+reduced or negotiated their payments kept service (<a
+href="https://montezumacounty.gov/response-to-dolores-contract-article-in-the-journal/">Montezuma
+County statement</a>). No Colorado town was found that ended a sheriff
+contract, hired no officers, and relied on unpaid baseline coverage as a
+lasting arrangement. Within Boulder County, Jamestown and Ward are not
+on the Sheriff’s list of contract towns, and the County dispatches a
+“Ward Marshall” (<a
+href="https://bouldercounty.gov/safety/sheriff/law/operations/">BCSO
+Operations</a>; <a
+href="https://bouldercounty.gov/safety/sheriff/communications/">BCSO
+Communications</a>). No document describing the service those towns
+receive was found.</p>
+<p><strong>Likely result for Nederland (inference, moderate
+confidence).</strong> The Sheriff’s Office would respond to emergencies
+and serious or in-progress crimes, investigate felonies, and keep
+running the jail, civil process, search and rescue, and disaster
+response, which are countywide duties. The Town would lose assigned
+patrol time, the dedicated sergeant, ordinance and municipal traffic
+enforcement, response to low-priority calls, monthly reports, and nearly
+all of the $278,600 in fine revenue. No statement from the Sheriff’s
+Office describing no-contract service for Nederland was found; an August
+2022 question-and-answer document with the Sheriff’s Office could not be
+read from the archive (<a
+href="https://nederlandco.civicweb.net/document/38587/">Doc
+38587</a>).</p>
+<p><strong>Do residents already pay for baseline service?</strong> Town
+property is taxed at the same County levy as unincorporated property.
+Part of that County property tax pays for the Sheriff’s Office, but most
+Sheriff spending is for countywide functions such as the jail, and this
+report has not verified the County levy and Sheriff appropriation
+figures needed to estimate Nederland’s share. Bennett’s attorney made a
+similar argument in 2024; per news reports it did not prevent the
+reduction to 911-only response.</p>
+</details>
+<details><summary>Geography: deputies would likely stay in the area, with fewer of them
+and no commitment to the town</summary>
+<p>The agreement already assigns Town deputies to calls in the
+unincorporated mountain districts and lets them spend about half of
+their uncommitted time outside town, working from a substation the Town
+supplies (<a href="https://nederlandco.civicweb.net/document/44623/" target="_blank" rel="noopener">Doc
+44623, pp. 2, 6</a>). The contract is therefore partly paying for the
+Sheriff’s mountain coverage. That statement is the agreement’s own text;
+confidence is high.</p>
+<p>Colorado highways 119 and 72 meet in Nederland, and the
+unincorporated areas the Sheriff must serve (Eldora, the Peak to Peak
+corridor, upper Boulder Canyon, and trailheads) surround the town. It is
+likely that mountain deputies would continue to pass through and work
+near Nederland without a contract. Confidence is moderate; this is
+reasoning from the map, not from any Sheriff’s Office statement. One
+supporting fact: after the shopping center fire, the Sheriff’s Office
+“temporarily relocated operations to the Boulder County Road Maintenance
+building off Ridge Road,” a County facility in the Nederland area (<a
+href="https://nederlandco.civicweb.net/document/127543/">Doc 127543,
+p. 34</a>).</p>
+<p>Two facts point the other way on staffing. The Sheriff’s Office wrote
+that the Nederland contract let it hire two more deputies (<a
+href="https://nederlandco.civicweb.net/document/111068/">Doc 111068,
+p. 35</a>), and an older, undated study in the Town archive said one
+deputy was assigned to the mountain district (<a
+href="https://nederlandco.civicweb.net/document/25927/">Doc 25927</a>).
+Without the contract, the number of deputies on duty in the mountains
+could fall to as few as one (low confidence; current minimum staffing
+was not found). A public-facing substation in town is also less likely,
+because the Town supplies that space only as a contract obligation.</p>
+<p>This gives the Town something to offer: substation space that
+mountain deputies can use, in exchange for a smaller paid commitment.
+Whether the Sheriff’s Office would accept is unknown; it called Option C
+its minimum in 2023 and is now reviewing contracts for full cost
+recovery.</p>
+</details>
+<details><summary>Timing: notice in December 2026 takes effect about July 1, 2027</summary>
+<p><strong>Assumptions.</strong> The arithmetic uses the 2026 rate sheet
+because no 2027 price has been published. If 2027 rates rise 4% to 6%,
+the same staffing would cost about $969,000 to $988,000, and each saving
+below would rise in proportion. Overtime is charged at $7,845 per FTE,
+so it falls with each position removed. The flat $38,291 indirect charge
+is assumed not to change unless the contract ends. This method
+reproduces the 2025 reduction exactly (one deputy at $160,471 plus
+$7,768 of overtime equals the $168,239 the Town saved). Written notice
+delivered by Dec. 31, 2026, to both the Sheriff’s Office and the County
+Commissioners is assumed to take effect July 1, 2027, giving six months
+of savings in 2027. The Sheriff’s Office can agree to an earlier date,
+and the 2025 reduction took effect Jan. 1, 2025, less than three months
+after the Board’s Oct. 15, 2024, discussion.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Option</strong></th>
+<th><strong>Arithmetic (2026 rates)</strong></th>
+<th><strong>Full-year savings</strong></th>
+<th><strong>2027 savings, effective July 1, 2027</strong></th>
+<th><strong>Remaining contract</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remove animal control (0.2)</td>
+<td>$26,374 + 0.2 × $7,845</td>
+<td>$27,943</td>
+<td>$13,972</td>
+<td>$903,686</td>
+</tr>
+<tr>
+<td>Remove detective (0.5)</td>
+<td>$89,269 + 0.5 × $7,845</td>
+<td>$93,192</td>
+<td>$46,596</td>
+<td>$838,437</td>
+</tr>
+<tr>
+<td>Remove one deputy (3 to 2)</td>
+<td>$168,664 + $7,845</td>
+<td>$176,509</td>
+<td>$88,255</td>
+<td>$755,120</td>
+</tr>
+<tr>
+<td>Remove one deputy, detective, and animal control (sergeant plus two
+deputies)</td>
+<td>$176,509 + $93,192 + $27,943</td>
+<td>about $297,640</td>
+<td>about $148,820</td>
+<td>about $633,990</td>
+</tr>
+<tr>
+<td>Remove two deputies (3 to 1)</td>
+<td>2 × $176,509</td>
+<td>$353,018</td>
+<td>$176,509</td>
+<td>$578,611</td>
+</tr>
+<tr>
+<td>Terminate, six months’ notice</td>
+<td>whole contract</td>
+<td>$931,629</td>
+<td>$465,815</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>Terminate, 12 months’ notice (original wording)</td>
+<td>whole contract</td>
+<td>$931,629</td>
+<td>$0 (ends about Jan. 1, 2028)</td>
+<td>$0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rates are from the 2026 cost sheet (<a
+href="https://nederlandco.civicweb.net/document/127161/">Doc
+127161</a>); notice terms are from the Second Amendment (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+pp. 5–6</a>).</p>
+<p><strong>Related items outside the contract change the result for
+termination.</strong></p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Item</strong></th>
+<th><strong>2026 budget</strong></th>
+<th><strong>Effect of a staffing reduction</strong></th>
+<th><strong>Effect of termination</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extra-duty traffic shifts</td>
+<td>$124,000 expense</td>
+<td>None required; shifts are bought on request</td>
+<td>Likely ends, because shifts are sold under the agreement
+(unconfirmed)</td>
+</tr>
+<tr>
+<td>Speeding fines from extra-duty shifts</td>
+<td>$230,000 revenue</td>
+<td>None if shifts continue</td>
+<td>Likely lost</td>
+</tr>
+<tr>
+<td>Speeding fines from contract deputies</td>
+<td>$43,000 revenue</td>
+<td>Could fall; amount unknown</td>
+<td>Likely lost</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>$56,514 expense</td>
+<td>None</td>
+<td>Unknown whether still owed; separate agreement with 12 months’
+notice</td>
+</tr>
+<tr>
+<td>Substation rent</td>
+<td>$21,660 expense</td>
+<td>None</td>
+<td>Possible saving; lease terms not read</td>
+</tr>
+<tr>
+<td>Co-responder</td>
+<td>$130,461 a year; Town share about $65,231 in 2026</td>
+<td>None by contract</td>
+<td>None by contract; County’s willingness unknown</td>
+</tr>
+</tbody>
+</table></div>
+<p>Budget figures are from the 2026 budget documents (<a
+href="https://nederlandco.civicweb.net/document/125947/">Doc 125947,
+pp. 16–17</a>; <a
+href="https://nederlandco.civicweb.net/document/127543/">Doc
+127543</a>).</p>
+<p><strong>Net effect of termination (estimate).</strong> Contract
+$931,629 plus extra-duty shifts $124,000 equals $1,055,629 of spending
+removed. Subtracting $273,000 of speeding fines leaves a net full-year
+gain of <strong>$782,629</strong>, before dispatch, rent, and any
+replacement service. For 2027 on six months’ notice, half of that is
+<strong>$391,315</strong>. On 12 months’ notice the 2027 gain is zero.
+If fines keep running above budget, as they did through September 2026,
+the net gain is smaller.</p>
+<p><strong>Extra-duty shifts should be judged separately.</strong> On
+the budget’s own split, the shifts cost $124,000 and bring in $230,000,
+a net of about $106,000. Cutting them alone would increase the deficit
+by about that amount if the estimate holds. Actual 2026 revenue by
+source has not been reported.</p>
+<p><strong>Scale against the deficit.</strong> The Nov. 17, 2026, budget
+update shows 2027 General Fund revenue of $2,948,597 and spending and
+transfers of $3,445,752 to $3,479,637, a gap of about $497,000 to
+$531,000 (<a
+href="https://nederlandco.civicweb.net/document/133496/">Doc
+133496</a>). The same tables show the available balance falling by less,
+$347,286 to $382,187, because the restricted balance shrinks by about
+$61,000 and an $88,423 item isn’t explained. No Sheriff contract action
+noticed in December 2026 closes that gap in 2027. A one-deputy cut
+covers about 17% of it in 2027; termination on six months’ notice covers
+about three-quarters before any replacement cost.</p>
+<p><strong>One unresolved timing question.</strong> The agreement
+requires the Town, the Sheriff’s Office, and the County to adopt each
+year’s budget exhibit before the year begins, and it treats the Town’s
+non-approval of a proposed budget as a notice of termination, with the
+prior year’s budget carried over during the notice period. The amended
+text says that notice is “due July 1 of the preceding fiscal year” (<a
+href="https://nederlandco.civicweb.net/document/118140/">Doc 118140,
+pp. 5–6</a>). No 2027 exhibit was found. Whether declining a 2027
+exhibit now would work as notice, and whether 2026 rates would then
+apply during the notice period, is a question for the Town Attorney.</p>
+</details>
+<details><summary>Alternatives: what each would cost and save</summary>
+<p>Figures in the first four rows come from the 2026 rate sheet. Figures
+marked “estimate” were built for this research from Nederland’s past
+budgets and staff’s 2025 line items; no quote or current small-town
+budget supports them, and confidence is low.</p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Alternative</strong></th>
+<th><strong>Annual cost to the Town</strong></th>
+<th><strong>Full-year savings vs. $931,629</strong></th>
+<th><strong>2027 savings if noticed in December 2026</strong></th>
+<th><strong>What is lost</strong></th>
+<th><strong>Open questions</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep the contract; remove animal control</td>
+<td>$903,686</td>
+<td>$27,943</td>
+<td>$13,972</td>
+<td>Animal officer response and enforcement of animal ordinances;
+deputies would take animal calls</td>
+<td>Will deputies still enforce animal ordinances, as the base agreement
+excluded them?</td>
+</tr>
+<tr>
+<td>Keep the contract; remove the detective</td>
+<td>$838,437</td>
+<td>$93,192</td>
+<td>$46,596</td>
+<td>Dedicated investigation of routine in-town reports</td>
+<td>Who investigates in-town cases, and would more cases be billed as
+“extraordinary”?</td>
+</tr>
+<tr>
+<td>Keep the contract; remove one deputy</td>
+<td>$755,120</td>
+<td>$176,509</td>
+<td>$88,255</td>
+<td>Depends on which position: day presence, night presence, or
+backfill</td>
+<td>Which position can go? Is this below the Sheriff’s minimum? Lyons
+holds this staffing in 2026</td>
+</tr>
+<tr>
+<td>Sergeant plus two deputies only</td>
+<td>about $633,990</td>
+<td>about $297,640</td>
+<td>about $148,820</td>
+<td>All three items above</td>
+<td>Same as above</td>
+</tr>
+<tr>
+<td>Deputies without a dedicated sergeant (Georgetown pattern)</td>
+<td>about $688,950 (arithmetic only: $931,629 − $234,835 − $7,845)</td>
+<td>about $242,680</td>
+<td>about $121,340</td>
+<td>Town-assigned supervisor and point of contact</td>
+<td>A secondary source says the sergeant cannot be dropped or split; the
+pre-2023 night contract had no sergeant</td>
+</tr>
+<tr>
+<td>Night-only or part-time coverage by the Sheriff</td>
+<td>not priced; the 2018–2022 night contract cost about $133,000 a
+year</td>
+<td>not known</td>
+<td>not known</td>
+<td>Daytime assigned presence</td>
+<td>Whether the Sheriff’s Office would sell it again; it called Option C
+its minimum in 2023</td>
+</tr>
+<tr>
+<td>End the contract; rely on baseline Sheriff response</td>
+<td>$0 contract; fine revenue lost</td>
+<td>net about $782,629 (estimate)</td>
+<td>about $391,315 on six months’ notice; $0 on 12 months</td>
+<td>Assigned patrol, sergeant, ordinance and traffic enforcement,
+municipal court cases, low-priority response, reports</td>
+<td>What service the Sheriff would provide; dispatch fee; dedicated tax
+limits</td>
+</tr>
+<tr>
+<td>End the contract; hire one non-sworn Town officer</td>
+<td>$75,000 to $110,000 (estimate)</td>
+<td>net about $670,000 to $710,000 (estimate)</td>
+<td>about half</td>
+<td>Same as above, except parking, noise, animal, and nuisance cases the
+code lets a non-officer cite</td>
+<td>What a non-peace-officer may cite under the Municipal Code; no
+arrests or traffic stops</td>
+</tr>
+<tr>
+<td>End the contract; Town marshal plus one deputy</td>
+<td>$350,000 to $550,000 a year plus $150,000 to $400,000 to start
+(estimate)</td>
+<td>$380,000 to $580,000 before start-up costs (estimate)</td>
+<td>little or none in 2027; hiring takes months</td>
+<td>Night and backup coverage (about 80 of 168 hours a week covered);
+Sheriff’s support units</td>
+<td>Recruitment and retention, which ended the last department;
+insurance; whether the Sheriff would sell night coverage</td>
+</tr>
+<tr>
+<td>Rebuild a full Town department</td>
+<td>$1,525,000 to $2,125,000 a year plus $1,060,000 or more to start
+(staff’s preliminary estimate)</td>
+<td>none; costs more</td>
+<td>none</td>
+<td>Nothing in service level; adds liability and administration</td>
+<td>Staff timeline is 11 to 22 months</td>
+</tr>
+<tr>
+<td>Contract with Gilpin County or Black Hawk</td>
+<td>not known</td>
+<td>not known</td>
+<td>not known</td>
+<td>Not known</td>
+<td>Whether another county’s sheriff or a city may police a town wholly
+in Boulder County</td>
+</tr>
+<tr>
+<td>Private security</td>
+<td>not found</td>
+<td>not known</td>
+<td>not known</td>
+<td>Guards are not peace officers and cannot enforce law</td>
+<td>Limited use</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: rate sheet (<a
+href="https://nederlandco.civicweb.net/document/127161/">Doc
+127161</a>); staff’s May 20, 2025, memo for the full-department estimate
+(<a href="https://nederlandco.civicweb.net/document/121498/" target="_blank" rel="noopener">Doc 121498,
+pp. 4–7</a>); the Town’s 2018 and 2019 department costs of about
+$452,000 and $526,000 excluding the night contract (<a
+href="https://nederlandco.civicweb.net/document/26687/">Doc 26687,
+pp. 47–48</a>); peace officer definitions (<a
+href="https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-16.pdf">C.R.S.
+16-2.5-101</a>).</p>
+<p><strong>Reading the table.</strong> The only alternatives with firm
+prices are reductions inside the existing contract. The 2025 cut is
+direct precedent: the Board asked, the Sheriff’s Office agreed, and it
+took effect at the start of the next year. The lowest-cost options
+depend on unpaid baseline response from the Sheriff, and the Bennett and
+Julesburg reports show that a sheriff may limit that response sharply.
+The marshal option could keep ordinance enforcement and fine revenue in
+Town hands, but the Town left that model in 2023 because it could not
+hire or keep officers, including a marshal finalist who withdrew in
+January 2023 (<a
+href="https://nederlandco.civicweb.net/document/43307/">Doc 43307</a>;
+<a href="https://nederlandco.civicweb.net/document/43873/" target="_blank" rel="noopener">Doc
+43873</a>). Staff’s memo gives a “hybrid” model a six-to-nine-month
+timeline, without costs (<a
+href="https://nederlandco.civicweb.net/document/121498/">Doc 121498,
+pp. 10–12</a>). One further structure exists in statute: the County
+could create a law enforcement authority, with voter approval and up to
+seven mills, to fund deputies in the unincorporated area around
+Nederland, which could reduce the share of mountain coverage the Town’s
+contract carries; the Town itself apparently cannot be inside one, and
+the decision belongs to the County (<a
+href="https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-30.pdf">C.R.S.
+30-11-403 to 30-11-406</a>).</p>
+<p>One limit applies to every option. The lodging occupation tax is
+described in the Budget Book as dedicated to “health and human services
+and law enforcement services” (<a
+href="https://nederlandco.civicweb.net/document/127543/">Doc
+127543</a>), and both ballot questions said its proceeds are “to be used
+for health and human services programs and activities and law
+enforcement services” (see the co-responder section above). Because part
+of the money paying for law enforcement is dedicated by voters, part of
+any savings may not be movable to other General Fund uses.</p>
+</details>
+<details><summary>Conclusion</summary>
+<p>The documents support a narrower proposal than “cut the Sheriff
+contract.” The agreement is priced by position, the Board has reduced it
+once already, and reductions are the only step with known prices and a
+six-month notice period under every version of the text. A written
+reduction notice in December 2026 would preserve the option of a
+mid-2027 change; waiting until the 2028 budget cycle moves the first
+savings to 2028. Because the Sheriff’s Office can agree to an earlier
+date, and did in 2025, the request and the notice can go together.</p>
+<p>The research also changes what the popular parts depend on. The
+co-responder’s future is a funding decision for Jan. 1, 2027, that is
+independent of the patrol contract, and the strongest argument available
+to the Town is the County’s own data on how much of the work is outside
+town. The extra-duty traffic shifts are a net source of revenue on
+budget figures. And the contract’s value to the Sheriff’s Office for
+mountain coverage, which the agreement itself documents, is the Town’s
+main point in any negotiation over a smaller commitment. Full
+termination is the only option large enough to cover most of the 2027
+gap, and it is also the one whose service consequences are least
+documented.</p>
+</details>
+<details><summary>What is still unknown</summary>
+<p><strong>Records to obtain</strong></p>
+<ul>
+<li><p>The fully signed base agreement of May 24, 2023, and the fully
+signed Second Amendment, to confirm the six-month termination
+notice.</p></li>
+<li><p>The 2027 proposed budget exhibit and rate sheet from the
+Sheriff’s Office.</p></li>
+<li><p>The 2027 co-responder budget exhibit, and whether the County will
+again pay part of the year.</p></li>
+<li><p>How many of the Nederland-based clinician’s contacts are outside
+the town limits, and which budget line paid the Town’s 2026
+share.</p></li>
+<li><p>Deputy hours in town under the 50% commitment, and response times
+for 2025 and 2026.</p></li>
+<li><p>Actual 2026 fine revenue split between extra-duty shifts and
+contract deputies, the extra-duty hourly rate, and the number of
+shifts.</p></li>
+<li><p>The August 2022 question-and-answer document with the Sheriff’s
+Office (<a href="https://nederlandco.civicweb.net/document/38587/" target="_blank" rel="noopener">Doc
+38587</a>), which could not be read.</p></li>
+<li><p>The Lyons and Superior agreements, to compare term and
+termination clauses.</p></li>
+<li><p>The current substation location, lease, and rent
+obligation.</p></li>
+</ul>
+<p><strong>Questions for a Colorado municipal attorney</strong></p>
+<ul>
+<li><p>Which termination notice period governs, six months or 12, and
+what form and delivery of notice is safe under both readings?</p></li>
+<li><p>Would declining to approve a 2027 budget exhibit act as a
+termination notice, and would 2026 rates apply during the notice
+period?</p></li>
+<li><p>Is the Town required by statute or by its own Municipal Code to
+have a marshal, a police department, or a contract? (The statutes
+reviewed were the 2024 text.)</p></li>
+<li><p>Without a contract, may deputies enforce Town ordinances or cite
+into Nederland Municipal Court, and what happens to the municipal
+traffic code and fine revenue?</p></li>
+<li><p>What may a non-sworn Town employee cite under the Municipal
+Code?</p></li>
+<li><p>Do voter-approved lodging or sales tax measures restrict how law
+enforcement savings can be spent?</p></li>
+<li><p>May the Board direct lodging occupation tax to the co-responder,
+from the Health and Human Services Fund, the law enforcement share, or
+both?</p></li>
+<li><p>Would the Town still owe the dispatch fee without a law
+enforcement contract, and what notice applies?</p></li>
+<li><p>May the Town contract with the Gilpin County Sheriff or the Black
+Hawk Police Department?</p></li>
+<li><p>Does the Town face any liability or insurance consequence from
+having no law enforcement provider?</p></li>
+</ul>
+<p><strong>Questions for the Sheriff’s Office</strong></p>
+<ul>
+<li><p>What service would Nederland receive with no contract: which call
+priorities, what response, and from how many mountain deputies per
+shift?</p></li>
+<li><p>What is the smallest contract it would accept in 2027? Would it
+accept two deputies, as in Lyons, or a contract without the detective or
+animal control?</p></li>
+<li><p>Is the dedicated sergeant required, and can supervision be shared
+with Lyons or the mountain district?</p></li>
+<li><p>Would it sell a night-only contract again, animal control alone,
+or extra-duty traffic shifts without a base contract?</p></li>
+<li><p>Which deputy position would be removed in a one-deputy reduction,
+and what would change in day and night coverage?</p></li>
+<li><p>Would it agree to an effective date earlier than six months, or
+to remove a position that is vacant?</p></li>
+<li><p>Would it keep deputies based in or near Nederland without a
+contract, and would it use Town-provided space?</p></li>
+<li><p>How is the flat $38,291 indirect charge calculated, and would it
+change with fewer positions?</p></li>
+</ul>
+<p><strong>Questions for Boulder County Community Services</strong></p>
+<ul>
+<li><p>Would the County keep a co-responder based in Nederland if the
+Town reduced or ended the patrol contract?</p></li>
+<li><p>Will the County share the 2027 cost, given the share of contacts
+outside town?</p></li>
+<li><p>Has the County’s state grant for the program been renewed, and is
+a joint application with the Town possible for 2027?</p></li>
+</ul>
+<p><strong>Figures in this report that remain unverified</strong></p>
+<ul>
+<li><p>The Georgetown transition details, which rest on a county news
+release.</p></li>
+<li><p>The Superior co-responder amount, which is a budget line, not an
+agreement read for this report.</p></li>
+<li><p>The Niwot analysis statements about the sergeant, annual rate
+growth, and 24-hour requirement, which are secondary.</p></li>
+<li><p>The marshal, non-sworn officer, and deputies-only cost figures,
+which are estimates made for this research.</p></li>
+</ul>
+</details>
+
+<h2>Related reports</h2>
+<ul>
+<li><a href="citizen-plan.html">The Citizen Plan</a></li>
+<li><a href="citizen-plan-savings.html">General Fund line-item savings</a></li><li><a href="citizen-plan-dda.html">The Downtown Development Authority&rsquo;s 2027 budget</a></li><li><a href="citizen-plan-dda-loans.html">Inter-fund loans between Town funds</a></li><li><a href="citizen-plan-land.html">Town land that could be sold</a></li>
+</ul>
+<details><summary>Sources</summary>
+<ul>
+<li>Contract, Second Amendment, and cost sheet: <a href="https://nederlandco.civicweb.net/document/118140/" target="_blank" rel="noopener">Second Amendment</a>, <a href="https://nederlandco.civicweb.net/document/127161/" target="_blank" rel="noopener">2026 cost sheet</a>, <a href="https://nederlandco.civicweb.net/document/44623/" target="_blank" rel="noopener">base agreement</a>.</li>
+<li>Staff&rsquo;s Town budget (Dec. 1 version) and notes: <a href="https://nederlandco.civicweb.net/document/133859/" target="_blank" rel="noopener">budget tables</a>, <a href="https://nederlandco.civicweb.net/document/133860/" target="_blank" rel="noopener">presentation</a>.</li>
+<li>2023 staffing floor: <a href="https://nederlandco.civicweb.net/document/43979/" target="_blank" rel="noopener">Town Attorney&rsquo;s report, Feb. 2023</a>.</li>
+<li>Co-responder: <a href="https://nederlandco.civicweb.net/document/127188/" target="_blank" rel="noopener">agreement</a>, <a href="https://nederlandco.civicweb.net/document/127159/" target="_blank" rel="noopener">scope of work</a>, <a href="https://nederlandco.civicweb.net/document/128994/" target="_blank" rel="noopener">2025 report</a>.</li>
+<li>Lyons and Superior: 2026 Sheriff&rsquo;s Office cost sheets; populations from the Colorado State Demography Office.</li>
+<li>Calls: the Sheriff&rsquo;s Office&rsquo;s monthly reports to the Board, for example <a href="https://nederlandco.civicweb.net/document/133382/" target="_blank" rel="noopener">October 2026</a>.</li>
+</ul>
+</details>
+
+<footer><a href="citizen-plan.html">The full plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+</main>
