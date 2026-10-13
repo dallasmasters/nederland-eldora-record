@@ -1,0 +1,167 @@
+<title>General Fund Line-Item Savings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.boards>section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem}
+@media (max-width:700px){.boards{grid-template-columns:1fr}}
+.boards h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk b{font:600 12px var(--mono);color:var(--accent);padding-top:.15rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+.big div{background:var(--accent-soft);border-radius:6px;padding:.5rem .7rem}
+.big strong{display:block;font-size:1.5rem;line-height:1.1}
+.big span{font-size:.85rem}
+details{border-top:1px solid var(--line);padding:.4rem 0}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.3rem}
+.files a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2rem;margin:.45rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+</style>
+<style>
+.risk{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 6px 6px 0;padding:.5rem 1rem;margin:.8rem 0;max-width:80ch}
+.risk h3{margin:.2rem 0 .3rem;font-size:1rem}
+.risk p,.risk li{font-size:.95rem}
+.tw{overflow-x:auto;margin:.4rem 0}
+.tw table{min-width:34rem}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.grp td{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding-top:.7rem}
+.cbar{display:grid;grid-template-columns:9.5rem 1fr;gap:.3rem .6rem;align-items:center;max-width:36rem;margin:.4rem 0}
+.cbar span{font-size:.88rem}
+.cbar b{display:block;padding:.25rem .45rem;border-radius:3px;color:var(--on-fill);font-size:.85rem;white-space:nowrap}
+.cbar .hot{background:var(--c5)}.cbar .cool{background:var(--c4)}.cbar .planb{background:var(--c2)}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.8rem;font-size:.9rem;color:var(--muted)}
+footer a{margin-right:1rem}
+@media print{details{border:0}summary{list-style:none}}
+</style>
+<main class="page">
+<p class="back"><a href="citizen-plan.html">&larr; The Citizen Plan</a></p>
+<p class="eyebrow">Citizen plan &middot; supporting report</p>
+<h1>General Fund Line-Item Savings</h1>
+<p class="sub">Every General Fund line-item saving in the Citizen Plan, the budget line it comes from, and why. Written by Nederland residents Melody Baumhover, Dallas Masters, and Ben White. Dec. 6, 2026; revised Dec. 8, 2026. Not a Town document or legal advice.</p>
+
+<h2>Summary</h2>
+<p>The Citizen Plan saves <strong>$78,781 of General Fund spending in 2027 beyond staff&rsquo;s Dec. 8 budget</strong> and <strong>$63,681 a year after</strong>, because the court software is postponed only one year.</p>
+<p class="note">We first identified $162,300 of savings against staff&rsquo;s Dec. 1 budget. Staff&rsquo;s Dec. 8 budget already includes about $83,500 of them: road base and asphalt moved back to the Street Fund, computers and &ldquo;Other&rdquo; lines cut, Public Works infrastructure and engineering cut to our level, and smaller cuts to travel, dues, and other lines. Measured against staff&rsquo;s Dec. 8 line items, the rest comes to $78,781. The table below shows each saving as first identified; the <a href="citizen-plan-worksheets.html">budget worksheets</a> (&ldquo;General Fund detail&rdquo;) show each line&rsquo;s Dec. 8 amount and the saving that remains.</p>
+<p><strong>How we chose them.</strong> We counted only savings tied to a named line in the Town&rsquo;s 2026 budget, and we compared each line with what was actually spent. We didn&rsquo;t count savings that depend on a future review. The food pantry&rsquo;s $9,000 is kept.</p>
+<div class="big">
+<div><strong>$78,781</strong><span>saved in 2027, beyond staff&rsquo;s Dec. 8 budget</span></div>
+<div><strong>$63,681</strong><span>saved each year after</span></div>
+<div><strong>23</strong><span>budget lines or groups of lines</span></div>
+</div>
+<p class="note">The table below shows each saving as first identified against the 2026 budget and staff&rsquo;s Dec. 1 Town budget. The $78,781 that remains is measured against staff&rsquo;s Dec. 8 line items, so nothing is counted twice; staff should confirm each.</p>
+
+<h2>The savings</h2>
+<div class="tw"><table>
+<thead><tr><th>Line</th><th class="r">2026 budget</th><th class="r">Spent 2024</th><th class="r">Spent 2025</th><th class="r">2026, Jan.&ndash;July</th><th class="r">Saving</th><th>Why</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">Decided: $80,200</td></tr><tr><td>Road base and asphalt, moved back to the Street Fund</td><td class="r">new in 2027</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"><strong>$19,000</strong></td><td>Most of the $19,105 added to Streets in staff&rsquo;s Town budget (Dec. 1 version); the Street Fund paid for it before. Staff&rsquo;s Dec. 7 Town budget made this change.</td></tr><tr><td>New court software, postponed one year</td><td class="r">new in 2027</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"><strong>$20,000</strong></td><td>New in staff&rsquo;s Town budget at $20,000 a year. Saves 2027 only.</td></tr><tr><td>Board pay suspended</td><td class="r">$17,100</td><td class="r">$15,129</td><td class="r">$14,804</td><td class="r">$9,164</td><td class="r"><strong>$15,400</strong></td><td>Suspend trustee pay in 2027; needs an ordinance and the Town Attorney's view on changing pay during a term.</td></tr><tr><td>Travel, training, lodging, and meals, all departments</td><td class="r">$29,000</td><td class="r">$13,758</td><td class="r">$17,629</td><td class="r">$8,231</td><td class="r"><strong>$19,000</strong></td><td>Keeps $10,000 for training required for licenses and safety.</td></tr><tr><td>Memberships and dues, all departments</td><td class="r">$11,600</td><td class="r">$9,668</td><td class="r">$10,256</td><td class="r">$7,712</td><td class="r"><strong>$5,800</strong></td><td>Half of the line.</td></tr><tr><td>Board goodwill</td><td class="r">$10,000</td><td class="r">$8,500</td><td class="r">$9,000</td><td class="r">$0</td><td class="r"><strong>$1,000</strong></td><td>Keeps the food pantry's $9,000.</td></tr><tr class="grp"><td colspan="7">Smaller lines: $28,300</td></tr><tr><td>Computers, all departments</td><td class="r">$10,750</td><td class="r">$2,179</td><td class="r">$8,149</td><td class="r">$6,795</td><td class="r"><strong>$7,000</strong></td><td>Spending was $2,179 in 2024.</td></tr><tr><td>Streets equipment rental</td><td class="r">$5,000</td><td class="r">$0</td><td class="r">$3,711</td><td class="r">$0</td><td class="r"><strong>$5,000</strong></td><td>Nothing spent in 2023 or 2024.</td></tr><tr><td>"Other," all departments except the Board</td><td class="r">$10,000</td><td class="r">$14,059</td><td class="r">$1,188</td><td class="r">$15</td><td class="r"><strong>$5,000</strong></td><td>Staff should say what Parks "Other" ($8,700) pays for.</td></tr><tr><td>"Misc," all departments</td><td class="r">$5,600</td><td class="r">$1,932</td><td class="r">$1,158</td><td class="r">$2,406</td><td class="r"><strong>$4,000</strong></td><td>Includes Planning "Misc," new in 2026.</td></tr><tr><td>Codification of ordinances</td><td class="r">$6,000</td><td class="r">$6,837</td><td class="r">$5,651</td><td class="r">$1,438</td><td class="r"><strong>$3,000</strong></td><td>Update every other year.</td></tr><tr><td>Advertising, printing, and publications</td><td class="r">$2,950</td><td class="r">$2,425</td><td class="r">$1,649</td><td class="r">$403</td><td class="r"><strong>$1,500</strong></td><td>About half of the lines.</td></tr><tr><td>Minor equipment and furniture</td><td class="r">$2,075</td><td class="r">$535</td><td class="r">$585</td><td class="r">$384</td><td class="r"><strong>$1,500</strong></td><td>About three-quarters of the lines.</td></tr><tr><td>Parks donation expenses</td><td class="r">$1,000</td><td class="r">$0</td><td class="r">$0</td><td class="r">$0</td><td class="r"><strong>$1,000</strong></td><td>Nothing spent in 2023 through July 2026.</td></tr><tr><td>Sundries</td><td class="r">$600</td><td class="r">$531</td><td class="r">$378</td><td class="r">$182</td><td class="r"><strong>$300</strong></td><td>Half of the lines.</td></tr><tr class="grp"><td colspan="7">Postponed or changed by policy: $17,300</td></tr><tr><td>Building maintenance, all departments</td><td class="r">$18,000</td><td class="r">$11,807</td><td class="r">$12,445</td><td class="r">$5,855</td><td class="r"><strong>$10,000</strong></td><td>Keeps $8,000 for repairs. Administration spent $2,406 of $10,000 in 2024.</td></tr><tr><td>Code enforcement, held near actual spending</td><td class="r">$10,000</td><td class="r">$9,550</td><td class="r">$9,400</td><td class="r">$6,400</td><td class="r"><strong>$4,000</strong></td><td>Up from $6,000 in 2025. Staff&rsquo;s Dec. 8 budget raises it to $15,360; the plan&rsquo;s line is $11,360, near the 2026 pace (about $11,000).</td></tr><tr><td>Staff expense reimbursements, all departments except the Board</td><td class="r">$6,600</td><td class="r">$6,197</td><td class="r">$5,775</td><td class="r">$3,345</td><td class="r"><strong>$3,300</strong></td><td>Half of the staff allowances.</td></tr><tr class="grp"><td colspan="7">Budgeted well above what was spent: $36,500</td></tr><tr><td>Public Works infrastructure improvements</td><td class="r">$50,000</td><td class="r">$39,585</td><td class="r">$18,614</td><td class="r">$7,177</td><td class="r"><strong>$25,000</strong></td><td>Spent $18,614 in 2025 and $7,177 through July 2026 against $50,000.</td></tr><tr><td>Parks overtime</td><td class="r">$10,000</td><td class="r">$9,741</td><td class="r">$4,844</td><td class="r">$2,685</td><td class="r"><strong>$4,000</strong></td><td>Spent $4,844 in 2025.</td></tr><tr><td>Public Works retirement</td><td class="r">$3,000</td><td class="r">$0</td><td class="r">$0</td><td class="r">$0</td><td class="r"><strong>$3,000</strong></td><td>Nothing spent since 2023.</td></tr><tr><td>Parks paid-time-off payout</td><td class="r">$2,500</td><td class="r">$28</td><td class="r">$29</td><td class="r">$0</td><td class="r"><strong>$2,500</strong></td><td>$29 spent in 2025; nothing through July 2026.</td></tr><tr><td>Public Works engineering</td><td class="r">$2,500</td><td class="r">$0</td><td class="r">$356</td><td class="r">$0</td><td class="r"><strong>$2,000</strong></td><td>$356 spent in 2025; nothing through July 2026.</td></tr><tr class="total"><td>Total as first identified (against staff&rsquo;s Dec. 1 budget)</td><td></td><td></td><td></td><td></td><td class="r">$162,300</td><td>$78,781 remains beyond staff&rsquo;s Dec. 8 budget</td></tr>
+</tbody></table></div>
+
+<div class="risk"><h3>Why it should work, and the risk</h3>
+<ul>
+<li><strong>Each saving is tied to a budget line,</strong> and most leave the line at or above what was actually spent.</li>
+<li><strong>One saving goes below recent spending.</strong> Board goodwill spent $9,000 in 2025; keeping the food pantry&rsquo;s $9,000 leaves $1,000 to save.</li>
+<li><strong>Public Works infrastructure improvements</strong> may include a grant match for the Big Springs project. Staff should confirm how much of the line is free before it is reduced.</li>
+<li><strong>Suspending Board pay needs an ordinance,</strong> and state law limits changing an official&rsquo;s pay during a term. The Town Attorney should advise.</li>
+<li><strong>Staff&rsquo;s Town budget may already include some of these savings.</strong> Its Dec. 1 version lowered Administration by $77,424 by moving costs to other funds; its Dec. 8 version moves staff time into the other funds&rsquo; personnel instead.</li>
+</ul></div>
+
+<h2>Details</h2>
+<details><summary>The budget accounts in each line</summary>
+<p>Account numbers and amounts are from the Town&rsquo;s 2026 budget, &ldquo;2026 Final Budget Details&rdquo; (<a href="https://nederlandco.civicweb.net/document/127543/" target="_blank" rel="noopener">CivicWeb 127543</a>).</p>
+<ul>
+<li><strong>Board pay suspended:</strong> 10-11-5000 Salaries (Board) $15,800; 10-11-5010 Employer Taxes (Board) $1,300</li><li><strong>Travel, training, lodging, and meals, all departments:</strong> 10-11-5810 Conference/Training (Board) $2,000; 10-11-5815 Travel (miles reimbursement) (Board) $1,000; 10-11-5820 Lodging (Board) $900; 10-11-5830 Meals (Board) $500; 10-12-5810 Conference/Training (Administration) $5,000; 10-12-5815 Travel (miles reimbursement) (Administration) $1,200; 10-12-5820 Lodging (Administration) $1,500; 10-12-5830 Meals (Administration) $1,000; 10-14-5810 Conference/Training (Clerk) $2,100; 10-14-5815 Travel (miles reimbursement) (Clerk) $350; 10-14-5820 Lodging (Clerk) $1,400; 10-14-5830 Meals (Clerk) $100; 10-15-5810 Conference/Training (Planning) $1,400; 10-15-5815 Travel (miles reimbursement) (Planning) $200; 10-15-5820 Lodging (Planning) $200; 10-15-5830 Meals (Planning) $150; 10-17-5810 Conference/Training (17) $0; 10-18-5810 Conference/Training (Law Enforcement) $0; 10-18-5815 Travel (miles reimbursement) (Law Enforcement) $150; 10-18-5820 Lodging (Law Enforcement) $0; 10-18-5830 Meals (Law Enforcement) $0; 10-20-5810 Conference/Training (Streets) $5,500; 10-20-5815 Travel (miles reimbursement) (Streets) $200; 10-20-5820 Lodging (Streets) $1,000; 10-20-5830 Meals (Streets) $300; 10-21-5810 Conference/Training (Parks) $2,000; 10-21-5815 Travel (miles reimbursement) (Parks) $150; 10-21-5820 Lodging (Parks) $200; 10-21-5830 Meals (Parks) $500</li><li><strong>Memberships and dues, all departments:</strong> 10-11-5850 Annual Membership/Dues (Board) $4,300; 10-12-5850 Annual Membership/Dues (Administration) $3,500; 10-14-5850 Annual Membership/Dues (Clerk) $600; 10-15-5850 Annual Membership/Dues (Planning) $600; 10-18-5850 Annual Membership/Dues (Law Enforcement) $2,200; 10-20-5850 Annual Membership/Dues (Streets) $0; 10-21-5850 Annual Membership/Dues (Parks) $400</li><li><strong>Board goodwill:</strong> 10-11-5890 Goodwill (Board) $10,000</li><li><strong>Computers, all departments:</strong> 10-12-5430 Computer (Administration) $5,000; 10-14-5430 Computer (Clerk) $250; 10-15-5430 Computer (Planning) $1,900; 10-18-5430 Computer (Law Enforcement) $300; 10-20-5430 Computer (Streets) $2,500; 10-21-5430 Computer (Parks) $800</li><li><strong>Streets equipment rental:</strong> 10-20-5536 Equipment Rental (Streets) $5,000</li><li><strong>"Other," all departments:</strong> 10-12-5190 Other (Administration) $1,000; 10-18-5190 Other (Law Enforcement) $300; 10-20-5190 Other (Streets) $0; 10-21-5190 Other (Parks) $8,700</li><li><strong>"Misc," all departments:</strong> 10-12-5790 MISC (Administration) $500; 10-14-5790 MISC (Clerk) $100; 10-15-5790 MISC (Planning) $3,000; 10-18-5790 MISC (Law Enforcement) $0; 10-20-5790 MISC (Streets) $1,000; 10-21-5790 MISC (Parks) $1,000</li><li><strong>Codification of ordinances:</strong> 10-14-5180 Codification (Clerk) $6,000</li><li><strong>Advertising, printing, and publications:</strong> 10-12-5750 Advertising (Administration) $500; 10-12-5770 Printing/Copying (Administration) $1,500; 10-12-5780 Publications (Administration) $200; 10-14-5750 Advertising (Clerk) $0; 10-14-5770 Printing/Copying (Clerk) $0; 10-14-5780 Publications (Clerk) $300; 10-15-5750 Advertising (Planning) $0; 10-15-5770 Printing/Copying (Planning) $0; 10-15-5780 Publications (Planning) $400; 10-18-5750 Advertising (Law Enforcement) $0; 10-18-5770 Printing/Copying (Law Enforcement) $0; 10-18-5780 Publications (Law Enforcement) $0; 10-20-5750 Advertising (Streets) $0; 10-20-5770 Printing/Copying (Streets) $0; 10-20-5780 Publications (Streets) $0; 10-21-5770 Printing/Copying (Parks) $0; 10-21-5780 Publications (Parks) $50</li><li><strong>Minor equipment and furniture:</strong> 10-12-5450 Minor Equipment (Administration) $250; 10-12-5455 Minor Furniture (Administration) $250; 10-14-5450 Minor Equipment (Clerk) $0; 10-14-5455 Minor Furniture (Clerk) $0; 10-15-5450 Minor Equipment (Planning) $200; 10-18-5450 Minor Equipment (Law Enforcement) $125; 10-18-5455 Minor Furniture (Law Enforcement) $0; 10-20-5450 Minor Equipment (Streets) $250; 10-20-5455 Minor Furniture (Streets) $200; 10-21-5450 Minor Equipment (Parks) $400; 10-21-5455 Minor Furniture (Parks) $400</li><li><strong>Parks donation expenses:</strong> 10-21-5915 Donation Expenses (Parks) $1,000</li><li><strong>Sundries:</strong> 10-12-5415 Sundries (Administration) $500; 10-18-5415 Sundries (Law Enforcement) $0; 10-20-5415 Sundries (Streets) $50; 10-21-5415 Sundries (Parks) $50</li><li><strong>Building maintenance, all departments:</strong> 10-12-5205 Building Maintenance (Administration) $10,000; 10-18-5205 Building Maintenance (Law Enforcement) $2,000; 10-20-5205 Building Maintenance (Streets) $3,500; 10-21-5205 Building Maintenance (Parks) $2,500</li><li><strong>Code enforcement, held near actual spending:</strong> 10-15-5165 Code Enforcement (Planning) $10,000</li><li><strong>Staff expense reimbursements:</strong> 10-12-5025 Expense Reimbursements (Administration) $2,400; 10-14-5025 Expense Reimbursements (Clerk) $600; 10-15-5025 Expense Reimbursements (Planning) $600; 10-18-5025 Expense Reimbursements (Law Enforcement) $0; 10-20-5025 Expense Reimbursements (Streets) $2,400; 10-21-5025 Expense Reimbursements (Parks) $600</li><li><strong>Public Works infrastructure improvements:</strong> 10-20-6550 Infrastructure Improvements (Streets) $50,000</li><li><strong>Parks overtime:</strong> 10-21-5005 Overtime (Parks) $10,000</li><li><strong>Public Works retirement:</strong> 10-20-5020 Retirement (Streets) $3,000</li><li><strong>Parks paid-time-off payout:</strong> 10-21-5009 PTO Payout (Parks) $2,500</li><li><strong>Public Works engineering:</strong> 10-20-5130 Engineering (Streets) $2,500</li>
+</ul>
+</details>
+
+<details><summary>Possible further savings, not counted</summary>
+<ul>
+<li><strong>Administrative professional services.</strong> Budgeted at $11,600 for 2026, but about $101,600 had been charged by Nov. 9, mostly to P&amp;M Holding Group. If that work ends, the saving could be large. Staff should say what it is and when it ends.</li>
+<li><strong>A vacancy factor.</strong> The Town spent 3.1% less than its operating budget in 2024 and 8.2% less in 2025, largely because positions were open. A 2% vacancy factor would be about $30,000.</li>
+<li><strong>Legal costs.</strong> A new Town Attorney agreement could cost less than the $100,000 budgeted.</li>
+<li><strong>An organizational review</strong> of which work belongs to which fund.</li>
+</ul>
+</details>
+
+<h2>Related reports</h2>
+<ul>
+<li><a href="citizen-plan.html">The Citizen Plan</a></li>
+<li><a href="citizen-plan-sheriff.html">The Sheriff contract</a></li><li><a href="citizen-plan-dda.html">The Downtown Development Authority&rsquo;s 2027 budget</a></li><li><a href="citizen-plan-dda-loans.html">Inter-fund loans between Town funds</a></li><li><a href="citizen-plan-land.html">Town land that could be sold</a></li>
+</ul>
+<details><summary>Sources</summary>
+<ul>
+<li>Budget lines and the 2023 and 2024 actual spending: the Town&rsquo;s 2026 budget (<a href="https://nederlandco.civicweb.net/document/127543/" target="_blank" rel="noopener">CivicWeb 127543</a>).</li>
+<li>2025 actual spending and 2026 through July 31: General Fund trial balances for Dec. 31, 2025, and July 31, 2026, released to Melody Baumhover in response to a records request. The 2025 figures are before the audit&rsquo;s adjustments.</li>
+<li>New 2027 lines: staff&rsquo;s proposed 2027 budget (Dec. 1) (<a href="https://nederlandco.civicweb.net/document/133860/" target="_blank" rel="noopener">presentation</a>).</li>
+</ul>
+</details>
+
+<footer><a href="citizen-plan.html">The Citizen Plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+<footer><a href="citizen-plan.html">The full plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+</main>

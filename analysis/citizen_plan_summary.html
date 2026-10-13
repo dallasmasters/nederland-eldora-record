@@ -1,0 +1,128 @@
+<title>Citizen Plan One-Page Summary</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+@media print{@page{size:letter;margin:.45in}body{font-size:9.6pt;background:#fff}.page{padding:0!important;max-width:none}.back,footer,.eyebrow,.pv-bar,#pv-panel,.pv-del{display:none!important}.pv-add{background:none!important;text-decoration:none!important}h1{font-size:19pt}h2{margin:.55rem 0 .2rem}p,li{margin:.12rem 0}td{padding:.12rem .3rem}.cols{grid-template-columns:1fr 1fr}.note{margin-top:.4rem}}
+</style>
+
+<main class="page">
+<p class="back"><a href="index.html">&larr; The Eldora Record</a></p>
+<p class="eyebrow">Citizen plan &middot; one-page summary</p>
+<h1>Citizen Plan for Nederland's Budget Crisis</h1>
+<p class="sub">One-page summary. Written by Nederland residents Melody Baumhover, Dallas Masters, and Ben White, from the Town's public records. Published Nov. 24, 2026; revised Dec. 8, 2026. Not a Town document.</p>
+
+<h2>The problem</h2>
+<p>If the Eldora purchase doesn&rsquo;t close, the effort is expected to cost the Town <a href="index.html#costs">about $2.79 million</a>, which the General Fund carries, and state law requires the 2027 budget to balance. Staff&rsquo;s Town budget (amended Dec. 8) <strong>balances only by moving $2,558,355 out of the Community Center, Sewer, and Water funds with no plan or guarantee to pay them back</strong>, including $879,178 of Water money voters set aside for water debt. It counts no Sheriff savings. <strong>The Citizen Plan Town budget saves about $755,000 first and repays every dollar it borrows.</strong></p>
+
+<h2>The Citizen Plan</h2>
+<ol>
+<li><strong>Negotiate the unpaid and not-yet-received Eldora bills</strong> (planning figure: 25% off), and pay none until the Board approves it in public.</li>
+<li><strong>Reduce the Sheriff contract from July 1</strong> to three deputies, and ask the County to bill the Town for only two. <a href="citizen-plan-sheriff.html">Report</a></li>
+<li><strong>Save $78,781</strong> beyond staff&rsquo;s Dec. 8 budget, line by line. <a href="citizen-plan-savings.html">Report</a></li>
+<li><strong>Have the Downtown Development Authority (DDA) pay for Town costs that already serve downtown,</strong> including the Visitor Center. <a href="citizen-plan-dda.html">Report</a></li>
+<li><strong>Borrow from the Community Center, Sewer, and Water funds</strong> at the end of 2027, only what&rsquo;s still needed, and repay them by 2035. <a href="citizen-plan-dda-loans.html">Report</a></li>
+<li><strong>If inter-fund loans aren&rsquo;t allowed,</strong> transfer from the Community Center and Sewer only, with resolutions on Dec. 15 and an ordinance in January requiring every dollar to be paid back on a written schedule.</li>
+</ol>
+
+<div class="cols">
+<div>
+<h2>How the Citizen Plan Town budget balances</h2>
+<table>
+<tr class="total"><td>Needed for the General Fund to reach $0 after setting aside the required emergency reserve</td><td class="n">$2,584,224</td></tr>
+<tr><td>Eldora bill reductions</td><td class="n">$312,748</td></tr>
+<tr><td>Savings in the Sheriff&rsquo;s contract, from July 1</td><td class="n">$259,500</td></tr>
+<tr><td>General Fund line-item savings</td><td class="n">$78,781</td></tr>
+<tr><td>Downtown Development Authority and Visitor Center</td><td class="n">$103,660</td></tr>
+<tr><td>Inter-fund loan from the Community Center Fund</td><td class="n">$800,000</td></tr>
+<tr><td>Inter-fund loan from Sewer</td><td class="n">$600,000</td></tr>
+<tr><td>Inter-fund loan from Water</td><td class="n">$429,535</td></tr>
+<tr class="total"><td>Total</td><td class="n">$2,584,224</td></tr>
+</table>
+</div>
+<div>
+<h2>2028 through 2031</h2>
+<figure class="fig">
+<figcaption><strong>General Fund balance at the end of each year</strong>, from $0 at the end of 2027</figcaption>
+<svg viewBox="0 0 560 230" role="img" aria-label="Line chart. Under the Citizen Plan the General Fund rises from zero at the end of 2027 to about positive 1.24 million dollars at the end of 2031, before inter-fund loan payments. Carrying staff's Town budget forward, it falls to about negative 0.68 million dollars.">
+<g class="grid"><line x1="60" x2="500" y1="30" y2="30"/><line x1="60" x2="500" y1="120" y2="120"/><line x1="60" x2="500" y1="210" y2="210"/></g>
+<g class="axis"><text x="52" y="34" text-anchor="end">+$1.5M</text><text x="52" y="124" text-anchor="end">$0</text><text x="52" y="214" text-anchor="end">&minus;$1.5M</text>
+<text x="60" y="228" text-anchor="middle">2027</text><text x="170" y="228" text-anchor="middle">2028</text><text x="280" y="228" text-anchor="middle">2029</text><text x="390" y="228" text-anchor="middle">2030</text><text x="500" y="228" text-anchor="middle">2031</text></g>
+<polyline class="l-staff" fill="none" points="60,120 170,129.8 280,139.8 390,150.2 500,160.9"/>
+<polyline class="l-plan" fill="none" points="60,120 170,100.6 280,81.7 390,63.4 500,45.8"/>
+<g class="d-staff"><circle cx="170" cy="129.8" r="4"/><circle cx="280" cy="139.8" r="4"/><circle cx="390" cy="150.2" r="4"/><circle cx="500" cy="160.9" r="4"/></g>
+<g class="d-plan"><circle cx="60" cy="120" r="4"/><circle cx="170" cy="100.6" r="4"/><circle cx="280" cy="81.7" r="4"/><circle cx="390" cy="63.4" r="4"/><circle cx="500" cy="45.8" r="4"/></g>
+<text class="lab" x="70" y="58" text-anchor="start">Citizen Plan Town budget: about +$1.24 million</text>
+<text class="lab" x="70" y="186" text-anchor="start">Staff&rsquo;s Town budget: about &minus;$0.68 million</text>
+</svg>
+<p class="note">Estimates. The Citizen Plan Town budget line is before inter-fund loan payments; staff&rsquo;s line carries forward staff&rsquo;s Town budget on the same basis.</p>
+</figure>
+</div>
+</div>
+<p><strong>Next dates under the Citizen Plan:</strong> Dec. 9, DDA board &middot; Dec. 15, budget adoption, inter-fund loans, and Sheriff contract notice &middot; July 1, smaller Sheriff contract &middot; December 2027, loans made, only as needed.</p>
+
+<h2>What the Citizen Plan numbers assume</h2>
+<p>The DDA board must approve $103,660 for 2027 and up to $60,000 for 2026, or the inter-fund loan from Water grows by up to $163,660. It estimates 25% off the Eldora bills still to be paid in 2027 (about $55,600 already negotiated, by staff&rsquo;s figure). Repayment by 2035 assumes the County bills for two of three deputies; if not, about $1.4 million is still owed in 2039. <strong>To support the Citizen Plan,</strong> email the Board of Trustees before the Dec. 15 vote. <a href="citizen-plan-actions.html">How to help</a>.</p>
+
+<p class="note">Sources: staff&rsquo;s Town budget (Dec. 1, Dec. 7, and Dec. 8), the 2025 audit, the 2026 Budget Book, and Town agreements, listed in the <a href="citizen-plan.html">full Citizen Plan</a>; figures in the <a href="citizen-plan-worksheets.html">budget worksheets</a>; records in <a href="index.html">the Eldora Record</a>.</p>
+<footer><a href="citizen-plan.html">The full plan</a><a href="index.html">The Eldora Record</a><a href="cliffs-notes.html">Cliffs Notes</a><a href="resolution.html">Resolution 2026-31</a><a href="opinion.html">Opinion</a><br>The Eldora Record is drawn from Town records and official sources. The Citizen Plan is a proposal from residents and is kept separate from it.</footer>
+</main>

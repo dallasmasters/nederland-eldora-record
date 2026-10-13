@@ -1,0 +1,542 @@
+<title>Citizen Plan for Nederland's Budget Crisis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --c6: #2f6f9f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; --c6: #4a8fc0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; --c6: #4a8fc0; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+footer { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 28px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:54rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{font-size:23px;line-height:1.2;margin:1.6rem 0 .4rem;padding-top:.7rem;border-top:2px solid var(--line);text-wrap:balance}
+h3{font-size:18px;margin:1.1rem 0 .3rem;text-wrap:balance}
+h4{font-size:1em;margin:.8rem 0 .2rem}
+p{margin:.4rem 0}
+ul,ol{margin:.35rem 0;padding-left:1.4rem}
+li{margin:.18rem 0}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lede{font-size:17px;color:var(--fg)}
+.note{color:var(--muted);font-size:.93em}
+.draft{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);color:var(--fg);border-radius:0 6px 6px 0;padding:.5rem .8rem;font-size:.92rem;margin:1rem 0}
+.draft{font-size:.8rem;color:var(--muted);padding:.4rem .8rem}
+.sumlink{margin:.7rem 0 .5rem}
+.sumlink a{display:inline-block;font-weight:700;font-size:1em;padding:.45rem .9rem;border:2px solid var(--accent);border-radius:6px;text-decoration:none;background:var(--surface)}
+.sumlink a:hover,.sumlink a:focus-visible{background:var(--accent-soft)}
+.draft{font-size:.82rem;color:var(--muted);padding:.45rem .8rem}
+.box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:.9rem 1.1rem;margin:1rem 0}
+.box h3{margin-top:.2rem}
+.key{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:.6rem 1rem;margin:.8rem 0;max-width:80ch}
+.key p{margin:0;max-width:none}
+.key p+p{margin-top:.45rem}
+.toc{columns:2;column-gap:2rem;font-size:1em;padding-left:1.2rem;margin:.6rem 0}
+@media (max-width:560px){.toc{columns:1}}
+.tw{overflow-x:auto;margin:.6rem 0}
+.when{display:grid;grid-template-columns:8.5rem 1fr;gap:.2rem 1rem;margin:.8rem 0}
+.when dt{font-weight:700;color:var(--accent)}
+.when dd{margin:0;min-width:0}
+@media (max-width:560px){.when{grid-template-columns:1fr}.when dd{margin-bottom:.6rem}}
+.step{border-left:3px solid var(--accent-soft);padding-left:1rem;margin:.7rem 0}
+.step h4{margin:0 0 .15rem;font-size:1.05em}
+.step p{margin:.2rem 0}
+.more{font-size:inherit}
+.phase{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0}
+.fig{margin:.9rem 0}
+.fig figcaption{margin-bottom:.5rem}
+.fig.tl img{display:block;width:100%;max-width:30rem;margin:0 auto;border-radius:6px}
+.fig.tl a{display:block}
+.fig.tl .big{text-align:center;font-size:.85rem;margin:.3rem 0 0}
+.fig svg{width:100%;height:auto;display:block}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:12px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:13px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.bars{display:grid;gap:.5rem}
+.barrow{display:grid;grid-template-columns:8rem 1fr;gap:.6rem;align-items:center}
+.barlab{font-size:.8rem}
+.bartrack{display:flex;gap:2px;min-width:0}
+.bar{display:block;padding:.35rem .5rem;font-size:.85rem;font-weight:600;border-radius:3px;white-space:nowrap;overflow:hidden;color:var(--bg)}
+.bar.staff{background:var(--warn)}.bar.plan{background:var(--accent)}.bar.plan2{background:var(--accent);opacity:.75}.bar.plan3{background:var(--accent);opacity:.55}
+@media (max-width:560px){.barrow{grid-template-columns:1fr;gap:.15rem}}
+.stack{display:flex;gap:2px;margin:.6rem 0}
+.stack span{display:block;padding:.45rem .3rem;color:var(--on-fill);font-size:.72rem;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;border-radius:3px;min-width:0}
+.s1{background:var(--c1)}.s2{background:var(--c2)}.s3{background:var(--c3)}.s4{background:var(--c4)}.s5{background:var(--c5)}.s6{background:var(--c6)}.s7{background:var(--warn)}.s8{background:var(--muted)}.s9{background:transparent;border:2px dashed var(--warn);color:var(--fg)}.stack .s9{color:var(--fg)}
+.cmp{display:grid;gap:.5rem}
+.cmprow{display:grid;grid-template-columns:8rem 1fr;gap:.6rem;align-items:center}
+.cmprow .stack{margin:0;min-width:0}
+@media (max-width:560px){.cmprow{grid-template-columns:1fr;gap:.15rem}}
+.legend-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.3rem 1.5rem;margin:.4rem 0}.legend-groups .legend{grid-template-columns:1fr;margin:.1rem 0}.lgh{margin:.2rem 0 0;font-size:.8rem;font-weight:700;max-width:none}
+.legend{list-style:none;padding:0;margin:.4rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.15rem 1rem;font-size:.78rem;line-height:1.35}
+.legend li{margin:0;display:flex;gap:.45rem;align-items:baseline;font-size:inherit}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;flex:none;transform:translateY(.08rem)}
+.hb{display:grid;gap:.4rem;margin:.6rem 0}
+.hb div{display:grid;grid-template-columns:9.5rem 1fr;gap:.6rem;align-items:center}
+.hb b{display:block;padding:.3rem .5rem;border-radius:3px;color:var(--on-fill);font-size:.88rem;white-space:nowrap}
+.hb .hot{background:var(--c5)}.hb .cool{background:var(--c4)}.hb .planb{background:var(--c2)}
+.miles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:.8rem 0;margin:.8rem 0;padding:0;list-style:none}
+.miles li{margin:0;border-top:2px solid var(--line);padding:.6rem .6rem 0 0;position:relative;min-width:0}
+.miles li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.miles li.dl::before{background:var(--c5)}
+.miles strong{display:block;font-size:.88rem}
+.miles span{display:block;font-size:.78rem;line-height:1.35;color:var(--fg)}
+p,ul,ol,dl{max-width:80ch}
+.toc{max-width:none}
+.miles{max-width:none}
+.letter{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:.6rem 1rem;margin:.6rem 0;max-width:80ch}
+.letter p{margin:.45rem 0}
+.sumlink a+a{margin-left:.5rem}
+.fig p{max-width:none}
+</style>
+
+<main class="page">
+
+<p class="back"><a href="index.html">&larr; The Eldora Record</a></p>
+<p class="eyebrow">Citizen plan &middot; a proposal from residents</p>
+<h1>Citizen Plan for Nederland's Budget Crisis</h1>
+<p class="byline">Written by Nederland residents Melody Baumhover, Dallas Masters, and Ben White, from the Town's public records. Published Nov. 24, 2026; revised Dec. 8, 2026. Not a Town document or legal advice. Amounts are rounded estimates.</p>
+<p class="lede">A plan to pay for the Eldora acquisition costs and balance the Town's 2027 budget. It reduces costs first, then borrows from three Town funds and pays all of it back.</p>
+<p class="note" id="basis"><strong>Which staff budget it uses.</strong> The Citizen Plan Town budget is built on staff&rsquo;s Dec. 8 line items and, like staff&rsquo;s, budgets every Eldora cost in 2027; it differs from staff&rsquo;s lines only where it says so. One difference is pending: staff&rsquo;s Dec. 8 budget drops the General Fund&rsquo;s $236,345 credit for staff time spent on the Community Center, Water, and Sewer and charges that time in those funds&rsquo; personnel instead, but the General Fund departments that staff time comes from cut their personnel costs by only about $125,000 (compared with a 3% raise). Until staff show the allocation by position, the Citizen Plan keeps the credit as in 2026 (<a href="#d-costs">why, and the risk</a>). It also sends the Health &amp; Human Services Fund the Town Code&rsquo;s 51% minimum ($28,795; staff send $23,000).</p>
+<p class="sumlink"><a href="citizen-plan-summary.html">Read the one-page summary of the Citizen Plan &rarr;</a><a href="citizen-plan-actions.html">What each board needs to do &rarr;</a><a href="citizen-plan-errors.html">Errors in staff&rsquo;s 2027 budgets &rarr;</a><a href="citizen-plan-worksheets.html">Citizen Plan budget worksheets &rarr;</a><a href="#support">How to support the Citizen Plan &rarr;</a></p>
+
+<div class="key">
+<p><strong>The question for the Board of Trustees and the DDA board is why they would adopt staff&rsquo;s budgets rather than the Citizen Plan budgets.</strong> Staff say they haven&rsquo;t had &ldquo;sufficient time to fully evaluate&rdquo; the Citizen Plan and ask the Board to adopt staff&rsquo;s budgets now and amend them by February 2027 (<a href="https://nederlandco.civicweb.net/document/133958/#page=43">Dec. 8 packet, p. 43</a>). But the Citizen Plan has been public since Nov. 24 and its current budgets reached both boards Dec. 6, a day before staff&rsquo;s revised Town budget was posted. Each version this month has needed corrections. The Dec. 1 version started six funds from the wrong 2025 balances (the General Fund $263,768 too low, Water $160,088 too high, Sewer $139,275 too high, Streets $115,201 too low, the Community Center $72,508 too high, and Parks $13,695 too low) and left out $825,847 of Eldora costs paid in 2025 or expected in 2026. Staff confirmed the balance error and thanked Dallas Masters for finding it; the Dec. 7 revision corrected the balances, raised the 2027 Eldora line by $693,989, and raised the transfers by $796,012, to $2,532,529. Staff&rsquo;s Dec. 8 amendment corrected four errors on our Dec. 7 list and raised the transfers to $2,558,355, but it still has the Water transfer and other errors, and two new ones, including a Community Center Fund that ends 2027 below zero (<a href="citizen-plan-errors.html">Errors in Staff&rsquo;s 2027 Budgets</a>).</p>
+<p><strong>Staff&rsquo;s Town budget counts $879,178 of Water money that may not be available.</strong> Most of Water&rsquo;s cash is sales tax voters dedicated to water debt in 1998 and 2012, and Town Code Sec. 4-58 requires a vote to change that use; staff&rsquo;s own Resolution 2026-33 says transfers must respect &ldquo;restrictions on voter-dedicated revenues&rdquo; (<a href="https://nederlandco.civicweb.net/document/133958/#page=13">Dec. 8 packet, pp. 13</a>, <a href="https://nederlandco.civicweb.net/document/133958/#page=77">77</a>). Without it, staff&rsquo;s Town budget is $879,178 short, and Sewer and the Community Center can&rsquo;t make it up: staff already take $879,178 from Sewer, about $63,000 more than the roughly $816,000 it has above its operating reserve, and the Community Center Fund already ends 2027 below zero. Even emptying the rest of Sewer&rsquo;s reserve would leave the General Fund about $791,000 short. Staff&rsquo;s working amendment for tonight, not yet posted, keeps the same total but takes $900,000 from Water and $908,355 from Sewer, citing Plante Moran estimates that the firm said assumed the debt requirements were still under review and could leave the funds at $0. <a class="more" href="citizen-plan-errors.html">The figures</a></p>
+<p><strong>Staff&rsquo;s Town budget balances only by moving $2.56 million out of three funds with no plan or guarantee to pay them back. The Citizen Plan Town budget saves first and lends the rest, to be repaid.</strong> Staff&rsquo;s amended Town budget (Dec. 8) ends 2027 at $0 after the required emergency reserve only by moving $2,558,355 out of the Community Center ($800,000), Sewer ($879,178), and Water ($879,178) funds, and it counts no savings in the Sheriff&rsquo;s contract. The Citizen Plan Town budget also ends 2027 at $0, saves about $755,000 first, and repays every dollar it borrows. <a class="more" href="#compare">How the two budgets compare</a> <a class="more" href="citizen-plan-errors.html">Errors in staff&rsquo;s budgets</a></p>
+<p><strong>The Town is already reducing the Eldora bills.</strong> Staff&rsquo;s Dec. 8 Town budget counts $225,494 of negotiated reductions, up from $169,861 on Dec. 1. Most of the Eldora bills haven&rsquo;t been invoiced yet, and the Citizen Plan estimates 25% off those still to be paid in 2027; by staff&rsquo;s Dec. 7 figure, about $55,600 of that is already negotiated. <a class="more" href="#d-settle">More on the Eldora bills</a></p>
+<p><strong>Under the Citizen Plan Town budget, the Community Center, Sewer, and Water funds get every dollar back.</strong> Those funds lend the money to the General Fund as inter-fund loans, repaid with interest on a written schedule. If the Board uses transfers instead, the Citizen Plan&rsquo;s two proposed resolutions on Dec. 15 and proposed ordinance in January still require repayment on a schedule and hold General Fund spending down until the money is back. No Board can bind a future Board&rsquo;s budget, but skipping a payment would take a public resolution, and changing the rules another ordinance. <a class="more" href="#after">How the inter-fund loans are repaid</a> <a class="more" href="citizen-plan-ord-transfers.html">The proposed ordinance</a></p>
+</div>
+
+<nav aria-label="Contents">
+<ol class="toc">
+<li><a href="#brief">The Citizen Plan in brief</a></li>
+<li><a href="#compare">The Citizen Plan compared with staff's Town budget</a></li>
+<li><a href="#balance">How the Citizen Plan Town budget balances 2027</a></li>
+<li><a href="#steps">What the boards and staff need to do, in order</a></li>
+<li><a href="#why">Why each part of the Citizen Plan should work, and the risks</a></li>
+<li><a href="#after">2028 through 2031: the Citizen Plan Town budget&rsquo;s yearly result and repaying the inter-fund loans</a></li>
+<li><a href="#qa">Questions and answers</a></li>
+<li><a href="#detail">Background: terms, the General Fund, and budget law</a></li>
+<li><a href="#reports">Supporting reports: the research and evidence</a></li>
+</ol>
+</nav>
+
+<h2 id="brief">1. The Citizen Plan in brief</h2>
+
+<h3>The problem the Citizen Plan solves</h3>
+<ul>
+<li>If the purchase of Eldora Mountain Resort doesn&rsquo;t close, the work on it is expected to cost the Town <a href="index.html#costs">about $2.79 million</a> (paid and owed, less $169,861 owed only at a closing, plus up to $80,000 of term-sheet work), which the General Fund carries. The General Fund, the Town's main fund, pays all of it.</li>
+<li><a href="index.html#deficit-law">State law</a> requires the 2027 budget to balance.</li>
+<li>Staff's Town budget (amended Dec. 8) balances only with permanent transfers from three funds. <a href="#compare">How the two budgets compare</a></li>
+</ul>
+
+<div class="box">
+<h3 id="decided">Our goals and priorities in making the Citizen Plan</h3>
+<ul>
+<li><strong>Reduce costs before borrowing.</strong></li>
+<li><strong>Count only savings we can point to</strong> in the budget and in past spending.</li>
+<li><strong>Have the Downtown Development Authority pay for Town costs that already serve downtown,</strong> not new spending.</li>
+<li><strong>Borrow from other Town funds instead of taking their money,</strong> and pay it back with interest.</li>
+<li><strong>Find savings, but keep every fund&rsquo;s reserve.</strong></li>
+<li><strong>Don&rsquo;t count on land sales.</strong></li>
+<li><strong>Budget for the Eldora costs the General Fund carries now, unless a closing repays them.</strong></li>
+</ul>
+</div>
+
+<h3>What the Citizen Plan does</h3>
+<ol>
+<li><strong>Negotiates the Eldora bills that are unpaid or not yet received,</strong> and pays none until the Board approves it in public. <a href="#steps">Step 6</a></li>
+<li><strong>Reduces the Eldora bills,</strong> with a planning figure of 25% off the Eldora bills paid in 2027. <a href="#d-settle">More on the Eldora bills</a></li>
+<li><strong>Reduces the Sheriff contract from July 1</strong> to three deputies, and asks the County to bill the Town for only two. <a href="#d-sheriff">More on the Sheriff contract</a></li>
+<li><strong>Saves $78,781 of General Fund spending beyond staff&rsquo;s Dec. 8 budget,</strong> line by line (staff&rsquo;s Dec. 8 budget already includes about $83,500 of the cuts the Citizen Plan first proposed). <a href="#d-cuts">More on the line-item savings</a></li>
+<li><strong>Has the Downtown Development Authority pay for Town costs that already serve downtown,</strong> including the Visitor Center. <a href="#d-dda">More on the DDA</a></li>
+<li><strong>Keeps the Community Center running</strong> and limits its capital work to life safety and the Sheriff's move. <a href="#d-ccbudget">More on the Community Center</a></li>
+<li><strong>At the end of 2027, borrows only what is still needed</strong> from three Town funds, and repays them by 2035 if the County bills the Town for two of the three deputies. <a href="#d-loans">More on the inter-fund loans</a></li>
+<li><strong>If inter-fund loans aren&rsquo;t allowed, uses transfers only with two resolutions and an ordinance that require every dollar to be paid back.</strong> <a href="#d-noloan">If inter-fund loans aren&rsquo;t allowed</a></li>
+</ol>
+
+<h3>What the Citizen Plan achieves</h3>
+<ul>
+<li>The General Fund ends 2027 balanced, with its required emergency reserve set aside.</li>
+<li>About $755,000 is saved in 2027 before any borrowing.</li>
+<li>Yearly spending falls by about $686,000, so from 2028 revenue exceeds spending by about $294,000 to $324,000 a year. That repays the loans by 2035, if the County bills the Town for two of the three deputies; if it bills for all three, about $1.4 million would still be owed in 2039.</li>
+</ul>
+<p>The Citizen Plan doesn't decide whether the Town buys Eldora; <a href="resolution.html">Resolution 2026-31</a> still controls that. It asks only that the Town spend no new money on the Eldora acquisition.</p>
+
+<h2 id="compare">2. The Citizen Plan compared with staff's Town budget</h2>
+<ul>
+<li><strong>Starting point.</strong> Both start from the audited 2025 balances, use staff&rsquo;s Dec. 8 line items, and book all Eldora costs in 2027. The Citizen Plan Town budget uses the warrant lists and the firms&rsquo; confirmations for the Eldora costs and leaves out the restricted Parks and Health &amp; Human Services money.</li>
+<li><strong>Savings.</strong> Staff&rsquo;s Town budget counts no Sheriff saving. Its Dec. 8 lines already include about $83,500 of the line-item cuts the Citizen Plan first proposed, such as road base and asphalt and computers. The Citizen Plan Town budget saves about $755,000 more in 2027.</li>
+<li><strong>Inter-fund loans, not transfers.</strong> Staff's slides say transfers are a choice of accounting practice, "rather than a legal requirement." Staff's <a href="https://nederlandco.civicweb.net/document/133958/#page=76" target="_blank" rel="noopener">Resolution 2026-33</a> sets no amounts or schedule; it says only that the Board &ldquo;desires&rdquo; to return the money &ldquo;as the Town's financial circumstances permit.&rdquo;</li>
+<li><strong>Sewer.</strong> Staff's Town budget takes $879,178 from Sewer, more than the about $816,000 Sewer has above its reserve. The Citizen Plan Town budget borrows $600,000 from Sewer and repays it before Sewer's 2033 project.</li>
+<li><strong>Water.</strong> Staff's Town budget also moves $879,178 from Water. Most of Water's cash is sales tax voters set aside for water debt (1998 and 2012 votes; Town Code Sec. 4-58), and staff's own Resolution 2026-33 says transfers must comply with &ldquo;restrictions on voter-dedicated revenues and the requirements of outstanding loan agreements.&rdquo; Water's fees were below its operating costs every year from 2023 through 2026. The Citizen Plan Town budget only borrows from Water, last and least.</li>
+<li><strong>The Downtown Development Authority.</strong> Staff's Town budget counts $176,111 from the DDA ($132,937 for a year-round Visitor Center with a full-time manager and $43,174 for half the Special Projects Coordinator), plus $76,950 of Visitor Center sales. The DDA board votes Dec. 9. The Citizen Plan Town and DDA budgets keep the Visitor Center at its current size, with the DDA paying current Town costs.</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th></th><th class="n">Staff's Town budget (Dec. 8)</th><th class="n">Citizen Plan Town budget</th></tr></thead>
+<tbody>
+<tr><td>Money from other funds</td><td class="n">$2,558,355</td><td class="n">$1,829,535</td></tr>
+<tr><td>From the Community Center Fund</td><td class="n">$800,000</td><td class="n">$800,000</td></tr>
+<tr><td>From Sewer</td><td class="n">$879,178</td><td class="n">$600,000</td></tr>
+<tr><td>From Water</td><td class="n">$879,178</td><td class="n">$429,535</td></tr>
+<tr><td>How the money is provided</td><td class="n">permanent transfers</td><td class="n">inter-fund loans, repaid</td></tr>
+<tr><td>General Fund saving from the Downtown Development Authority in 2027</td><td class="n">$176,111, not yet approved</td><td class="n">$103,660</td></tr>
+<tr><td>Savings in the Sheriff&rsquo;s contract, 2027</td><td class="n">$0</td><td class="n">$259,500</td></tr>
+<tr><td>General Fund line-item savings in 2027</td><td class="n">about $83,500 of the Citizen Plan&rsquo;s first list, now in its lines</td><td class="n">$78,781 more</td></tr>
+<tr><td>Change in yearly spending from 2028</td><td class="n">costs moved to other funds</td><td class="n">−$686,000</td></tr>
+<tr><td>General Fund at the end of 2027, after the TABOR reserve</td><td class="n">$0</td><td class="n">$0</td></tr>
+<tr><td>General Fund revenue minus spending, 2028 through 2031 combined</td><td class="n">about −$682,000</td><td class="n">about +$1,237,000, before loan payments</td></tr>
+</tbody></table></div>
+
+<figure class="fig">
+<figcaption><strong>How each approach covers the 2027 shortfall</strong></figcaption>
+<div class="cmp" role="img" aria-label="Two stacked bars on one scale. Staff's Town budget (Dec. 8) covers about 2.73 million dollars with transfers of 800 thousand from the Community Center Fund, 879 thousand from Sewer, and 879 thousand from Water, and 176 thousand from the Downtown Development Authority. The Citizen Plan needs about 2.58 million dollars and covers it with 755 thousand of savings, made up of 313 thousand in Eldora bill reductions, 260 thousand of savings in the Sheriff&rsquo;s contract, and 182 thousand in General Fund line-item savings and Downtown Development Authority (DDA) payments, then loans of 800 thousand from the Community Center Fund, 600 thousand from Sewer, and 430 thousand from Water.">
+<div class="cmprow"><span class="barlab">Staff's Town budget</span><div class="stack"><span class="s3" style="width:29.3%">$800K</span><span class="s7" style="width:32.1%">$879K from Sewer</span><span class="s7" style="width:32.1%">$879K from Water</span><span class="s8" style="width:6.5%">$176K</span></div></div>
+<div class="cmprow"><span class="barlab">Citizen Plan Town budget</span><div class="stack"><span class="s1" style="width:11.4%">$313K</span><span class="s2" style="width:9.5%">$260K</span><span class="s4" style="width:6.7%">$182K</span><span class="s3" style="width:29.3%">$800K</span><span class="s6" style="width:21.9%">$600K</span><span class="s5" style="width:15.7%">$430K</span></div></div>
+</div>
+<div class="legend-groups">
+<div><p class="lgh">Staff&rsquo;s Town budget</p>
+<ul class="legend">
+<li><i class="s3"></i><span>Transfer from the Community Center Fund, $800,000</span></li>
+<li><i class="s7"></i><span>Transfers from Sewer and Water, $879,178 each</span></li>
+<li><i class="s8"></i><span>Downtown Development Authority (DDA) money, $176,111, not yet approved</span></li>
+</ul></div>
+<div><p class="lgh">Citizen Plan Town budget</p>
+<ul class="legend">
+<li><i class="s1"></i><span>Eldora bill reductions, $312,748</span></li>
+<li><i class="s2"></i><span>Savings in the Sheriff&rsquo;s contract, $259,500</span></li>
+<li><i class="s4"></i><span>General Fund line-item savings and DDA payments, $182,441</span></li>
+<li><i class="s3"></i><span>Inter-fund loan from the Community Center Fund, up to $800,000</span></li>
+<li><i class="s6"></i><span>Inter-fund loan from Sewer, up to $600,000</span></li>
+<li><i class="s5"></i><span>Inter-fund loan from Water, $429,535</span></li>
+</ul></div>
+</div>
+<p class="note">The Citizen Plan Town budget covers about 29% of its $2.58 million with savings. The totals aren&rsquo;t figured the same way: staff&rsquo;s Town budget books all Eldora costs in 2027 and a larger Visitor Center paid by the DDA. Bars are on one scale.</p>
+</figure>
+
+<figure class="fig">
+<figcaption><strong>General Fund balance at the end of each year</strong>, starting from $0 at the end of 2027</figcaption>
+<svg viewBox="0 0 560 250" role="img" aria-label="Line chart. Under the Citizen Plan the General Fund rises from zero at the end of 2027 to about positive 1.24 million dollars at the end of 2031, before inter-fund loan payments. Carrying staff's Town budget forward, it falls to about negative 0.68 million dollars.">
+<g class="grid"><line x1="60" x2="500" y1="30" y2="30"/><line x1="60" x2="500" y1="120" y2="120"/><line x1="60" x2="500" y1="210" y2="210"/></g>
+<g class="axis"><text x="52" y="34" text-anchor="end">+$1.5M</text><text x="52" y="124" text-anchor="end">$0</text><text x="52" y="214" text-anchor="end">&minus;$1.5M</text>
+<text x="60" y="236" text-anchor="middle">2027</text><text x="170" y="236" text-anchor="middle">2028</text><text x="280" y="236" text-anchor="middle">2029</text><text x="390" y="236" text-anchor="middle">2030</text><text x="500" y="236" text-anchor="middle">2031</text></g>
+<polyline class="l-staff" fill="none" points="60,120 170,129.8 280,139.8 390,150.2 500,160.9"/>
+<polyline class="l-plan" fill="none" points="60,120 170,100.6 280,81.7 390,63.4 500,45.8"/>
+<g class="d-staff"><circle cx="170" cy="129.8" r="4"/><circle cx="280" cy="139.8" r="4"/><circle cx="390" cy="150.2" r="4"/><circle cx="500" cy="160.9" r="4"/></g>
+<g class="d-plan"><circle cx="60" cy="120" r="4"/><circle cx="170" cy="100.6" r="4"/><circle cx="280" cy="81.7" r="4"/><circle cx="390" cy="63.4" r="4"/><circle cx="500" cy="45.8" r="4"/></g>
+<text class="lab" x="70" y="58" text-anchor="start">Citizen Plan Town budget: about +$1.24 million</text>
+<text class="lab" x="70" y="186" text-anchor="start">Staff&rsquo;s Town budget: about &minus;$0.68 million</text>
+</svg>
+<p class="note">Staff&rsquo;s line carries forward the recurring result in staff&rsquo;s Town budget (Dec. 8), about &minus;$158,000 a year, growing 3% a year. That keeps the General Fund&rsquo;s credit for staff time charged to other funds, as the Citizen Plan Town budget does (<a href="#d-costs">Charging each fund</a>); without it, about &minus;$395,000 a year. The Citizen Plan Town budget&rsquo;s line starts from staff&rsquo;s Dec. 8 Town budget with the Visitor Center at its current size, no DDA money for new spending, and the staff-time credit kept, about &minus;$311,000 a year, and adds the Citizen Plan&rsquo;s savings. It assumes the County bills the Town for two of the three deputies and is before inter-fund loan payments, which use the whole yearly surplus until the loans are repaid. Both lines are estimates; staff&rsquo;s Town budget covers 2027 only. <a class="more" href="#after">Year by year</a></p>
+</figure>
+
+
+<h2 id="balance">3. How the Citizen Plan Town budget balances 2027</h2>
+<p>The Citizen Plan Town budget starts from the General Fund's audited 2025 balance and staff's Nov. 17 forecast for 2026. It uses staff's Town budget only for 2027 revenue and spending (staff&rsquo;s Dec. 8 line items; see <a href="#basis">which staff budget it uses</a>), and, like staff, budgets every Eldora cost in 2027. The sources are used in this order.</p>
+<div class="tw"><table>
+<thead><tr><th>What the General Fund needs, and where the money comes from</th><th class="n">2027</th><th>More</th></tr></thead>
+<tbody>
+<tr><td>General Fund at the end of 2026: the audited 2025 balance, $973,770 after setting aside the restricted Parks and Health &amp; Human Services funds ($56,308; Town Code Sec. 4-204); staff&rsquo;s 2026 forecast without Eldora, −$288,426; and the Downtown Development Authority payment for 2026 downtown costs, $60,000. Like staff, every Eldora cost is in 2027.</td><td class="n">$745,344</td><td><a href="#d-fund">More on the General Fund</a></td></tr>
+<tr><td>2027 revenue minus spending in staff's Dec. 8 Town budget, without Eldora costs or transfers, with the Visitor Center at its 2026 size, no DDA money, the staff-time credit kept, and the Health &amp; Human Services Fund at 51%</td><td class="n">−$311,095</td><td><a href="#d-fund">More on the General Fund</a></td></tr>
+<tr><td>All Eldora costs: paid through the Nov. 9 warrant list ($1,254,931) and confirmed owed by the firms ($1,623,777), less the $169,861 owed only if the Eldora purchase closes</td><td class="n">−$2,708,847</td><td><a href="#d-settle">More on the Eldora bills</a></td></tr>
+<tr><td>Term-sheet work Resolution 2026-31 allows</td><td class="n">−$80,000</td><td></td></tr>
+<tr><td>Co-responder: the Town's half, less $23,000 of Health and Human Services money</td><td class="n">−$42,230</td><td><a href="#d-sheriff">More on the Sheriff contract</a></td></tr>
+<tr><td>TABOR reserve: 3% of 2027 General Fund spending</td><td class="n">−$187,396</td><td><a href="#d-law">More on budget law</a></td></tr>
+<tr class="total"><td>Total needed</td><td class="n">$2,584,224</td><td></td></tr>
+<tr><td>1. Charge each fund its own costs, based on documented time (staff's Town budget already moves some costs)</td><td class="n">TBD</td><td><a href="#d-costs">More on charging each fund</a></td></tr>
+<tr><td>2. Eldora bill reductions: 25% off the Eldora bills paid in 2027</td><td class="n">$312,748</td><td><a href="#d-settle">More on the Eldora bills</a></td></tr>
+<tr><td>3. Savings in the Sheriff&rsquo;s contract: three deputies from July 1, with the County asked to bill the Town for only two</td><td class="n">$259,500</td><td><a href="#d-sheriff">More on the Sheriff contract</a></td></tr>
+<tr><td>4. Inter-fund loan from the Community Center Fund</td><td class="n">$800,000</td><td><a href="#d-cc">More on the Community Center</a></td></tr>
+<tr><td>5. General Fund line-item savings beyond staff&rsquo;s Dec. 8 budget</td><td class="n">$78,781</td><td><a href="#d-cuts">More on the line-item savings</a></td></tr>
+<tr><td>6. Downtown Development Authority pays the project manager&rsquo;s hours on its projects and Town services downtown</td><td class="n">$76,660</td><td><a href="#d-dda">More on the DDA</a></td></tr>
+<tr><td>7. Visitor Center goes to the Downtown Development Authority</td><td class="n">$27,000</td><td><a href="#d-dda">More on the DDA</a></td></tr>
+<tr><td>8. Land sales</td><td class="n">TBD</td><td><a href="#d-land">More on land sales</a></td></tr>
+<tr><td>9. Inter-fund loan from Sewer</td><td class="n">$600,000</td><td><a href="#d-sewer">More on the inter-fund loan from Sewer</a></td></tr>
+<tr><td>10. Inter-fund loan from Water at year-end, for the amount still needed</td><td class="n">$429,535</td><td><a href="#d-water">More on the inter-fund loan from Water</a></td></tr>
+<tr class="total"><td>Total from these sources</td><td class="n">$2,584,224</td><td></td></tr>
+<tr><td>General Fund balance at the end of 2027, after the TABOR reserve</td><td class="n">$0</td><td></td></tr>
+</tbody></table></div>
+<div class="box">
+<h3 id="staff-assumes">What could make the inter-fund loan from Water larger or smaller</h3>
+<p>TBD means to be determined; the table counts $0 for those items.</p>
+<ul>
+<li><strong>Lower:</strong> larger Eldora bill reductions, land sales, a co-responder grant or a County share above half, and costs moved to the fund they belong to.</li>
+<li><strong>Higher:</strong> Eldora bill reductions smaller than $312,748; an Eldora firm that insists on the $169,861 owed only at a closing; or a late Sheriff contract notice, which costs about $43,000 a month.</li>
+<li><strong>If the Community Center money can't be used,</strong> Water would have to lend about $1.23 million, more than the proposed loan resolution authorizes. If inter-fund loans aren't allowed at all, see <a href="#d-noloan">the fallback</a>.</li>
+</ul>
+</div>
+
+<h2 id="steps">4. What the boards and staff need to do, in order</h2>
+<figure class="fig tl">
+<figcaption><strong>Timeline, December 2026 to December 2027</strong></figcaption>
+<a href="plan-timeline.png" target="_blank" rel="noopener"><img src="plan-timeline.png" alt="Timeline drawn to scale. Dec. 8, budget hearing. Dec. 15, budget adoption with the loan resolutions, or repayment terms for any transfer, the hold on Eldora acquisition payments, the Sheriff contract notice, and the mill levy deadline. By Dec. 31, the Sheriff contract notice is delivered, the co-responder's 2027 budget is approved, and the Downtown Development Authority is billed for 2026 downtown costs. Early January, negotiations to lower the Eldora bills and the first steps toward land sales begin, and a spending-rule ordinance if transfers are used. Jan. 31, budget filed with the state. Feb. 15, term-sheet milestone. July 1, Sheriff savings begin. By July 31, the 2026 audit. December 2027, loans made for the amount still needed."></a>
+<p class="big"><a href="plan-timeline.png" target="_blank" rel="noopener">Open the timeline at full size</a></p>
+</figure>
+<p>The Board's votes and the exact motions are in the <a href="citizen-plan-actions.html">step-by-step pages for each board</a>.</p>
+
+<h3>Tuesday, Dec. 8: budget hearing</h3>
+<ol>
+<li><strong>Hear residents and receive written objections.</strong></li>
+<li><strong>Direct staff</strong> to bring a 2027 budget that follows the Citizen Plan to Dec. 15, with the Citizen Plan&rsquo;s proposed inter-fund loan resolution, resolution holding Eldora acquisition payments, and Town&ndash;DDA cost agreement.</li>
+</ol>
+<h3>Wednesday, Dec. 9: Downtown Development Authority (DDA) board</h3>
+<ol start="3">
+<li><strong>The DDA board adopts the Citizen Plan DDA budget</strong> and the Citizen Plan&rsquo;s proposed Town&ndash;DDA cost agreement. <a href="#d-dda">More on the DDA</a></li>
+</ol>
+<h3>Tuesday, Dec. 15: budget adoption</h3>
+<ol start="4">
+<li><strong>Adopt the Citizen Plan Town budget for 2027</strong>, and set the property tax rate (certify the mill levy).</li>
+<li><strong>Adopt the Citizen Plan&rsquo;s proposed inter-fund loan resolution:</strong> Community Center up to $800,000, Sewer up to $600,000, and Water for the rest. The money moves at the end of 2027, only for the amount still needed. <a href="#d-loans">More on the inter-fund loans</a></li>
+<li><strong>Pay no Eldora bill</strong> until the Board approves it at a public meeting. List those bills separately, off the consent agenda. Allow no transfer from another fund in 2026.</li>
+<li><strong>Direct the Sheriff contract notice:</strong> six months' written notice to reduce the contract from July 1. <a href="#d-sheriff">More on the Sheriff contract</a></li>
+<li><strong>Approve the co-responder's 2027 budget,</strong> with the County paying at least half, so the service continues.</li>
+<li><strong>Approve the Citizen Plan&rsquo;s proposed Town&ndash;DDA cost agreement.</strong></li>
+<li><strong>Write down as a loan any money the General Fund has already borrowed</strong> from other funds through the Town's shared bank account.</li>
+</ol>
+<h3>By Thursday, Dec. 31</h3>
+<ol start="11">
+<li><strong>Deliver the Sheriff contract notice.</strong> Each month of delay costs about $43,000.</li>
+<li><strong>Bill the DDA</strong> for documented 2026 downtown costs, up to $60,000.</li>
+</ol>
+<h3>January to April 2027</h3>
+<ol start="13">
+<li><strong>Negotiate lower Eldora bills</strong> through outside counsel, each settlement approved at a public meeting. <a href="#d-settle">More on the Eldora bills</a></li>
+<li><strong>File the adopted 2027 budget</strong> with the state by Jan. 31.</li>
+<li><strong>Start the steps to sell Town land</strong> that can be sold without a vote. <a href="#d-land">More on land sales</a></li>
+<li><strong>Look for a Town Attorney.</strong></li>
+<li><strong>Start a study</strong> of policing after 2028 and of the Town&rsquo;s fees.</li>
+</ol>
+<h3>July 1, 2027</h3>
+<ol start="17">
+<li><strong>The smaller Sheriff contract starts.</strong></li>
+</ol>
+<h3>During 2027</h3>
+<ol start="18">
+<li><strong>Report every quarter</strong> on savings, Eldora bill reductions, land sales, and how much the Town still expects to borrow.</li>
+<li><strong>Adopt financial policies:</strong> recurring spending no higher than recurring revenue; no consultant work before the money is approved; a dollar limit on what staff can approve alone; a General Fund reserve target; and one-time money never used for recurring costs.</li>
+</ol>
+<h3>December 2027</h3>
+<ol start="20">
+<li><strong>Make the inter-fund loans,</strong> only for the amount still needed.</li>
+</ol>
+<h3>2028 on</h3>
+<ol start="21">
+<li><strong>Repay the inter-fund loans</strong> from the yearly surplus: Water first, then Sewer, then the Community Center. <a href="#after">More on repayment</a></li>
+</ol>
+
+<h2 id="why">5. Why each part of the Citizen Plan should work, and the risks</h2>
+
+<h3 id="d-settle">Reducing the Eldora bills</h3>
+<p><strong>The Town has already started.</strong> Staff reported on Dec. 1 that the Town is negotiating &ldquo;fee reductions and/or revised financial arrangements&rdquo; with the Eldora firms and &ldquo;has identified potential reductions totaling approximately $170,000 to date&rdquo; (<a href="https://nederlandco.civicweb.net/document/133768/" target="_blank" rel="noopener">Dec. 1 memo</a>). Staff&rsquo;s Dec. 1 budget lowered its 2027 Eldora line by $169,861 on that basis. Staff&rsquo;s Dec. 8 Town budget counts $225,494 of negotiated reductions, &ldquo;through partial fee waivers or portions of outstanding balances being contingent upon the closure of Eldora&rdquo; (<a href="https://nederlandco.civicweb.net/document/133958/#page=12" target="_blank" rel="noopener">presentation</a>).</p>
+<p><strong>Budget the bills the way revenue is budgeted.</strong> A budget estimates revenue the Town hasn&rsquo;t received yet. Most of the Eldora bills haven&rsquo;t been received either: on Oct. 16, only about $246,000 of the $1.62 million the Eldora firms said they were owed had been billed. So the 2027 budget should estimate those bills with the reductions the Town expects. The Citizen Plan estimates 25% off the $1,250,994 still to be paid in 2027, about $312,700, on top of the $169,861 owed only at a closing. By staff&rsquo;s Dec. 7 figure, about $55,600 of that is already negotiated. If the reductions fall short, the Citizen Plan&rsquo;s proposed resolution authorizing the inter-fund loan from Water allows enough to cover the difference.</p>
+<p>Outside counsel negotiates, because the Town Attorney&rsquo;s firm is one of the Eldora firms owed, and the Board approves each settlement in public. Payments after 2027 depend on each year&rsquo;s budget.</p>
+<div class="box">
+<p><strong>Why reducing the Eldora bills can work.</strong> Most of the bills hadn't been billed by Oct. 16 (above). Brownstein's agreement gives "a 10% broken deal discount on all fees incurred" if the transaction ends before completion, about $117,000. Bond counsel's fee is "payable at Closing."</p>
+<p><strong>The risk in reducing the Eldora bills.</strong> The 25% figure is a planning figure. We found no outside comparison to support it. An Eldora firm may refuse or sue. If the Eldora bills aren&rsquo;t reduced that much, the inter-fund loan from Water covers the difference, up to $312,748, so the Citizen Plan Town budget still balances.</p>
+</div>
+
+<h3 id="d-sheriff">Reducing the Sheriff contract</h3>
+<p>Three deputies, with no dedicated sergeant, detective, or animal control position, and a request that the County bill the Town for two of the three. That is about $259,500 of savings in the Sheriff&rsquo;s contract in 2027 and $519,000 a year after. The co-responder and the traffic shifts stay. <a href="citizen-plan-sheriff.html">The Sheriff contract report</a></p>
+<div class="box">
+<p><strong>Why reducing the Sheriff contract can work.</strong> Staff name the sergeant ($245,976) and animal control ($27,995) as "the most feasible reductions." The contract's Second Amendment lets the Town reduce positions with six months' notice. The day and night deputies each spend about half of their uncommitted patrol time in town and cover the mountain area outside it, yet the Town pays their full cost. Nederland pays about $657 per resident for the contract; Lyons pays about $357.</p>
+<p><strong>The risk in reducing the Sheriff contract.</strong> Nothing shows the County will agree to bill for two of three deputies. If it bills for all three, the saving is about $350,000 a year, and about $175,000 in 2027. In 2023 the Sheriff's Office called a sergeant, two deputies, and a backup deputy "the lowest staffing level that it will consider." No notice is known to have gone out yet.</p>
+</div>
+
+<h3 id="d-loans">Inter-fund loans instead of transfers</h3>
+<p>Under the Citizen Plan Town budget, the General Fund borrows from three funds at the end of 2027, only the amount still needed. Each loan has an interest rate and a repayment schedule, and each payment is subject to the Board's yearly budget. <a class="more" href="citizen-plan-dda-loans.html">Why loans: the full report</a></p>
+<div class="tw"><table>
+<thead><tr><th>Fund</th><th class="n">Loan</th><th class="n">Cash it can spare in 2027</th><th>Why this amount</th><th>Repaid</th></tr></thead>
+<tbody>
+<tr id="d-cc"><td>Community Center</td><td class="n">up to $800,000</td><td class="n">$852,008</td><td>No large projects. Keeps one month of operating costs, $51,477, and about $52,000 more in case 2026 ends worse than forecast.</td><td>by 2035*</td></tr>
+<tr id="d-sewer"><td>Sewer</td><td class="n">up to $600,000</td><td class="n">about $816,000</td><td>Keeps about $216,000 above its reserve for emergency repairs. Must be repaid before about $2.5 million of sewer work in 2033.</td><td>by 2032</td></tr>
+<tr id="d-water"><td>Water</td><td class="n">$429,535 (up to about $742,000)</td><td class="n">about $1.75 million</td><td>Lends last and least. Its cash is mostly sales tax voters set aside for water debt, so it can be lent but not transferred. The extra room covers the Eldora bill reductions if they don't come.</td><td>2029</td></tr>
+</tbody></table></div>
+<p class="note">*Repayment years assume the County bills the Town for two of the three deputies. If it bills for all three, about $1.37 million would still be owed in 2039: about $569,000 to Sewer, which would not be repaid before its 2033 project, and $800,000 to the Community Center (<a href="#after">year by year</a>).</p>
+<p>For Sewer and Water, "cash above its reserve" comes from the Town&rsquo;s draft 10-year utility plan (Sept. 1, 2026), less what each owed other funds at the end of 2025. Sewer comes before Water because its spare cash is fee money; Water's fees were below its operating costs every year from 2023 through 2026. Voters restricted the Community Center's sales tax, but the Community Center Fund has spent more on the Community Center than that tax brought in, so the auditor confirms the amount before the loan.</p>
+<div class="box">
+<p><strong>Why inter-fund loans can work.</strong> Water and Sewer lent the Downtown Development Authority $842,500 from 2012 through 2016, by Board resolution, and all of it was repaid. The 2016 audit counted Water's $340,000 loan as money coming into the borrowing fund. Staff's own slides call transfers a choice of accounting practice.</p>
+<p><strong>The risk in inter-fund loans.</strong> Two questions are open. Does a loan repaid over several years need a vote under TABOR, the state constitution's tax and debt limits? The DDA's loans were counted against borrowing its voters approved in 2012, and no vote covers a General Fund loan. And will the auditor count a loan toward balancing the budget? Staff say no. If either answer is no, the Citizen Plan uses <a href="#d-noloan">the fallback</a>.</p>
+</div>
+
+<h3 id="d-noloan">If inter-fund loans aren&rsquo;t allowed</h3>
+<p>If counsel says a loan repaid over several years needs a vote, or the auditor won&rsquo;t count a loan, the Citizen Plan Town budget uses transfers from the Community Center and Sewer only.</p>
+<table>
+<thead><tr><th>Source</th><th>Loans allowed</th><th>Loans not allowed</th></tr></thead>
+<tbody>
+<tr><td>Community Center Fund, keeping one month of operating costs ($51,477)</td><td>$800,000 loan</td><td>$852,008 transfer</td></tr>
+<tr><td>Sewer Fund, keeping its operating reserve ($178,704)</td><td>$600,000 loan</td><td>$816,151 transfer</td></tr>
+<tr><td>Water Fund</td><td>$429,535 loan</td><td>None</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>$1,829,535</strong></td><td><strong>$1,668,159</strong></td></tr>
+<tr><td><strong>Still needed</strong></td><td><strong>None</strong></td><td><strong>About $161,000</strong></td></tr>
+</tbody>
+</table>
+<p>Without loans, Sewer keeps its operating reserve but nothing above it for an emergency repair in 2028 or later, until the money is returned. The remaining need, and anything that keeps more cash in Sewer, comes from these sources, in this order:</p>
+<ol>
+<li><strong>Larger Eldora bill reductions or payment plans with the Eldora firms.</strong> Each 5% more off the Eldora bills paid in 2027 saves about $62,500. A payment plan that moves part of the settled bills into 2028, with each year&rsquo;s payment subject to the Board&rsquo;s budget, lowers what has to be found in 2027 without creating debt that needs a vote.</li>
+<li><strong>Selling Town land that isn&rsquo;t needed for public use</strong> (<a href="#d-land">land</a>). A sale is unlikely to close in 2027, so this helps mainly if one does; otherwise the proceeds repay the money early.</li>
+<li><strong>Reducing the Sheriff contract further</strong> than the Citizen Plan&rsquo;s three deputies (<a href="#d-sheriff">Sheriff contract</a>), after the required six-month notice of a change.</li>
+<li><strong>Only as a last resort, using the Community Center&rsquo;s and Sewer&rsquo;s reserves.</strong> The Community Center&rsquo;s one month ($51,477) and Sewer&rsquo;s operating reserve ($178,704) total $230,181. Using them would leave both funds with no cash for operating costs or repairs until the money is returned.</li>
+</ol>
+<p id="d-repay"><strong>If transfers are used,</strong> the Board should adopt, the same night, a resolution to return each amount on a written schedule and a rule that holds General Fund spending to its unavoidable costs until the money is back, and in January an ordinance that makes both Town law. <a href="citizen-plan-res-repay.html">The resolution promising repayment</a> and <a href="citizen-plan-res-spending-rule.html">the spending rule</a></p>
+
+<h3 id="d-dda">The Downtown Development Authority pays for Town costs that serve downtown</h3>
+<p><strong>Required to balance the Citizen Plan Town budget.</strong> The Citizen Plan Town budget and the Citizen Plan DDA budget depend on each other. The Citizen Plan Town budget counts $103,660 of DDA payments in 2027 and up to $60,000 for documented 2026 costs, billed before Dec. 31; without them, the inter-fund loan from Water would grow by up to $163,660. The DDA&rsquo;s board votes on Dec. 9, before the Board of Trustees adopts the Town&rsquo;s budget on Dec. 15.</p>
+<p>Under the Citizen Plan DDA budget, the DDA would pay $35,475 to run the Visitor Center from May through October on consignment sales, which saves the General Fund about $27,000. It would also pay up to $36,660 for the project manager's hours on its projects and up to $40,000 for Town services downtown, plus up to $60,000 of documented 2026 costs. The Citizen Plan DDA budget would drop staff's request, now $176,111 for a year-round Visitor Center and half the Special Projects Coordinator, and use up to $284,260 of the DDA's savings, less than staff's DDA budget uses. <a href="citizen-plan-dda.html">The DDA's 2027 budget and details</a></p>
+<div class="box">
+<p><strong>Why the DDA paying Town costs can work.</strong> State law lets the DDA pay operations and maintenance from its property tax levy (C.R.S. 31-25-817), and both the DDA&rsquo;s 2017 plan of development and the 2025 Downtown Subarea Plan call for this kind of downtown work. It already pays for beautification work from timesheets, and it paid for a Public Works position to plow downtown sidewalks until 2015. It held $1,695,723 at the end of 2025.</p>
+<p><strong>The risk in the DDA paying Town costs.</strong> Its board has to approve each payment. Whether tax increment, the extra property tax the district collects, can pay for the Visitor Center and the project manager is a question for the Town Attorney. The $40,000 for Town services is a cap until staff measure the downtown share.</p>
+</div>
+
+<h3 id="d-cuts">General Fund line-item savings</h3>
+<p>$78,781 in 2027 and $63,681 a year after, because the court software is postponed one year only. Each saving is measured against staff&rsquo;s Dec. 8 line items. Staff&rsquo;s Dec. 8 budget already includes about $83,500 of the cuts the Citizen Plan first proposed on Dec. 5 and 6, such as road base and asphalt, computers, and Public Works infrastructure.</p>
+<div class="tw"><table>
+<thead><tr><th>Group of savings</th><th>Budget lines</th><th class="n">Saved in 2027, beyond staff&rsquo;s Dec. 8 budget</th></tr></thead>
+<tbody>
+<tr><td>Decided</td><td>New court software postponed one year ($15,100); Board pay suspended; travel and training; half of memberships and dues; Board goodwill, keeping the food pantry&rsquo;s $9,000. Road base and asphalt: staff already moved them back</td><td class="n">$49,356</td></tr>
+<tr><td>Smaller lines</td><td>Equipment rental, &ldquo;Misc,&rdquo; codification, advertising and printing, minor equipment, Parks donations, sundries. Computers and &ldquo;Other&rdquo;: staff already cut them</td><td class="n">$12,725</td></tr>
+<tr><td>Deferrals and policy</td><td>Building maintenance, code enforcement, staff expense reimbursements</td><td class="n">$11,700</td></tr>
+<tr><td>Budgeted well above what was spent</td><td>Parks overtime ($1,000); Public Works retirement ($1,500, nothing spent since 2023); Parks paid-time-off payout ($2,500). Public Works infrastructure and engineering: staff already cut them to the plan&rsquo;s level</td><td class="n">$5,000</td></tr>
+<tr class="total"><td>Total</td><td></td><td class="n">$78,781</td></tr>
+</tbody></table></div>
+<div class="box">
+<p><strong>Why the line-item savings can work.</strong> Each saving is a named line in the 2026 budget, checked against what was spent from 2023 through July 2026. The food pantry's $9,000 stays. <a href="citizen-plan-savings.html">Every line</a></p>
+<p><strong>The risk in the line-item savings.</strong> Staff should confirm each saving against the Dec. 8 line items. An organizational review could save more, but the Citizen Plan doesn't count it.</p>
+</div>
+
+<h3 id="d-ccbudget">The Community Center's 2027 budget</h3>
+<p>The Citizen Plan Town budget keeps staff's Community Center operating budget, $583,010, including RecDesk and the Sheriff share, and adds the fund's $34,716 share of General Fund staff time. Capital work is limited to the West Wing sprinklers ($30,000) and the Magnolia School House upgrades ($15,000), which are needed to move the Sheriff's substation there. The automatic doors ($15,000) and fitness equipment ($40,000) wait.</p>
+<div class="box">
+<p><strong>Why the Community Center's budget can work.</strong> The sprinklers are life safety, and staff's Town budget already drops the substation's $21,660 rent from the General Fund.</p>
+<p><strong>The risk in the Community Center's budget.</strong> A one-month reserve is thin. If 2026 ends about $52,000 worse than forecast, the Citizen Plan&rsquo;s loan from the Community Center Fund would dip into it. Staff&rsquo;s Town budget raises Community Center personnel costs by $82,023, to $400,962, by charging Town staff time there directly; staff should show that allocation by position.</p>
+</div>
+
+<h3 id="d-costs">Charging each fund for work done for it</h3>
+<p>Staff's Town budget moves some salaries and overhead to the Community Center, Water, and Sewer. The Citizen Plan Town budget counts no more than staff do, and asks that each charge be based on documented staff time. A charge without a documented reason is in effect a transfer.</p>
+<p>Staff's Dec. 8 budget drops the General Fund's $236,345 credit for staff time spent on the Community Center, Water, and Sewer and charges that time in those funds' personnel instead, under a new allocation procedure. Those funds' personnel costs rise about $153,000 above a 3% raise, but the General Fund departments the procedure names cut theirs by only about $125,000 on the same basis, and the procedure's own percentages (for example, 85% of the Finance Support Specialist and 30% of the Town Manager) appear to move more. The Citizen Plan Town budget keeps the credit, charged to the three funds at their 2026 amounts, until staff show the allocation by position. If the procedure, properly applied, moves less than $236,345, the Citizen Plan's need rises by the difference; if the General Fund keeps paying salaries the other funds also budget, that time is counted twice (<a href="citizen-plan-errors.html#c1">C1</a>).</p>
+
+<h3 id="d-land">Selling Town land</h3>
+<p>The Citizen Plan Town budget counts $0 from land. Little Town land is free to sell: parks, open space, and land held for a public use need a vote of the people to sell (C.R.S. 31-15-713), and much of the rest has water tanks, utility lines, drainage, or recorded restrictions. Each sale needs a title search, a survey, a recent appraisal, often rezoning, and an ordinance; the Town's last sale, in 2013, took about three years. Sales will likely close after 2027 and would repay the inter-fund loans early. <a href="citizen-plan-land.html">Town land that could be sold</a></p>
+
+<h2 id="after">6. 2028 through 2031: the Citizen Plan Town budget&rsquo;s yearly result and repaying the inter-fund loans</h2>
+<p>From 2028 the Citizen Plan Town budget lowers yearly General Fund costs by about $686,000: the Sheriff contract ($519,000), line-item savings ($63,681), the Visitor Center ($27,000), and the DDA's payments ($76,660). The Town's share of the co-responder, about $42,000 a year, is counted against them.</p>
+<div class="tw"><table>
+<thead><tr><th>Year</th><th class="n">Yearly shortfall without the Citizen Plan&rsquo;s savings</th><th class="n">Yearly result with the Citizen Plan Town budget</th></tr></thead>
+<tbody>
+<tr><td>2028</td><td class="n">−$320,000</td><td class="n">+$324,000</td></tr>
+<tr><td>2029</td><td class="n">−$330,000</td><td class="n">+$314,000</td></tr>
+<tr><td>2030</td><td class="n">−$340,000</td><td class="n">+$304,000</td></tr>
+<tr><td>2031</td><td class="n">−$350,000</td><td class="n">+$294,000</td></tr>
+<tr class="total"><td>Four years</td><td class="n">−$1,341,000</td><td class="n">+$1,237,000</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Repayment.</strong> At 4% interest for this estimate, the Citizen Plan Town budget&rsquo;s yearly surplus repays Water in 2029, Sewer by 2032, and the Community Center by 2035. Each fund stays above its reserves.</li>
+<li><strong>If the County bills for all three deputies,</strong> the surplus is about $125,000 to $155,000 a year from 2028 to 2031 and shrinks after that. The loans then take far longer: in 2039 about $1.37 million would still be owed, about $569,000 to Sewer and all $800,000 to the Community Center, and Sewer would not be repaid before its 2033 project. Land sales, larger Eldora bill reductions, and fee increases would have to make up the rest.</li>
+</ul>
+<h3 id="loan-terms">Terms of the Citizen Plan&rsquo;s proposed inter-fund loans</h3>
+<ul>
+<li><strong>Term:</strong> up to 10 years, with yearly payments from 2028; early repayment allowed.</li>
+<li><strong>Interest:</strong> a rate the Board sets, such as what the Town earns on its savings.</li>
+<li><strong>Each payment is subject to the Board's yearly budget.</strong> If a payment is skipped, the Board says why by resolution, and the unpaid amount is added to the balance.</li>
+</ul>
+
+<h2 id="qa">7. Questions and answers</h2>
+<h3>Does the 2026 budget need to change?</h3>
+<p>No. Staff forecast 2026 General Fund spending, including the Eldora costs, $180,221 under the amount the Board approved. The 2026 audit will likely report the negative balance, and the 2027 budget has to cover it.</p>
+<h3>Why not just accept staff's transfers?</h3>
+<p>Staff's transfers are permanent with no repayment schedule, take more from Sewer than Sewer can spare, and take $879,178 from Water, whose cash is mostly dedicated sales tax (<a href="#compare">How the two budgets compare</a>). Returning money to Sewer or Water isn't limited by TABOR: Town records say neither qualifies as a TABOR enterprise (<a href="https://nederlandco.civicweb.net/document/7002/#page=4" target="_blank" rel="noopener">2017 staff report</a>; <a href="https://nederlandco.civicweb.net/document/27116/#page=5" target="_blank" rel="noopener">2021 rate study</a>). <a class="more" href="citizen-plan-dda-loans.html">Inter-fund loans between Town funds</a></p>
+<h3 id="qa-timing">Can a loan count toward a balanced budget?</h3>
+<p>That isn't settled, and the auditor decides. The inter-fund loans don't have to be made before the 2027 budget is adopted: the Citizen Plan Town budget shows them as money coming in, the Board adopts the Citizen Plan&rsquo;s proposed inter-fund loan resolution the same night, and the money moves in December 2027. If the answer is no, the Citizen Plan uses <a href="#d-noloan">the fallback</a>. <a class="more" href="citizen-plan-dda-loans.html">Inter-fund loans between Town funds</a></p>
+<h3 id="qa-settle">Isn't it risky to count on Eldora bill reductions?</h3>
+<p>No more than estimating revenue: staff&rsquo;s own Town budget already counts $225,494 of reductions, and if the Citizen Plan&rsquo;s fall short, the inter-fund loan from Water covers up to $312,748 (<a href="#d-settle">Reducing the Eldora bills</a>).</p>
+<h3>Is a smaller Sheriff contract safe?</h3>
+<p>Under the Citizen Plan, the Town would keep three deputies covering the day, night, and backup positions it has now. In other hours it gets the service the Sheriff's Office gives the areas next to town. The Board should ask the Sheriff's Office in writing what hours the positions would cover. <a class="more" href="citizen-plan-sheriff.html">The Sheriff contract report</a></p>
+<h3>Does the Citizen Plan end the Eldora purchase?</h3>
+<p>No. Resolution 2026-31 still controls the Eldora purchase. The Citizen Plan asks only that the Town spend no new money on it.</p>
+
+<h2 id="detail">8. Background: terms, the General Fund, and budget law</h2>
+<h3 id="d-terms">Terms used in the Citizen Plan</h3>
+<dl class="when">
+<dt>General Fund</dt><dd>The Town's main fund. It pays for administration, the Sheriff contract, parks, and most other services.</dd>
+<dt>Inter-fund loan</dt><dd>Money one Town fund lends another by Board resolution, with interest and a repayment schedule.</dd>
+<dt>Transfer</dt><dd>Money moved from one fund to another with no requirement to pay it back.</dd>
+<dt>TABOR reserve</dt><dd>The emergency reserve the state constitution requires: 3% of the year's spending.</dd>
+<dt>Appropriation</dt><dd>The spending limit the Board sets in the budget.</dd>
+<dt>Enterprise</dt><dd>A Town fund run like a business on its own fees. Water and Sewer are enterprise funds in the Town's audit. Under TABOR, the state constitution's Taxpayer's Bill of Rights, an enterprise must get less than 10% of its yearly revenue in grants from state and local governments; Town records say Water and Sewer don't qualify, because their share of the sales tax is more than that.</dd>
+<dt>Tax increment</dt><dd>The extra property tax collected in the downtown district as values rise, which the Downtown Development Authority receives.</dd>
+<dt>Pooled cash</dt><dd>The Town's one shared bank account. Each fund has a share.</dd>
+<dt>Warrant list</dt><dd>The list of bills the Town pays, by vendor, invoice, amount, and budget account. The Board approves it at each regular meeting, usually as the first item on the consent agenda (&ldquo;Approval of Warrants&rdquo;). The Eldora Record counts the Eldora payments from these lists.</dd>
+</dl>
+<h3 id="d-fund">Where the General Fund stands today</h3>
+<div class="tw"><table>
+<thead><tr><th>General Fund figure</th><th class="n">Amount</th></tr></thead>
+<tbody>
+<tr><td>2026 General Fund budget (<a href="https://nederlandco.civicweb.net/document/126174/" target="_blank" rel="noopener">Resolution 2025-28</a>)</td><td class="n">$5,674,176</td></tr>
+<tr><td>2026 spending forecast, including Eldora acquisition costs (<a href="https://nederlandco.civicweb.net/document/133496/" target="_blank" rel="noopener">staff's tables</a>)</td><td class="n">$5,493,955</td></tr>
+<tr><td>Acquisition costs paid through the <a href="https://nederlandco.civicweb.net/document/133064/" target="_blank" rel="noopener">Nov. 9 warrant list</a></td><td class="n">$1,254,931</td></tr>
+<tr><td>Acquisition costs owed, confirmed by the Eldora firms as of Oct. 16</td><td class="n">$1,623,777</td></tr>
+<tr><td>Of that, Brownstein Hyatt Farber Schreck</td><td class="n">$1,174,083</td></tr>
+<tr><td>Staff&rsquo;s Town budget (Dec. 8): Eldora costs counted in 2027, after $225,494 of negotiated reductions (<a href="https://nederlandco.civicweb.net/document/134123/#page=3" target="_blank" rel="noopener">detailed budget</a>)</td><td class="n">$2,616,867</td></tr>
+<tr><td>Staff&rsquo;s Town budget (Dec. 8): permanent transfers from the Community Center, Sewer, and Water funds (<a href="https://nederlandco.civicweb.net/document/134124/" target="_blank" rel="noopener">summary budget</a>)</td><td class="n">$2,558,355</td></tr>
+<tr><td>Staff&rsquo;s Town budget (Dec. 8): General Fund at the end of 2027, after the transfers and the TABOR reserve (<a href="https://nederlandco.civicweb.net/document/134124/#page=2" target="_blank" rel="noopener">summary budget</a>)</td><td class="n">$0</td></tr>
+</tbody></table></div>
+<h3 id="d-law">What the budget law requires</h3>
+<p>No budget may "provide for expenditures in excess of available revenues and beginning fund balances" (C.R.S. 29-1-103(2)). Ending 2026 with a negative balance isn't itself a violation, but the 2027 budget has to cover it.</p>
+<h3 id="d-2026">Why the 2026 budget needs no change</h3>
+<p>Staff forecast 2026 General Fund spending, including the Eldora costs, at $5,493,955, under the $5,674,176 the Board approved (Resolution 2025-28). Staff's <a href="https://nederlandco.civicweb.net/document/133768/" target="_blank" rel="noopener">Dec. 1 memo</a> agrees. The $180,221 margin is an estimate, which is one reason the Citizen Plan asks for no new Eldora acquisition spending.</p>
+
+<h2 id="support">How to support the Citizen Plan</h2>
+<p>Email the Board of Trustees, come to the Dec. 8 budget hearing and the Dec. 15 budget vote, and share the flyer. <a href="citizen-plan-actions.html">How to help, and what each board needs to do</a></p>
+
+<h2 id="reports">Supporting reports: the research and evidence</h2>
+<ul>
+<li><a href="citizen-plan-worksheets.html">The Citizen Plan&rsquo;s 2027 budget worksheets</a> (<a href="citizen-plan-kit/budget-worksheets.xlsx">Excel</a>, <a href="citizen-plan-kit/budget-worksheets.pdf">PDF</a>): every figure in the Citizen Plan Town budget and Citizen Plan DDA budget, with formulas and sources</li>
+<li><a href="citizen-plan-dda.html">The Downtown Development Authority's 2027 budget</a> (<a href="citizen-plan-kit/dda.pdf">PDF</a>)</li>
+<li><a href="citizen-plan-sheriff.html">The Sheriff contract</a> (<a href="citizen-plan-kit/sheriff.pdf">PDF</a>)</li>
+<li><a href="citizen-plan-savings.html">General Fund line-item savings</a> (<a href="citizen-plan-kit/savings.pdf">PDF</a>)</li>
+<li><a href="citizen-plan-dda-loans.html">Inter-fund loans between Town funds</a> (<a href="citizen-plan-kit/dda-loans.pdf">PDF</a>)</li>
+<li><a href="citizen-plan-land.html">Town land that could be sold</a> (<a href="citizen-plan-kit/land.pdf">PDF</a>)</li>
+</ul>
+
+<h3 id="d-sources">Sources</h3>
+<p>The Town's records are indexed, with links, at <a href="index.html">The Eldora Record</a>. The documents the Citizen Plan relies on most:</p>
+<ul>
+<li>Staff's revised Town budget (Dec. 7; amended Dec. 8, CivicWeb 134123 and 134124), presentation, and Resolution 2026-33 in the <a href="https://nederlandco.civicweb.net/document/133958/" target="_blank" rel="noopener">Dec. 8, 2026, Board packet</a>, and staff's DDA budget in the <a href="https://nederlandco.civicweb.net/document/134113/" target="_blank" rel="noopener">Dec. 9, 2026, DDA packet</a>.</li>
+<li>The <a href="https://nederlandco.civicweb.net/document/7002/" target="_blank" rel="noopener">Nov. 21, 2017, staff report</a> on the sewer loan and the <a href="https://nederlandco.civicweb.net/document/27116/" target="_blank" rel="noopener">March 2, 2021, water and sewer rate study</a>, on TABOR enterprise status.</li>
+<li><a href="https://nederlandco.civicweb.net/document/133495/" target="_blank" rel="noopener">Staff's Town budget memo</a> and <a href="https://nederlandco.civicweb.net/document/133496/" target="_blank" rel="noopener">"2027 Budget Update" tables</a> of Nov. 16 and 17, 2026, and staff's Oct. 30, 2026, budget scenarios (records response).</li>
+<li><a href="https://nederlandco.civicweb.net/document/126174/" target="_blank" rel="noopener">Resolution 2025-28</a> (the 2026 budget) and <a href="resolution.html">Resolution 2026-31</a>.</li>
+<li>The 2025 audit (Town website) and the <a href="https://nederlandco.civicweb.net/document/30607/" target="_blank" rel="noopener">2016 audit</a>.</li>
+<li>The <a href="https://nederlandco.civicweb.net/document/127543/" target="_blank" rel="noopener">2026 Budget Book</a>.</li>
+<li>The <a href="https://nederlandco.civicweb.net/document/132740/" target="_blank" rel="noopener">Oct. 20</a> and <a href="https://nederlandco.civicweb.net/document/133064/" target="_blank" rel="noopener">Nov. 9, 2026,</a> warrant lists, and the <a href="https://nederlandco.civicweb.net/document/133492/" target="_blank" rel="noopener">September 2026 financial report</a>.</li>
+<li>The Sheriff agreement's <a href="https://nederlandco.civicweb.net/document/127162/" target="_blank" rel="noopener">2026 exhibit</a> and <a href="https://nederlandco.civicweb.net/document/127161/" target="_blank" rel="noopener">cost sheet</a>, its <a href="https://nederlandco.civicweb.net/document/118140/" target="_blank" rel="noopener">Second Amendment</a>, and the co-responder agreement (<a href="https://nederlandco.civicweb.net/document/127188/" target="_blank" rel="noopener">127188</a> and <a href="https://nederlandco.civicweb.net/document/127159/" target="_blank" rel="noopener">127159</a>).</li>
+<li>The Eldora firms' confirmations of amounts owed, in the Town's Oct. 29, 2026, records response (<a href="index.html#owed-confirmed">summary</a>).</li>
+<li>The Town Code, the 2002, 2012, and 2022 ballot questions, and Ordinances 710, <a href="https://nederlandco.civicweb.net/document/114624/" target="_blank" rel="noopener">711</a>, and 831 (<a href="index.html#fund-dedications">summary</a>).</li>
+</ul>
+
+<footer><a href="index.html">The Eldora Record</a><a href="cliffs-notes.html">Cliffs Notes</a><a href="resolution.html">Resolution 2026-31</a><a href="opinion.html">Opinion</a><br>The Eldora Record is drawn from Town records and official sources. The Citizen Plan is a proposal from residents and is kept separate from it. </footer>
+</main>

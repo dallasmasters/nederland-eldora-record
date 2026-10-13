@@ -1,0 +1,282 @@
+<title>Steps for the Board of Trustees</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, same palette and type as the Eldora Record */
+:root {
+  --bg: #f6f8f8; --surface: #ffffff; --fg: #17242a; --muted: #5a6b72; --line: #d7e0e2;
+  --accent: #1f6b5c; --accent-soft: #e2f0ec; --warn: #9a4a1c; --warn-soft: #f7ebe1; --neg: #b42318;
+  --c1: #6b5bb5; --c2: #1f6b5c; --c3: #8f6d1a; --c4: #5a6b72; --c5: #b9541f; --on-fill: #ffffff;
+  --body: "Public Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11191c; --surface: #172226; --fg: #e3ecee; --muted: #93a6ad; --line: #2b3a40;
+  --accent: #6cc7b1; --accent-soft: #1b3832; --warn: #f0a774; --warn-soft: #33261b; --neg: #ff8a80;
+  --c1: #7d6fc4; --c2: #2f8a78; --c3: #9a7a26; --c4: #63757c; --c5: #c5642e; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body); margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 8px; }
+.back { font-weight: 600; margin: 0 0 18px; }
+.byline { color: var(--muted); margin: 6px 0 0; }
+h1 { font: 800 clamp(28px, 4.5vw, 42px)/1.1 var(--body); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 520px) { th, td { padding: 6px 5px; } table { font-size: 14px; } thead th { font-size: 11px; letter-spacing: .03em; } }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--fg); }
+td.sub2 { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 10px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 40px; font-size: 14px; color: var(--muted); }
+footer a { margin-right: 14px; }
+.page{max-width:52rem;margin:0 auto;padding-block:1.5rem 3rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(24px,4vw,34px)/1.1 var(--body);margin:0 0 .3rem;text-wrap:balance;letter-spacing:-.01em}
+h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:1.1rem 0 .3rem}
+p{margin:.35rem 0}
+ul,ol{margin:.3rem 0;padding-left:1.3rem}
+li{margin:.18rem 0}
+.sub{color:var(--muted);margin:0 0 .6rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.cols>div{min-width:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+table{font-size:.95em}
+td{padding:.22rem .3rem}
+.when{display:grid;grid-template-columns:6.5rem 1fr;gap:.15rem .7rem;margin:.3rem 0}
+.when dt{font-weight:700}
+.when dd{margin:0;min-width:0}
+.note{color:var(--muted);font-size:.9em;margin-top:.9rem}
+.fig{margin:.4rem 0;max-width:34rem}
+.fig figcaption{margin-bottom:.3rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig .note{margin-top:.3rem}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis text{fill:var(--muted);font-size:15px;font-family:var(--body)}
+.lab{fill:var(--fg);font-size:17px;font-weight:600;font-family:var(--body)}
+.l-staff{stroke:var(--warn);stroke-width:2.5}
+.l-plan{stroke:var(--accent);stroke-width:2.5}
+.d-staff circle{fill:var(--warn);stroke:var(--bg);stroke-width:2}
+.d-plan circle{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.boards>section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.6rem 1rem}
+@media (max-width:700px){.boards{grid-template-columns:1fr}}
+.boards h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:grid;grid-template-columns:5.2rem 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk b{font:600 12px var(--mono);color:var(--accent);padding-top:.15rem}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin:.6rem 0}
+.big div{background:var(--accent-soft);border-radius:6px;padding:.5rem .7rem}
+.big strong{display:block;font-size:1.5rem;line-height:1.1}
+.big span{font-size:.85rem}
+details{border-top:1px solid var(--line);padding:.4rem 0}
+details summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.3rem}
+.files a{display:inline-block;margin:.15rem .6rem .15rem 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2rem;margin:.45rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:var(--on-fill);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.docs{list-style:none;padding:0}.docs li{padding:.3rem 0;border-top:1px solid var(--line)}.docs li:first-child{border-top:0}
+</style>
+<style>.dl a{margin-right:1rem}.ws table{font-variant-numeric:tabular-nums}.ws td.n,.ws th.n{text-align:right;white-space:nowrap}.ws h2{margin-top:1.6rem}.steps-doc blockquote{margin:.4rem 0 .8rem;padding:.4rem .9rem;border-left:3px solid var(--accent);background:var(--surface)}</style>
+<main class="page">
+<p class="back"><a href="citizen-plan-actions.html">&larr; What each board needs to do</a></p>
+<p class="eyebrow">Citizen plan &middot; steps for the board</p>
+<h1>Steps for the Board of Trustees</h1>
+<p class="sub">Prepared by Nederland residents Melody Baumhover, Dallas Masters, and Ben White. Dec. 6, 2026; revised Dec. 8, 2026. Not a Town document or legal advice; the Town Attorney should review the motions and resolutions.</p>
+<p class="dl">Download: <a href="citizen-plan-kit/steps-trustees.pdf">PDF version</a> <a href="citizen-plan-kit/steps-trustees.docx">Word version</a></p>
+<div class="steps-doc">
+<p><strong>Why it matters.</strong> Staff’s Town budget (amended Dec. 8)
+balances only by moving <strong>$2,558,355 out of the Community Center,
+Sewer, and Water funds with no plan or guarantee to pay them
+back</strong>, including $879,178 from Water, whose cash is mostly sales
+tax voters set aside for water debt. Staff’s Town budget counts no
+Sheriff savings and has no schedule for returning the money.</p>
+<p><strong>What this does.</strong> These steps adopt the Citizen Plan
+Town budget, a balanced 2027 budget that saves about $755,000 first,
+then borrows $1.83 million from the Community Center, Sewer, and Water
+funds and pays it all back. Under the Citizen Plan Town budget, the
+General Fund ends 2027 at $0 after the emergency reserve the state
+constitution (TABOR) requires. Full plan:
+eldorarecord.org/citizen-plan.html.</p>
+<p><strong>Documents:</strong> the Citizen Plan’s proposed resolutions,
+its proposed Town–DDA cost agreement, and its budget worksheets
+(eldorarecord.org/citizen-plan-worksheets.html, with Excel and PDF
+versions; all documents at eldorarecord.org/citizen-plan-actions.html).
+Each motion is printed under the step where it is used, ready to read
+aloud.</p>
+<h2 id="before-dec.-8">Before Dec. 8</h2>
+<p><strong>Step 1. Ask for written answers</strong> (any trustee, by
+email to the Interim Town Manager):</p>
+<ul>
+<li>from the auditor: can a loan from another fund count toward
+balancing the 2027 budget?</li>
+<li>from Kaplan Kirsch: does a loan between Town funds repaid over
+several years need a vote?</li>
+<li>from staff: a short report on what each loan does to the lending
+fund’s reserves, capital plan, and debt payments.</li>
+</ul>
+<h2 id="tuesday-dec.-8-budget-hearing">Tuesday, Dec. 8: budget
+hearing</h2>
+<p><strong>Step 2. Hear the public and receive written
+objections</strong> (C.R.S. 29-1-108).</p>
+<p><strong>Step 3. Direct staff (motion B2).</strong> If the agenda
+doesn’t allow a vote, trustees can agree by consensus and ask the Mayor
+to put the items on the Dec. 15 agenda.</p>
+<p><em>Motion (B2):</em> “I move to direct the Interim Town Manager to
+bring to the Dec. 15 meeting a 2027 budget that makes the changes in the
+Citizen Plan, together with the inter-fund loan resolution, the
+resolution holding Eldora acquisition payments, and the cost agreement
+with the Downtown Development Authority; and to ask the Town’s auditor
+and Kaplan Kirsch, in writing before Dec. 15, whether a loan from
+another fund can be counted toward balancing the 2027 budget and whether
+a loan repaid over several years needs a vote.”</p>
+<h2 id="dec.-8-to-dec.-15">Dec. 8 to Dec. 15</h2>
+<p><strong>Step 4. Staff prepare the documents,</strong> with the Town
+Attorney’s review, <strong>and take these steps, which need no
+vote:</strong></p>
+<ul>
+<li>keep all Eldora acquisition records and suspend routine
+deletion;</li>
+<li>notify the Town’s insurer of possible claims by the Eldora
+firms;</li>
+<li>confirm cash for the next state water and sewer loan payments, about
+$428,000 a year;</li>
+<li>ask each Eldora firm to confirm no retainer builds up while work is
+stopped;</li>
+<li>ask the state Division of Local Government for free help with the
+2027 budget;</li>
+<li>report projected 2026 spending, amounts owed to each Eldora firm,
+and each fund’s share of the Town’s shared cash account.</li>
+</ul>
+<p><strong>Step 5. The Downtown Development Authority (DDA) board
+meets</strong> (Wed., Dec. 9) to approve its 2027 budget (the Citizen
+Plan DDA budget) and the Citizen Plan’s proposed Town–DDA cost
+agreement. The Citizen Plan Town budget depends on it: it counts
+$103,660 of DDA payments in 2027 and up to $60,000 for documented 2026
+costs, billed before Dec. 31. Without them, the Citizen Plan Town
+budget’s inter-fund loan from Water grows by up to $163,660.</p>
+<h2 id="tuesday-dec.-15-budget-adoption">Tuesday, Dec. 15: budget
+adoption</h2>
+<p><strong>Step 6. Adopt the 2027 budget with the Citizen Plan’s changes
+(motion B3).</strong></p>
+<p><em>Motion (B3):</em> “I move to adopt Resolution 2026-____, adopting
+the 2027 budget and appropriating money for it, with the changes listed
+in the Citizen Plan’s 2027 budget worksheets, including loans of up to
+$800,000 from the Community Center Fund, $600,000 from the Sewer Fund,
+and about $742,000 from the Water Fund in place of the $2,558,355 of
+transfers in staff’s proposed budget.”</p>
+<p><strong>Step 7. Set the property tax rate (certify the mill levy)
+(motion B4).</strong> The deadline is Dec. 15.</p>
+<p><em>Motion (B4):</em> “I move to adopt Resolution 2026-____,
+certifying the 2026 mill levy for collection in 2027.” <em>(Deadline
+Dec. 15.)</em></p>
+<p><strong>Step 8. Adopt the Citizen Plan’s proposed inter-fund loan
+resolution (motion B5).</strong> Community Center up to $800,000, Sewer
+up to $600,000, Water up to about $742,000 (about $429,500 expected).
+The money moves at the end of 2027, only for the amount still needed.
+Fill in the interest rate.</p>
+<p><em>Motion (B5):</em> “I move to adopt Resolution 2026-____,
+authorizing inter-fund loans to the General Fund of up to $800,000 from
+the Community Center Fund, $600,000 from the Sewer Fund, and $____ from
+the Water Fund, made at the end of 2027 only for the amount still
+needed, at ____% interest, repaid first to Water, then to Sewer before
+2033, then to the Community Center Fund, with each payment subject to
+annual appropriation.”</p>
+<p><strong>Step 9. Pay no Eldora bill until the Board approves it in
+public (motion B6).</strong></p>
+<p><em>Motion (B6):</em> “I move to adopt Resolution 2026-____, holding
+payment of Eldora acquisition invoices until the Board approves a
+settlement at a public meeting, listing those invoices separately from
+the consent agenda, allowing no transfer from another fund in 2026, and
+requiring a monthly report of each fund’s cash.”</p>
+<p><strong>Step 10. Direct the Sheriff contract notice (motion
+B7).</strong> It must be delivered by Dec. 31 for the change to start
+July 1. Each month of delay costs about $43,000.</p>
+<p><em>Motion (B7):</em> “I move to direct the Interim Town Manager to
+give the Boulder County Sheriff’s Office written notice by Dec. 31,
+2026, to reduce the contract effective July 1, 2027, to three deputies,
+with no dedicated sergeant, detective, or animal control position; to
+ask the County to bill the Town for two of the three positions; and to
+ask the County to share the costs of the co-responder and the
+substation.”</p>
+<p><strong>Step 11. Approve the co-responder’s 2027 budget (motion
+B8),</strong> with the County paying at least half.</p>
+<p><em>Motion (B8):</em> “I move to approve the co-responder program’s
+2027 budget, with Boulder County paying at least half of its cost, so
+the service continues without a break.”</p>
+<p><strong>Step 12. Approve the Citizen Plan’s proposed Town–DDA cost
+agreement (motion B9).</strong></p>
+<p><em>Motion (B9):</em> “I move to adopt Resolution 2026-____,
+approving the memorandum of understanding under which the Downtown
+Development Authority pays the Visitor Center’s net cost, up to $35,475;
+the project manager’s documented hours on its projects, up to $36,660;
+documented Town services downtown, up to $40,000; and documented 2026
+downtown costs, up to $60,000, before Dec. 31.”</p>
+<p><strong>Step 13. Only if inter-fund loans aren’t allowed (motion
+B10):</strong> adopt the Citizen Plan’s proposed repayment resolution
+and spending rule the same night. Transfers come only from the Community
+Center and Sewer; the other about $161,000 comes from larger Eldora bill
+reductions or payment plans, land sales, or a further Sheriff
+reduction.</p>
+<p><em>Motion (B10):</em> “I move to adopt Resolution 2026-____, stating
+the Board’s intent to return each amount transferred to the General Fund
+on the attached schedule, and Resolution 2026-____, limiting growth in
+General Fund operating spending until the money is returned, and to
+direct the Interim Town Manager to bring the spending rule as an
+ordinance to the first January meeting.”</p>
+<h2 id="by-dec.-31">By Dec. 31</h2>
+<p><strong>Step 14. Staff deliver the Sheriff contract notice</strong>
+and confirm it to the Board in writing.</p>
+<p><strong>Step 15. Staff bill the Downtown Development
+Authority</strong> for documented 2026 downtown costs, up to
+$60,000.</p>
+<h2 id="section">2027</h2>
+<p><strong>Step 16. January: if transfers were used, adopt the Citizen
+Plan’s proposed ordinance,</strong> which makes repayment of the
+transfers and the General Fund spending limit Town law. It is published
+in the newspaper and takes effect 30 days later (Town Code Sec. 1-46).
+Changing it later takes another ordinance, adopted in public and
+published.</p>
+<blockquote>
+<p><strong>Motion:</strong> “I move to adopt Ordinance No. ____,
+requiring the General Fund to repay any money transferred to it from the
+Community Center Fund or the Sewer Fund in the 2027 budget, and limiting
+growth in General Fund operating spending until that money is repaid,
+and to order it published.”</p>
+</blockquote>
+<p><strong>Step 17. January.</strong> Outside counsel negotiates lower
+Eldora bills, each settlement approved in public. Staff order title
+searches and a broker’s opinion of value for land that may be sold
+without a vote. The adopted 2027 budget is filed with the state by
+Jan. 31.</p>
+<p><strong>Step 18. The rest of 2027.</strong> A public report each
+quarter on savings, Eldora bill reductions, land sales, and how much the
+Town still expects to borrow. July 1: the smaller Sheriff contract
+starts. December: make the Citizen Plan’s inter-fund loans, only for the
+amount still needed.</p>
+<h2 id="questions-for-the-town-attorney">Questions for the Town
+Attorney</h2>
+<ul>
+<li>Does a loan between Town funds repaid over several years need a vote
+under TABOR?</li>
+<li>Which costs may the DDA pay, and can its tax increment (the extra
+tax revenue from growth inside the district) pay for the Visitor Center
+and the project manager’s hours?</li>
+<li>Does the expired purchase agreement or term sheet give the Town any
+reimbursement?</li>
+<li>Do the state loan agreements or the 1998, 2012, and 2018 votes limit
+either loan?</li>
+<li>Because the Town Attorney’s firm is one of the Eldora firms owed,
+outside counsel should review the invoices and handle settlements.</li>
+</ul>
+
+</div>
+<footer><a href="citizen-plan.html">The full plan</a><a href="citizen-plan-summary.html">One-page summary</a><a href="citizen-plan-actions.html">What each board needs to do</a><a href="index.html">The Eldora Record</a></footer>
+</main>
